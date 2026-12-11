@@ -7691,8 +7691,13 @@ function PixelRestoreStudio() {
           {
             id: 'help-github',
             label: t('menu.githubRepo'),
-            disabled: true,
-            mutedTag: t('menu.localTag'),
+            onSelect: () => {
+              window.open(
+                'https://github.com/Tolgrim-arch/PixelRestore',
+                '_blank',
+                'noopener,noreferrer',
+              );
+            },
           },
           {type: 'separator', id: 'help-sep-1'},
           menuCmd('help.about'),
