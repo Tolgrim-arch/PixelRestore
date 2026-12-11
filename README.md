@@ -54,6 +54,22 @@ PixelRestore is a browser-based **pixel-art restoration tool and sprite editor**
   <sub><b>A workspace built around the canvas.</b> Keep restoration, inspection and editing controls close to the artwork.</sub>
 </p>
 
+
+### Tune the dithering
+
+<p align="center">
+  <img src="assets/screenshots/pixelrestore-dithering.png" alt="PixelRestore palette workspace showing Bayer 2×2 dithering controls, strength and density settings beside an A/B pixel-art comparison." width="100%" />
+  <br />
+  <sub><b>Shape the texture with dithering.</b> Choose a Bayer pattern and tune its strength and density while comparing the result against the original.</sub>
+</p>
+
+### Export pixel art at your chosen scale
+
+<p align="center">
+  <img src="assets/screenshots/pixelrestore-export.png" alt="PixelRestore export dialog previewing a pixel-art image at 4× nearest-neighbor scale with WebP format and transparency controls." width="100%" />
+  <br />
+  <sub><b>Preview every export before saving.</b> Choose a pixel-perfect nearest-neighbor scale, image format and transparency options.</sub>
+</p>
 ## Tools at a glance
 
 | Area | Capabilities |

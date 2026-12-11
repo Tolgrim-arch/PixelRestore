@@ -56,6 +56,22 @@ PixelRestore es una **herramienta de restauración de pixel art y edición de sp
   <sub><b>Un espacio de trabajo organizado alrededor del lienzo.</b> Ten a mano los controles de restauración, inspección y edición.</sub>
 </p>
 
+
+### Ajusta el tramado
+
+<p align="center">
+  <img src="assets/screenshots/pixelrestore-dithering.png" alt="Espacio de paletas de PixelRestore con controles de tramado Bayer 2×2, intensidad y densidad junto a una comparación A/B de pixel art." width="100%" />
+  <br />
+  <sub><b>Define la textura con tramado.</b> Elige un patrón Bayer y ajusta su intensidad y densidad mientras comparas el resultado con el original.</sub>
+</p>
+
+### Exporta pixel art a la escala que elijas
+
+<p align="center">
+  <img src="assets/screenshots/pixelrestore-export.png" alt="Diálogo de exportación de PixelRestore con una vista previa de pixel art a escala 4× por vecino más cercano, formato WebP y controles de transparencia." width="100%" />
+  <br />
+  <sub><b>Revisa cada exportación antes de guardarla.</b> Elige una escala de vecino más cercano que conserve los píxeles, el formato de imagen y las opciones de transparencia.</sub>
+</p>
 ## Herramientas de un vistazo
 
 | Área | Funciones |
