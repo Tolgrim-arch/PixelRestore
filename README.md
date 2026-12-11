@@ -1,5 +1,7 @@
 <div align="center">
 
+<a href="https://tolgrim-arch.github.io/PixelRestore/"><img src="assets/pixelrestore-banner.gif" alt="PixelRestore animated banner showing a moving original versus restored pixel-art comparison" width="100%" /></a>
+
 # PixelRestore
 
 ### Bring clarity back to every pixel.
