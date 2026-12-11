@@ -13,7 +13,7 @@ Recover pixel structure, refine palettes, compare results and prepare sprites fo
 
 **Restore · Refine · Compare · Export**
 
-[Features](#a-focused-studio-for-pixel-art) · [Workflow](#from-import-to-export) · [Run locally](#run-locally) · [Report an issue](https://github.com/Tolgrim-arch/PixelRestore/issues)
+**Language / Idioma:** [English](README.md) · [Español](README.es.md)<br /><br />[Features](#a-focused-studio-for-pixel-art) · [Workflow](#from-import-to-export) · [Run locally](#run-locally) · [Report an issue](https://github.com/Tolgrim-arch/PixelRestore/issues)
 
 </div>
 
