@@ -687,7 +687,12 @@ function PixelRestoreStudio() {
   );
 
   // --- PLAYGROUND SDK INTEGRATION ---
-  const {sdk, isReady} = usePlayground();
+  const isPlaygroundHost =
+    window.location.hostname === 'test.com' ||
+    (window as any).__PLAYGROUND_PREVIEW__ === true;
+  const {sdk, isReady} = usePlayground({
+    enabled: isPlaygroundHost,
+  });
   const [exitChat] = useRpc<Record<string, unknown>, void>('ExitChat');
   const isMobile = useIsMobile();
   const touchRef = useRef<DirectTouchState>({usingTouch: isCoarsePointer()});
@@ -742,8 +747,8 @@ function PixelRestoreStudio() {
   const {assets, isReady: assetsReady} = useAssets(ASSETS_MANIFEST);
 
   useEffect(() => {
-    ensureStudioTokensInjected();
-  }, []);
+    if (!isPlaygroundHost) ensureStudioTokensInjected();
+  }, [isPlaygroundHost]);
 
   useEffect(() => {
     gameAudio.setVolume(getConfig('defaultSfxVolume'));

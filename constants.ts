@@ -240,9 +240,9 @@ export const THEME = {
 } as const;
 
 export const ASSETS_MANIFEST: Record<string, string> = {
-  sample_crystal_slime: 'assets/images/sample_crystal_slime.png',
-  sample_amber_potion: 'assets/images/sample_amber_potion.png',
-  sample_relic_blade: 'assets/images/sample_relic_blade.png',
+  sample_crystal_slime: `${import.meta.env.BASE_URL}assets/images/sample_crystal_slime.png`,
+  sample_amber_potion: `${import.meta.env.BASE_URL}assets/images/sample_amber_potion.png`,
+  sample_relic_blade: `${import.meta.env.BASE_URL}assets/images/sample_relic_blade.png`,
 };
 
 export const SAMPLE_SPRITES = [

@@ -1121,20 +1121,26 @@ export function useAssets(manifest: Record<string, string>) {
 
     let loadedCount = 0;
     const loadedAssets: Record<string, HTMLImageElement | null> = {};
+    let completed = false;
+    const completeIfReady = () => {
+      if (completed || loadedCount !== urls.length) return;
+      completed = true;
+      setAssets(loadedAssets);
+      setIsReady(true);
+    };
 
     urls.forEach(([id, url]) => {
       const img = new Image();
       let retriedWithoutCors = false;
       img.crossOrigin = 'anonymous';
       img.onload = () => {
+        if (completed) return;
         loadedAssets[id] = img; // Keyed by manifest ID for easy lookup
         loadedCount++;
-        if (loadedCount === urls.length) {
-          setAssets(loadedAssets);
-          setIsReady(true);
-        }
+        completeIfReady();
       };
       img.onerror = () => {
+        if (completed) return;
         if (!retriedWithoutCors) {
           retriedWithoutCors = true;
           img.removeAttribute('crossorigin');
@@ -1144,13 +1150,20 @@ export function useAssets(manifest: Record<string, string>) {
         console.warn(`[AssetPreloader] Failed to load asset: ${id} at ${url}`);
         loadedAssets[id] = null;
         loadedCount++;
-        if (loadedCount === urls.length) {
-          setAssets(loadedAssets);
-          setIsReady(true);
-        }
+        completeIfReady();
       };
       img.src = url;
     });
+    const timeoutId = window.setTimeout(() => {
+      if (completed) return;
+      console.warn('[AssetPreloader] Timed out loading sample assets. Continuing without remaining samples.');
+      for (const [id] of urls) {
+        if (!(id in loadedAssets)) loadedAssets[id] = null;
+      }
+      loadedCount = urls.length;
+      completeIfReady();
+    }, 10000);
+    return () => window.clearTimeout(timeoutId);
   }, [manifestStr]);
 
   return {assets, isReady};
