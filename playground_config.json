@@ -1,0 +1,77 @@
+{
+  "schema": [
+    {
+      "name": "defaultInterpolationStrength",
+      "type": "number",
+      "label": "Fuerza Anti-Interpolación (%)",
+      "default": 65,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    {
+      "name": "defaultPaletteColors",
+      "type": "number",
+      "label": "Colores Objetivo de Paleta",
+      "default": 16,
+      "min": 4,
+      "max": 64,
+      "step": 4
+    },
+    {
+      "name": "defaultAlphaThreshold",
+      "type": "number",
+      "label": "Umbral de Transparencia Alfa",
+      "default": 128,
+      "min": 16,
+      "max": 240,
+      "step": 8
+    },
+    {
+      "name": "defaultArtifactSensitivity",
+      "type": "number",
+      "label": "Sensibilidad de Defectos (%)",
+      "default": 55,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    {
+      "name": "defaultProtectDetails",
+      "type": "boolean",
+      "label": "Proteger Ojos y Detalles 1px",
+      "default": true
+    },
+    {
+      "name": "defaultShowGrid",
+      "type": "boolean",
+      "label": "Mostrar Cuadrícula Lógica",
+      "default": false
+    },
+    {
+      "name": "defaultSyncCompare",
+      "type": "boolean",
+      "label": "Sincronizar Vista Comparador",
+      "default": true
+    },
+    {
+      "name": "defaultSfxVolume",
+      "type": "number",
+      "label": "Volumen SFX Interfaz",
+      "default": 0.45,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    }
+  ],
+  "values": {
+    "defaultInterpolationStrength": 65,
+    "defaultPaletteColors": 16,
+    "defaultAlphaThreshold": 128,
+    "defaultArtifactSensitivity": 55,
+    "defaultProtectDetails": true,
+    "defaultShowGrid": false,
+    "defaultSyncCompare": true,
+    "defaultSfxVolume": 0.45
+  }
+}

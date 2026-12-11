@@ -1,0 +1,134 @@
+{
+  "title": "PixelRestore",
+  "language": [
+    "en",
+    "es"
+  ],
+  "hook": "Restaura pixel art con precisión",
+  "game_overview": "Estudio web profesional local para restaurar pixel art y spritesheets deteriorados: detecta la cuadrícula lógica, elimina interpolación bilineal/bicúbica, normaliza paletas y exporta PNG 1:1.",
+  "artstyle": "pixelated",
+  "genre": "puzzle",
+  "winning_condition": "SIN WIN. ES UN SOFTWARE.",
+  "losing_condition": "SIN LOSE NI DERROTA, ES UN SOFTWARE NO UN JUEGO.",
+  "player_mode": "single_player",
+  "supported_orientations": [
+    "landscape",
+    "wide"
+  ],
+  "input_methods": [
+    "mouse",
+    "keyboard",
+    "touch"
+  ],
+  "score_options": {
+    "score_type": "points",
+    "score_order": "higher_is_better"
+  },
+  "low_end_device_support": true,
+  "mobile_playable": true,
+  "tv_playable": false,
+  "content_descriptors": [],
+  "controls": [
+    {
+      "input": "Clic Izquierdo / Touch: Tap / Drag",
+      "action": "Aplicar herramienta activa sobre la cuadrícula lógica (lápiz 1px, borrador, cuentagotas, relleno, selección, recorte o deslizador comparador)."
+    },
+    {
+      "input": "Clic Derecho",
+      "action": "Abrir menú contextual del lienzo, pestañas, paleta o controles (con Cubeta activa, clic derecho borra rápido y Shift+Clic derecho abre el menú)."
+    },
+    {
+      "input": "Rueda del Ratón / + / - / Touch: Pellizco (Pinch)",
+      "action": "Ajustar zoom vecino más cercano desde 25% hasta 3200% centrado en el cursor sin desenfoque."
+    },
+    {
+      "input": "Espacio + Arrastre / Clic Central / Touch: Arrastre 2 dedos",
+      "action": "Desplazar (pan) el lienzo sincronizado opcionalmente entre original y resultado."
+    },
+    {
+      "input": "Ctrl+K / Alt+1–6 / Ctrl+, / Tab / F11",
+      "action": "Buscador de comandos (Ctrl+K), 6 espacios de trabajo (Alt+1–6), Preferencias y atajos configurables (Ctrl+,), Modo lienzo limpio (Tab) y Pantalla completa (F11)."
+    },
+    {
+      "input": "Ctrl+Z / Ctrl+Y / Ctrl+O / Ctrl+E / Ctrl+S",
+      "action": "Deshacer, Rehacer, Abrir imagen, Diálogo de exportación profesional y Guardar proyecto .pxr.json."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Touch Controls Plan",
+      "content": "No virtual pad. Direct single-finger tap and drag operates the selected pixel tool, crop handles, or before/after comparison divider directly on the canvas, while two-finger pinch and drag control nearest-neighbor zoom (up to 3200%) and pan alongside full mouse and keyboard shortcuts.",
+      "summary": "Direct canvas tap/drag and multi-touch pinch-zoom with no virtual pad."
+    },
+    {
+      "title": "Design Pillars",
+      "content": "1. Restauración Real, No Filtros: Reconstrucción estructural de cuadrícula lógica, eliminación de interpolación bilineal/bicúbica y limpieza cromática real mediante algoritmos deterministas en navegador (sin APIs externas ni IA). 2. Procesamiento No Destructivo: Conservación permanente del original intacto, capas/buffers separados, historial ilimitado y múltiples hipótesis candidatas cuando existe ambigüedad. 3. Fidelidad 1:1 para Motores de Videojuegos: Exportación exacta donde 1 píxel lógico equivale estrictamente a 1 píxel físico, con soporte completo de spritesheets, atlas JSON y paletas. 4. Ergonomía de Escritorio Oscura: Interfaz profesional compacta, densa y fluida (Web Workers + caché de etapas intermedias), nunca un videojuego ni un mockup decorativo.",
+      "summary": "Principios rectores de PixelRestore como estudio gráfico profesional no gamificado."
+    },
+    {
+      "title": "Core Loop",
+      "content": "Importar imagen (archivo, arrastrar/soltar, portapapeles o sprite de muestra) -> Recortar o dividir spritesheet (componentes conectados o cuadrícula filas/columnas) -> Analizar imagen y evaluar hipótesis de cuadrícula/escala -> Ejecutar Auto Restore (o ajustar etapas de cuadrícula, anti-interpolación OKLab, paleta, dithering, transparencia y defectos) -> Inspeccionar con comparador avanzado (hasta 3200%) y mapa interactivo de defectos -> Retocar manualmente a resolución lógica 1px -> Exportar PNG 1:1 / Nx, spritesheet, ZIP, atlas JSON, paleta o archivo de proyecto editable.",
+      "summary": "Flujo profesional de trabajo no destructivo desde importación hasta exportación 1:1."
+    },
+    {
+      "title": "Core Mechanics",
+      "content": "1. Importación y Gestión de Sprites: PNG, JPEG, WebP, BMP y GIF (selección de fotograma), preservación alfa, metadatos reales (dimensiones, colores únicos, transparencia, formato) y recorte libre/automático/componentes conectados/spritesheet (filas, columnas, tamaño de celda, espaciado, márgenes, offsets, vista previa de celdas y lote con alineación común opcional). 2. Motor de Análisis Real (ImageAnalyzer & GridDetector): Gradientes horizontales/verticales, autocorrelación espacial, periodicidad FFT/espectral, estadísticas de longitud de segmentos (run-length), histogramas cromáticos, detección de bloques JPEG 8x8, colores intermedios, halos bicúbicos, escalados no enteros, transparencias parciales y distinción heurística entre dithering legítimo y ruido. Genera múltiples hipótesis (resolución, escala X/Y, offset subpíxel) con puntuación de confianza real. 3. Reconstrucción de Cuadrícula (GridReconstructor & PixelSampler): Reconstrucción a resolución lógica arbitraria (presets 8x8 a 512x512 y personalizada no cuadrada, ajuste independiente X/Y y offset subpíxel). Métodos por celda: muestreo central, vecino más cercano, color dominante, mediana cromática, ponderado al centro, votación de paleta, adaptativo por bordes e híbrido inteligente con aislamiento alfa para evitar contaminación de fondo. 4. Eliminación de Interpolación (InterpolationDetector & Recovery): Distancias perceptuales en OKLab/CIELAB, detección de colores intermedios colineales entre dominantes, halos bicúbicos y bordes suavizados; prioriza centros de bloque menos contaminados; controles de intensidad, tolerancia, sensibilidad, preservación de detalles/contornos, agresividad y protección de antialiasing artístico.",
+      "summary": "Módulos interactivos principales del motor de restauración de pixel art."
+    },
+    {
+      "title": "Paleta, Dithering, Defectos, IA y Transparencia",
+      "content": "1. Paletas (PaletteExtractor & Quantizer): Extracción automática, dominantes/secundarios, detección de casi duplicados e interpolados, fusión, bloqueo de colores protegidos, edición manual, reemplazo global, importación/exportación (GPL, JSON, HEX, PNG). Cuantización real: Median Cut, K-Means en OKLab, Octree, Perceptual y Adaptativa por regiones; presets 4, 8, 16, 24, 32, 64, 128, 256 y cantidad libre conservando colores raros importantes. 2. Dithering (DitheringEngine): Detección heurística de patrones ordenados/alternados vs ruido JPEG; modos: Sin dithering, Preservar existente, Limpiar accidental, Reconstruir, Floyd-Steinberg, Bayer 2x2/4x4/8x8, Atkinson, Ordenado y Adaptativo con controles de intensidad, densidad, tamaño y propagación (por defecto preserva original sin añadir dithering nuevo). 3. Defectos Estructurales (ArtifactDetector & Repair): Componentes conectados, vecindades 4/8, clusters y morfología conservadora (protege ojos, brillos y detalles de 1px). Detecta píxeles desplazados, contornos rotos, aislados sospechosos, huecos, bordes irregulares, halos, transparencias parciales y ruido JPEG. Mapa visual por color de defecto interactivo: clic para inspeccionar, aceptar reparación o ignorar. 4. Modo IA Pixel Art Cleanup: Normaliza cuadrículas incoherentes, clusters, subpíxeles, gradientes excesivos, contornos y alfa sin redibujar el diseño. 5. Fondo y Transparencia (AlphaProcessor & BackgroundRemoval): Cuentagotas de fondo, selección contigua/global, tolerancia, protección de colores internos, decontaminación de halos, umbral alfa y fondos de vista (damero, blanco, negro, color personalizado).",
+      "summary": "Sistemas avanzados de color, limpieza estructural, modo IA y extracción alfa."
+    },
+    {
+      "title": "Editor Manual, Auto Restore y Comparador",
+      "content": "1. Editor Manual (PixelEditor & SelectionEngine): Opera estrictamente sobre la resolución lógica con imageSmoothingEnabled=false. Herramientas: lápiz 1px, borrador, cuentagotas, relleno, línea (Bresenham), rectángulo, elipse (midpoint), selección rectangular, selección por color, varita mágica, movimiento de selección, reemplazo global de color, simetría H/V, máscaras de protección, bloqueo de regiones y deshacer/rehacer con historial completo. 2. Auto Restore (RestorationPipeline): Cadena real de 12 pasos reordenables y activables/desactivables con perfiles predefinidos: Conservative, Balanced, Aggressive, Bilinear Recovery, JPEG Recovery, AI Pixel Art Cleanup, Sprite Sheet Recovery y Palette Preservation. Genera informe con métricas calculadas realmente (resolución detectada, colores antes/después, píxeles modificados, confianza). 3. Comparador Visual Avanzado: Modos Original, Restaurado, Lado a Lado, Deslizador Antes/Después, Superposición semitransparente, Mapa de diferencias, Mapa de errores detectados, Píxeles modificados, Superposición de cuadrícula, Vista de paleta, Vista nativa 1:1 y Ampliación vecino más cercano hasta 3200% con sincronización opcional de zoom/pan.",
+      "summary": "Edición lógica sin antialiasing, pipeline configurable con perfiles y comparador 3200%."
+    },
+    {
+      "title": "Exportación Profesional y Suite de Validación",
+      "content": "1. ExportEngine & ProjectManager: Exportación PNG 1:1 estricta (sin captura de lienzo ni interpolación), PNG con alfa, PNG escalado vecino más cercano (1x, 2x, 3x, 4x, 8x, 16x y entero personalizado), WebP sin pérdida si hay soporte, sprites individuales, spritesheet completo, empaquetado ZIP local (encoder ZIP estándar sin dependencias externas), atlas de texturas con metadatos JSON, paletas GPL/JSON/HEX/PNG y archivo de proyecto .pxr.json editable con original, parámetros e historial. 2. ValidationSuite: Generador de sprites de referencia a partir de matrices de píxeles exactas con degradación sintética real (escalado bilineal, bicúbico, entero, no entero, compresión JPEG, desenfoque gaussiano, ruido cromático, desplazamiento subpíxel, deformación leve, contaminación de color y transparencia parcial). Ejecuta el motor real y reporta métricas auténticas sin simular: precisión píxel a píxel, acierto de dimensiones, error cromático medio (Delta E OKLab), conservación de silueta, conservación alfa, conservación de paleta original, colores artificiales eliminados y tiempo en ms.",
+      "summary": "Exportación exacta 1x–16x, spritesheets/ZIP/atlas y pruebas sintéticas con métricas reales."
+    },
+    {
+      "title": "Movement & Scrolling Alignment",
+      "content": "Scrolling Axis: Multi-Directional (pan con Barra espaciadora + arrastre, clic central, herramienta Mano o 2 dedos, y zoom vecino más cercano centrado en el cursor de 25% a 3200%). Asset Orientation Baseline: Vista ortogonal 2D plana (1:1 por píxel lógico) con imageSmoothingEnabled=false, ajuste a píxeles de dispositivo sin desenfoque subpíxel y CSS image-rendering: pixelated en todo momento. Movement Physics Dynamics: Navegación inmediata de precisión píxel; el cursor se ajusta a coordenadas exactas con reglas de coordenadas opcionales (Ctrl+R) y cuadrícula configurable (paso, subdivisión mayor, opacidad y color) estrictamente visuales sin alterar datos ni exportaciones. Camera Behavior & Windowing: Ajuste al lienzo (Ctrl+0), centrado preservando zoom (Home), vista nativa 1:1 (0 / Ctrl+1), selector de zoom numérico/predefinido, modos de visualización agrupados en 3 categorías (Vista principal, Comparar y Análisis), sincronización de coordenadas equivalentes en modos comparativos y Modo de lienzo limpio (Tab).",
+      "summary": "Lienzo principal pixel-exacto con zoom centrado en el cursor, reglas opcionales, cuadrícula configurable y modo lienzo limpio."
+    },
+    {
+      "title": "Visual Hierarchy & Layering",
+      "content": "Layer Separation: Toda la interfaz y sus diálogos/overlays se presentan dentro de un marco de estudio estrictamente bloqueado en relación de aspecto 16:9 centrado sobre fondo oscuro neutro (#0C0E11). Sistema centralizado de tokens de diseño de escritorio profesional (lienzo #131518, fondo base #1B1D21, paneles #24262B, controles #303339, separadores 1px #3D4148, texto principal #DFE1E5, texto secundario #9399A3 y acento contenido #78B7D5 con tinta #131518 en botones principales). Sin tarjetas anidadas, sin degradados, sin glows ni glassmorphism. Obstacle & Hazard Affordance: El mapa de defectos, indicadores heurísticos y guías de acoplamiento son puramente visuales y se desactivan de inmediato al volver a Restaurado o pulsar Esc. Map & Layout Structure: Marco 16:9 con barra de menús tradicional de 28px que integra las 6 pestañas de espacios de trabajo (Alt+1–Alt+6), selector visible de idioma EN/ES (disponible también en la pantalla principal de bienvenida, barra de estado, menú Ayuda, Preferencias y Ctrl+K), barra de pestañas multidocumento, barra contextual dinámica, barra vertical de herramientas SVG unificada, lienzo central predominante, Navegador acoplable y barra de estado fija de 26px. Full Canvas Utilization: Cromo compacto y Modo de lienzo limpio (Tab) con encuadre 16:9 consistente en cualquier resolución.",
+      "summary": "Interfaz bloqueada en relación de aspecto 16:9, selector de idioma EN/ES visible en portada y barra superior, y 6 espacios de trabajo especializados."
+    },
+    {
+      "title": "Characters & Enemies",
+      "content": "No es un videojuego; no existen enemigos ni combate. El estudio incluye 3 sprites de muestra pixel art pre-cargables (slime cristalino, hoja rúnica y frasco de poción) más un degradador de prueba en vivo y la ValidationSuite sintética para experimentar instantáneamente la restauración antes de importar archivos propios.",
+      "summary": "Aplicación de software gráfico; incluye sprites de muestra internos para pruebas inmediatas."
+    },
+    {
+      "title": "Fairness Tools",
+      "content": "Muestra múltiples hipótesis de resolución/cuadrícula ordenadas por confianza real para que el usuario elija si hay ambigüedad; vista previa en tiempo real de la cuadrícula superpuesta; máscaras de protección y bloqueo de colores para resguardar detalles críticos (ojos, reflejos); y desglose exacto del informe de restauración sin maquillar métricas.",
+      "summary": "Transparencia algorítmica, múltiples hipótesis y protección contra sobre-procesamiento."
+    },
+    {
+      "title": "Juice & Game Feel",
+      "content": "Anticipation/Input Feedback: Previsualización instantánea de píxel bajo el cursor con contorno de alto contraste, manipuladores de recorte responsivos, tooltips informativos con atajos y sliders sincronizados con campos numéricos exactos. State Change Feedback: Barra de progreso real con botón de cancelación para procesamiento en Web Workers y lotes, indicador sutil de etapa activa en el pipeline y transiciones limpias al plegar paneles. Resolution Feedback: Comparador interactivo fluido, resaltado de píxeles modificados, informe de validación tabular claro y notificación discreta al exportar archivos.",
+      "summary": "Respuesta táctil técnica, fluida y precisa propia de software creativo de escritorio."
+    },
+    {
+      "title": "Social Mechanics & Audience",
+      "content": "Diseñado para artistas 2D, desarrolladores indie y creadores de assets que necesitan recuperar y limpiar sprites individuales y spritesheets para motores 2D modernos, con exportación de archivos de proyecto compartibles y paletas estándar.",
+      "summary": "Herramienta individual orientada a artistas pixel art y desarrolladores de videojuegos."
+    },
+    {
+      "title": "Accessibility",
+      "content": "Navegación completa mediante Tab con indicadores visibles :focus-visible, roles y etiquetas ARIA en menús, controles y diálogos modales, estados deshabilitados descriptivos, buscador de comandos accesible por teclado (Ctrl+K), atajos configurables con gestión de conflictos frente a campos de texto y atajos reservados del navegador, zoom sin desenfoque hasta 3200%, alto contraste en guías y preferencias persistentes de apariencia (superficie neutra, acento contenido, densidad y tooltips).",
+      "summary": "Navegación por teclado, registro centralizado de comandos, buscador Ctrl+K, indicadores de foco y preferencias persistentes."
+    },
+    {
+      "title": "Structural Integrity",
+      "content": "Separación en tres capas: (1) Capa de plataforma desacoplada (PlatformAdapter para almacenamiento persistente, E/S de archivos validada, portapapeles, archivos recientes y ventana/pantalla completa, compatible con web/GitHub Pages y preparada para puente nativo futuro tipo Tauri sin añadir dependencias obligatorias); (2) Capa frontend DRY con registro centralizado de comandos (commandRegistry) compartido por barra de menús, atajos configurables, menús contextuales y buscador Ctrl+K, aislamiento multidocumento eficiente en memoria, 6 espacios de trabajo independientes, progreso con cancelación (TaskProgressBar), errores recuperables y ErrorBoundary; y (3) Núcleo gráfico determinista intacto en módulos dedicados (ImageLoader, ImageAnalyzer, GridDetector, GridReconstructor, PixelSampler, InterpolationDetector, InterpolationRecovery, PaletteExtractor, PaletteQuantizer, DitheringEngine, ArtifactDetector, ArtifactRepair, AlphaProcessor, BackgroundRemoval, SpriteSheetProcessor, SelectionEngine, PixelEditor, RestorationPipeline, HistoryManager, ProjectManager, ExportEngine y ValidationSuite).",
+      "summary": "Separación limpia entre plataforma (web/futuro escritorio), capa de comandos/UI y motor gráfico sin dependencias externas obligatorias."
+    }
+  ]
+}

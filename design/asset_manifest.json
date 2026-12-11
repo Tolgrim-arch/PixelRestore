@@ -1,0 +1,44 @@
+[
+  {
+    "id": "sample_amber_potion",
+    "name": "Sample Amber Potion",
+    "art_style": "pixelated",
+    "category": null,
+    "media_type": "image_other",
+    "description": "Sample Amber Potion",
+    "aspect_ratio": "1:1",
+    "usage": "Built-in sample item sprite in PixelRestore for testing translucent shading, small highlight preservation, and background halo removal.",
+    "chroma_key": true,
+    "prompt": "Crisp 16-bit pixel art of a round, spherical glass alchemy flask with a narrow cylindrical neck, light wooden cork stopper, bright amber-orange glowing liquid inside with small golden bubbles and crisp white glass highlight pixels, clean dark pixel outline, centered with generous empty space around it. Side-profile view.",
+    "actions": null,
+    "resolution": "1K"
+  },
+  {
+    "id": "sample_crystal_slime",
+    "name": "Sample Crystal Slime",
+    "art_style": "pixelated",
+    "category": null,
+    "media_type": "image_other",
+    "description": "Sample Crystal Slime",
+    "aspect_ratio": "1:1",
+    "usage": "Built-in sample sprite preloaded in PixelRestore so users can immediately test grid detection, interpolation cleanup, palette extraction, and 1:1 export.",
+    "chroma_key": true,
+    "prompt": "Crisp 16-bit pixel art of a squat, dome-shaped cyan crystal slime creature with a wide flat base, rounded top, faceted turquoise crystal highlights, subtle darker teal underside shading, two bright white-and-navy pixel eyes, clean dark outline, centered with generous empty space around the silhouette, sharp pixel clusters. Side-profile view. Face right (3 o'clock).",
+    "actions": null,
+    "resolution": "1K"
+  },
+  {
+    "id": "sample_relic_blade",
+    "name": "Sample Relic Blade",
+    "art_style": "pixelated",
+    "category": null,
+    "media_type": "image_other",
+    "description": "Sample Relic Blade",
+    "aspect_ratio": "1:1",
+    "usage": "Built-in sample weapon sprite available in the PixelRestore sample gallery for testing diagonal edge reconstruction, outline preservation, and color quantization.",
+    "chroma_key": true,
+    "prompt": "Crisp 16-bit pixel art of a long, tapering metallic broadsword positioned vertically, featuring a wide sculpted bronze-gold crossguard, dark brown wrapped handle, round crimson gem pommel, sharp silver-blue steel blade with clean specular pixel highlights and dark contour, centered with generous empty space around it. Side-profile view.",
+    "actions": null,
+    "resolution": "1K"
+  }
+]
