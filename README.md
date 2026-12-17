@@ -4,7 +4,7 @@
 
 # PixelRestore
 
-### Give every pixel a consistent grid.
+### Turn AI pixel art into clean, grid-aligned sprites.
 
 **Repair AI-generated and rescaled pixel art in your browser.**<br />
 Rebuild inconsistent pixel grids, sharpen blurry artwork, refine palettes and export clean sprites.
@@ -65,6 +65,14 @@ Image generators often produce artwork that looks like pixel art but does not fo
   <sub><b>Shape the texture with dithering.</b> Choose a Bayer pattern and tune its strength and density while comparing the result against the original.</sub>
 </p>
 
+### Reuse a palette and its dithering
+
+If reducing the palette creates bands in a gradient, try **Bayer 2×2** under **Palettes → Dithering**. It alternates tones in a regular pattern to suggest intermediate colors. Compare Bayer 4×4 and 8×8 at 1:1, or try Floyd–Steinberg and Atkinson for a less regular texture.
+
+1. Open **My presets**, enter a name and click **Save** or press Enter.
+2. Open another sprite and click **Apply** beside the preset. This restores the palette and dithering mode while keeping the current pattern size, strength and density.
+3. Edit the name and press Enter to rename it, or click **Delete** to remove it. Presets live in this browser and disappear if you clear site data.
+
 ### Export pixel art at your chosen scale
 
 <p align="center">
@@ -85,6 +93,10 @@ Image generators often produce artwork that looks like pixel art but does not fo
 | **Workspace** | Dockable panels, multiple workspace layouts, document history, project serialization and configurable aspect ratio (free layout by default). |
 | **Languages** | English and Spanish interface. |
 | **Stack** | React · TypeScript · Vite · Tailwind CSS. |
+
+## Editor size
+
+The editor fills the window by default. In **Preferences → General** (Ctrl + ,), enable **Limit editor size** and choose an aspect ratio such as 16:9 or 4:3, or a resolution of 1280 × 720, 1280 × 960, 1600 × 900, 1920 × 1080 or 2560 × 1440. The editor scales down to fit smaller windows. Sprite and export dimensions remain independent.
 
 ## Run locally
 

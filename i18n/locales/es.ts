@@ -7,11 +7,11 @@ import type {TranslationKey} from './en';
 export const es: Record<TranslationKey, string> = {
   // Brand & App Shell
   'app.name': 'PixelRestore',
-  'app.tagline': 'Reparación de pixel art',
+  'app.tagline': 'Repara pixel art de IA',
   'app.brandTooltip': 'PixelRestore — Reparación de pixel art de IA y reescalado',
   'app.initializing': 'Inicializando motor PixelRestore...',
   'app.startDescription':
-    'Repara cuadrículas irregulares de IA, mejora imágenes reescaladas, ajusta paletas y exporta pixel art nítido.',
+    '¿Píxeles desiguales o bordes borrosos? Reconstruye la cuadrícula de imágenes generadas por IA o reescaladas, ajusta la paleta y exporta un sprite nítido.',
   'app.openStudio': 'Abrir estudio',
   'app.shortcutsAndGuide': 'Atajos y guía',
   'app.openSample': 'Abrir muestra de prueba',
@@ -945,6 +945,7 @@ export const es: Record<TranslationKey, string> = {
   'palette.presetsTooltip': 'Remapea todos los píxeles del sprite a una paleta clásica curada usando distancia perceptual OKLab.',
   'palette.savedPresetsTitle': 'Mis ajustes predeterminados',
   'palette.savedPresetsTooltip': 'Guarda localmente esta paleta y el tipo de dithering para volver a aplicarlos con un clic. No se guarda el tamaño del patrón.',
+  'palette.presetSummary': 'Se guardarán {count} colores y el modo {mode} en este navegador. El tamaño del patrón se conserva al aplicar.',
   'palette.savedPresetName': 'Nombre del ajuste',
   'palette.savedPresetSave': 'Guardar',
   'palette.savedPresetApply': 'Aplicar',

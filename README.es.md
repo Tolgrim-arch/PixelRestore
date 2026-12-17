@@ -4,7 +4,7 @@
 
 # PixelRestore
 
-### Devuelve coherencia a cada píxel.
+### Del pixel art de IA a un sprite con cuadrícula uniforme.
 
 **Repara pixel art generado por IA o reescalado, directamente en tu navegador.**<br />
 Reconstruye una cuadrícula coherente, mejora imágenes borrosas, ajusta paletas y exporta sprites nítidos.
@@ -67,6 +67,14 @@ Las IA suelen crear imágenes que parecen pixel art, pero no respetan una cuadr�
   <sub><b>Define la textura con tramado.</b> Elige un patrón Bayer y ajusta su intensidad y densidad mientras comparas el resultado con el original.</sub>
 </p>
 
+### Reutiliza una paleta y su tramado
+
+Si al reducir la paleta aparecen franjas en un degradado, prueba **Bayer 2×2** en **Paletas → Dithering**. Alterna dos tonos en una trama regular para simular colores intermedios. Compara a escala 1:1 con Bayer 4×4 y 8×8, o prueba Floyd–Steinberg y Atkinson para obtener una textura menos regular.
+
+1. Abre **Mis ajustes predeterminados**, escribe un nombre y pulsa **Guardar** o Intro.
+2. Abre otro sprite y pulsa **Aplicar** junto al ajuste. Se recuperan la paleta y el modo de dithering. El tamaño del patrón, la intensidad y la densidad mantienen sus valores actuales.
+3. Edita el nombre y pulsa Intro para cambiarlo o usa **Borrar** para eliminar el ajuste. Los ajustes se guardan en este navegador y se pierden si borras los datos del sitio.
+
 ### Exporta pixel art a la escala que elijas
 
 <p align="center">
@@ -87,6 +95,10 @@ Las IA suelen crear imágenes que parecen pixel art, pero no respetan una cuadr�
 | **Espacio de trabajo** | Paneles acoplables, varios diseños, historial, proyectos y proporción configurable (diseño libre predeterminado). |
 | **Idiomas de la interfaz** | Español e inglés. |
 | **Tecnologías** | React · TypeScript · Vite · Tailwind CSS. |
+
+## Tamaño del editor
+
+Por defecto, el editor ocupa toda la ventana. En **Preferencias → General** (Ctrl + ,), activa **Limitar el tamaño del editor** y elige una proporción como 16:9 o 4:3, o una resolución de 1280 × 720, 1280 × 960, 1600 × 900, 1920 × 1080 o 2560 × 1440. Si falta espacio, el editor se reduce proporcionalmente. La resolución del sprite y la exportación se ajustan por separado.
 
 ## Ejecución local
 
