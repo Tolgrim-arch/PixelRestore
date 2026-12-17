@@ -18,7 +18,7 @@
   display: grid;
   grid-template-columns: 32% 1fr;
   gap: 6%;
-  padding: 32px 0 42px;
+  padding: 26px 0 28px;
   border-block: 1px solid var(--border-subtle);
 }
 .welcome section { min-width: 0; }
@@ -36,18 +36,18 @@
   text-align: left;
 }
 .welcome-main button:hover { background: var(--bg-control); }
-.welcome-actions button:first-of-type {
+.welcome-actions > button:first-of-type {
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   margin-bottom: 4px;
 }
-.welcome-actions button:first-of-type:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); }
-.welcome-list { max-height: 240px; overflow-y: auto; }
+.welcome-actions > button:first-of-type:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+.welcome-list { max-height: 294px; overflow-y: auto; }
 .welcome-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .welcome small { font-size: 12px; color: var(--text-muted); }
 .welcome-list small { margin-left: auto; white-space: nowrap; }
 .welcome-drop {
-  height: 140px;
+  height: 244px;
   flex-direction: column;
   justify-content: center;
   border: 1px dashed var(--border-strong);
@@ -61,4 +61,17 @@
   .welcome h1 { font-size: 19px; }
   .welcome h2 { margin-bottom: 8px; }
   .welcome-drop small { text-align: center; }
+}
+.welcome h1 span { color: var(--accent); }
+.welcome canvas { width: 100%; height: auto; image-rendering: pixelated; border-radius: 5px; }
+.welcome img { width: 36px; height: 36px; object-fit: contain; image-rendering: pixelated; }
+.welcome-actions h2:nth-of-type(2) { margin: 20px 0 10px; font-size: 13px; color: var(--text-secondary); }
+.welcome-examples { display: flex; gap: 8px; }
+.welcome-examples button { justify-content: center; background: var(--bg-panel); border: 1px solid var(--border-subtle); }
+.welcome-examples button:hover { border-color: var(--accent); }
+.welcome-list button { padding: 6px 8px; gap: 14px; }
+.welcome-list img { background: var(--bg-panel); border-radius: 3px; }
+@container start (max-width: 610px) {
+  .welcome-drop { height: 128px; }
+  .welcome canvas { height: 94px; object-fit: cover; object-position: 70%; }
 }

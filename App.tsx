@@ -1,4 +1,5 @@
 import './components/welcome.css';
+import {WelcomeLandscape} from './components/WelcomeLandscape';
 // tslint:disable
 /* eslint-disable */
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
@@ -9562,7 +9563,7 @@ function PixelRestoreStudio() {
         <MenuOverlay tone="neutral" zIndex={40}>
           <div className="welcome">
             <div className="welcome-bar">
-              <h1>{t('app.name')}</h1>
+              <h1>Pixel<span>Restore</span></h1>
               <div
                 role="radiogroup"
                 aria-label={t('lang.label')}
@@ -9597,6 +9598,7 @@ function PixelRestoreStudio() {
               </div>
             </div>
 
+            <WelcomeLandscape />
             <div className="welcome-main">
               <section className="welcome-actions">
                 <h2>{t('app.files')}</h2>
@@ -9609,6 +9611,18 @@ function PixelRestoreStudio() {
                 <button onClick={initGame} data-testid="start-button">
                   <UiIconArrowRight size={17} />{t('app.openStudio')}
                 </button>
+                <h2>{t('app.examples')}</h2>
+                <div className="welcome-examples">
+                  {SAMPLE_SPRITES.map(({id}) => (
+                    <button key={id} data-studio-tip={translateSampleLabel(id, locale)}
+                      onClick={() => {
+                        loadSampleSprite(id);
+                        initGame();
+                      }}>
+                      <img src={ASSETS_MANIFEST[id]} alt={translateSampleLabel(id, locale)} />
+                    </button>
+                  ))}
+                </div>
               </section>
               <section>
                 <h2>{t('app.recentImages')}</h2>
@@ -9619,7 +9633,7 @@ function PixelRestoreStudio() {
                         initGame();
                         void handleOpenRecentFile(file);
                       }}>
-                        <UiIconImage size={16} />
+                        <img src={file.dataUrl} alt="" />
                         <span data-studio-tip={file.name}>{file.name}</span>
                         <small>{file.width} × {file.height}</small>
                       </button>

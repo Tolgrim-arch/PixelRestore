@@ -9,6 +9,7 @@ export const en = {
   'app.tagline': 'AI Pixel Art Repair',
   'app.brandTooltip': 'PixelRestore — AI & Rescaled Pixel Art Repair Studio',
   'app.initializing': 'Initializing PixelRestore engine...',
+  'app.examples': 'Examples',
   'app.files': 'File',
   'app.recentImages': 'Recent images',
   'app.dropFile': 'Drop an image or project here',
