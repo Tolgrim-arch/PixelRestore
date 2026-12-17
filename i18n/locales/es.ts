@@ -10,6 +10,7 @@ export const es: Record<TranslationKey, string> = {
   'app.tagline': 'Repara pixel art de IA',
   'app.brandTooltip': 'PixelRestore — Reparación de pixel art de IA y reescalado',
   'app.initializing': 'Inicializando motor PixelRestore...',
+  'app.examples': 'Ejemplos',
   'app.files': 'Archivo',
   'app.recentImages': 'Imágenes recientes',
   'app.dropFile': 'Arrastra una imagen o un proyecto aquí',
