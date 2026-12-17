@@ -9,8 +9,10 @@ export const en = {
   'app.tagline': 'AI Pixel Art Repair',
   'app.brandTooltip': 'PixelRestore — AI & Rescaled Pixel Art Repair Studio',
   'app.initializing': 'Initializing PixelRestore engine...',
-  'app.startDescription':
-    'Uneven pixels or blurry edges? Rebuild the grid of AI-generated or upscaled art, tune the palette and export a crisp sprite.',
+  'app.welcomeTitle': 'Bring your pixels into focus',
+  'app.startDescription': 'Repair uneven grids and blurry edges in AI-generated or upscaled pixel art.',
+  'app.importImage': 'Import image',
+  'app.compareSprite': 'Compare original and restored sprite',
   'app.openStudio': 'Open Studio',
   'app.shortcutsAndGuide': 'Shortcuts & Guide',
   'app.openSample': 'Open sample sprite',
