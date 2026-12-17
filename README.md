@@ -141,6 +141,10 @@ assets/       Sample assets and interface screenshots
 
 ## Feedback
 
+## Contributors
+
+This release was prepared collaboratively with Codex and Claude.
+
 Found a repair issue or have an idea for the studio? [Open an issue](https://github.com/Tolgrim-arch/PixelRestore/issues) with the steps to reproduce it, your settings and a sample image you have permission to share.
 
 ## License
