@@ -1,4 +1,4 @@
-import {WelcomeComparison} from './components/WelcomeComparison';
+import './components/welcome.css';
 // tslint:disable
 /* eslint-disable */
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
@@ -65,6 +65,8 @@ import {
   UiIconReset,
   UiIconSettings,
   UiIconUpload,
+  UiIconImage,
+  UiIconArrowRight,
   UiIconVolumeOff,
   UiIconVolumeOn,
 } from './components/ToolIcons';
@@ -8352,6 +8354,7 @@ function PixelRestoreStudio() {
   );
 
   const ratio = STUDIO_FRAME_RATIOS[preferences.studioAspectRatio];
+  const recentImages = recentFiles.filter((file) => !file.sampleId && file.dataUrl);
   const studioFrameStyle: React.CSSProperties & {
     '--studio-ratio-w': number;
     '--studio-ratio-h': number;
@@ -8421,7 +8424,10 @@ function PixelRestoreStudio() {
         className="hidden"
         onChange={(e) => {
           const f = e.target.files?.[0];
-          if (f) importImageFile(f);
+          if (f) {
+            if (gameState.status === 'START') initGame();
+            importImageFile(f);
+          }
           e.target.value = '';
         }}
       />
@@ -9554,21 +9560,9 @@ function PixelRestoreStudio() {
       {/* ================= START SCREEN (Sober Desktop Entry · Short-Landscape Safe) ================= */}
       {gameState.status === 'START' && !autoStartPending && assetsReady && (
         <MenuOverlay tone="neutral" zIndex={40}>
-          <div className="pr-popover welcome">
+          <div className="welcome">
             <div className="welcome-bar">
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="w-[18px] h-[18px] rounded-[3px] bg-[var(--bg-control)] border border-[var(--border-subtle)] text-[var(--accent)] font-mono font-bold text-[10px] flex items-center justify-center shrink-0">
-                  Px
-                </div>
-                <h1 className="text-[13px] font-semibold text-[var(--text-primary)] truncate">
-                  {t('app.name')}
-                </h1>
-                <span className="font-mono text-[10px] text-[var(--text-muted)] hidden sm:inline shrink-0">
-                  {t('app.tagline')}
-                </span>
-              </div>
-
-              {/* Unmistakable EN / ES Language Switcher on Welcome Screen */}
+              <h1>{t('app.name')}</h1>
               <div
                 role="radiogroup"
                 aria-label={t('lang.label')}
@@ -9604,45 +9598,55 @@ function PixelRestoreStudio() {
             </div>
 
             <div className="welcome-main">
-              <WelcomeComparison source={sourceBuffer} result={logicalBuffer} />
-              <div className="welcome-actions">
-                <h2>{t('app.welcomeTitle')}</h2>
-                <p>{t('app.startDescription')}</p>
-                <button className="pr-btn-primary" autoFocus
-                  onClick={() => fileInputRef.current?.click()}>
-                  <UiIconUpload size={17} />
-                  {t('app.importImage')}
+              <section className="welcome-actions">
+                <h2>{t('app.files')}</h2>
+                <button autoFocus onClick={() => fileInputRef.current?.click()}>
+                  <UiIconImage size={17} />{t('app.importImage')}
                 </button>
-                <button className="pr-btn" onClick={initGame} data-testid="start-button">
-                  <UiIconPlay size={16} />
-                  {t('app.openStudio')}
+                <button onClick={() => projectInputRef.current?.click()}>
+                  <UiIconUpload size={17} />{t('inspector.openProject')}
                 </button>
-              </div>
+                <button onClick={initGame} data-testid="start-button">
+                  <UiIconArrowRight size={17} />{t('app.openStudio')}
+                </button>
+              </section>
+              <section>
+                <h2>{t('app.recentImages')}</h2>
+                {recentImages.length ? (
+                  <div className="welcome-list">
+                    {recentImages.map((file) => (
+                      <button key={file.id} onClick={() => {
+                        initGame();
+                        void handleOpenRecentFile(file);
+                      }}>
+                        <UiIconImage size={16} />
+                        <span data-studio-tip={file.name}>{file.name}</span>
+                        <small>{file.width} × {file.height}</small>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <button className="welcome-drop" onClick={() => fileInputRef.current?.click()}>
+                    <UiIconUpload size={22} />
+                    {t('app.dropFile')}
+                    <small>PNG · JPG · WebP · GIF · BMP · .pxr.json</small>
+                  </button>
+                )}
+              </section>
             </div>
-            <div className="welcome-footer">
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span>{t('app.openSample')}</span>
-                <button onClick={() => setIsHowToPlayOpen(true)}
-                  className="flex items-center gap-1 text-[var(--accent)] hover:underline">
-                  <UiIconHelp size={14} />
-                  {t('app.shortcutsAndGuide')}
-                </button>
-              </div>
-              <div className="welcome-samples">
-                {SAMPLE_SPRITES.map((sp) => {
-                  const sLabel = translateSampleLabel(sp.id, locale);
-                  return (
-                    <button key={sp.id} onClick={() => {
-                      loadSampleSprite(sp.id);
-                      initGame();
-                    }}>
-                      <img src={ASSETS_MANIFEST[sp.id]} alt="" />
-                      {sLabel}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            <footer>
+              <button onClick={() => setIsHowToPlayOpen(true)}>
+                <UiIconHelp size={15} />{t('app.shortcutsAndGuide')}
+              </button>
+              <a href="https://github.com/Tolgrim-arch/PixelRestore" target="_blank"
+                rel="noopener noreferrer">
+                GitHub
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"
+                  fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <path d="M3 13 13 3M5 3h8v8" />
+                </svg>
+              </a>
+            </footer>
           </div>
         </MenuOverlay>
       )}
