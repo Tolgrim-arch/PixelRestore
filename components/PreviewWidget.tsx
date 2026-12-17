@@ -144,7 +144,7 @@ export const PreviewWidget: React.FC<PreviewWidgetProps> = ({
               key={sc}
               type="button"
               onClick={() => setScale(sc)}
-              title={`Escala real ${sc}×`}
+              data-studio-tip={`Escala real ${sc}×`}
               className={`px-1 h-[20px] rounded-[3px] border font-mono text-[11px] font-medium leading-none transition-colors ${
                 scale === sc
                   ? 'bg-[var(--accent-muted)] border-[var(--accent)] text-[var(--text-primary)]'
@@ -156,7 +156,7 @@ export const PreviewWidget: React.FC<PreviewWidgetProps> = ({
           <button
             type="button"
             onClick={onClose}
-            title="Ocultar vista previa"
+            data-studio-tip="Ocultar vista previa"
             aria-label="Ocultar vista previa"
             className="ml-0.5 w-[20px] h-[20px] rounded-[3px] inline-flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-control)] transition-colors">
             <UiIconClose size={13} />
@@ -219,14 +219,14 @@ export const PreviewWidget: React.FC<PreviewWidgetProps> = ({
                         setIsPlaying(false);
                         setFrameIdx((prev) => (prev - 1 + slices.length) % slices.length);
                       }}
-                      title="Fotograma anterior"
+                      data-studio-tip="Fotograma anterior"
                       className="pr-btn !h-[24px] !w-[24px] !p-0">
                       <UiIconChevronLeft size={13} />
                     </button>
                     <button
                       type="button"
                       onClick={() => setIsPlaying((p) => !p)}
-                      title={isPlaying ? 'Pausar animación' : 'Reproducir animación'}
+                      data-studio-tip={isPlaying ? 'Pausar animación' : 'Reproducir animación'}
                       className={
                         isPlaying
                           ? 'pr-btn pr-btn-active !h-[24px] !w-[28px] !p-0'
@@ -240,7 +240,7 @@ export const PreviewWidget: React.FC<PreviewWidgetProps> = ({
                         setIsPlaying(false);
                         setFrameIdx((prev) => (prev + 1) % slices.length);
                       }}
-                      title="Fotograma siguiente"
+                      data-studio-tip="Fotograma siguiente"
                       className="pr-btn !h-[24px] !w-[24px] !p-0">
                       <UiIconChevronRight size={13} />
                     </button>

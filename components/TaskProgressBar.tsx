@@ -57,7 +57,7 @@ export const TaskProgressBar: React.FC<TaskProgressBarProps> = ({
             <button
               type="button"
               onClick={onCancel}
-              title={t('task.cancelTip')}
+              data-studio-tip={t('task.cancelTip')}
               className="pr-btn pr-btn-sm !h-[22px] !px-2 !text-[11px]">
               {t('task.cancel')}
             </button>

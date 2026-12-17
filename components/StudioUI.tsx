@@ -424,7 +424,7 @@ export const BackdropPickerPanel: React.FC<BackdropPickerPanelProps> = ({
               key={opt.id}
               type="button"
               onClick={() => onBackdropChange(opt.id)}
-              title={t(BACKDROP_HINT_KEY[opt.id])}
+              data-studio-tip={t(BACKDROP_HINT_KEY[opt.id])}
               aria-pressed={active}
               className={`flex flex-col items-center gap-1 p-1 rounded-[3px] border transition-colors cursor-pointer ${
                 active
@@ -494,7 +494,7 @@ export const BackdropPickerPanel: React.FC<BackdropPickerPanelProps> = ({
                 <button
                   key={sw.hex}
                   type="button"
-                  title={t('backdrop.quickSwatch', {label: swLabel})}
+                  data-studio-tip={t('backdrop.quickSwatch', {label: swLabel})}
                   aria-label={t('backdrop.quickSwatch', {label: swLabel})}
                   onClick={() => {
                     onCustomBackdropColorChange(sw.hex);

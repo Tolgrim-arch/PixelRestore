@@ -472,7 +472,7 @@ export const DocumentTabBar: React.FC<DocumentTabBarProps> = ({
                   onRequestCloseTab(doc.id);
                 }}
                 onPointerDown={(e) => e.stopPropagation()}
-                title={
+                data-studio-tip={
                   stats.dirty
                     ? t('tabs.closeDirtyTitle', {name: doc.name})
                     : t('tabs.closeTitle', {name: doc.name})
@@ -509,7 +509,7 @@ export const DocumentTabBar: React.FC<DocumentTabBarProps> = ({
         <button
           type="button"
           onClick={onNewImport}
-          title={t('tabs.newTabTooltip')}
+          data-studio-tip={t('tabs.newTabTooltip')}
           aria-label={t('tabs.newTabAria')}
           className="ml-0.5 w-[24px] h-[24px] rounded-[3px] inline-flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-control)] transition-colors shrink-0 cursor-pointer">
           <IconTabPlus />

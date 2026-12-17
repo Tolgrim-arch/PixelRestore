@@ -3597,7 +3597,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
               onZoomPanChange(zoom, 0, 0);
             }
           }}
-          title={t('canvas.rulerCornerTitle')}
+          data-studio-tip={t('canvas.rulerCornerTitle')}
           aria-label={t('canvas.rulerCornerAria')}
           style={{width: `${RULER_LEFT_W}px`, height: `${RULER_TOP_H}px`}}
           className="absolute top-0 left-0 z-20 flex items-center justify-center bg-[var(--bg-base)] hover:bg-[var(--bg-control)] border-r border-b border-[var(--border-subtle)] font-mono text-[9px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer transition-colors">
@@ -3615,7 +3615,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
             onToggleCleanCanvas();
           }}
           style={{top: `${badgeTopPx}px`, right: '10px'}}
-          title={t('canvas.cleanCanvasExitTitle')}
+          data-studio-tip={t('canvas.cleanCanvasExitTitle')}
           className="pr-popover absolute z-30 inline-flex items-center gap-1.5 h-[24px] px-2.5 text-[11px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-control)] cursor-pointer transition-colors">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" />
           <span>{t('canvas.cleanCanvasExit')}</span>
@@ -3789,7 +3789,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
             <button
               type="button"
               onClick={onApplyCrop}
-              title={t('canvas.applyCropTitle')}
+              data-studio-tip={t('canvas.applyCropTitle')}
               className="pr-btn-primary">
               <UiIconCheck size={14} />
               <span>{t('canvas.applyCrop')}</span>
@@ -3799,7 +3799,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
             <button
               type="button"
               onClick={onAutoBoundsCrop}
-              title={t('canvas.autoBoundsTitle')}
+              data-studio-tip={t('canvas.autoBoundsTitle')}
               className="pr-btn">
               {t('context.autoTrim')}
             </button>
@@ -3808,7 +3808,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
             <button
               type="button"
               onClick={onExtractCrop}
-              title={t('canvas.extractToSpritesTitle')}
+              data-studio-tip={t('canvas.extractToSpritesTitle')}
               className="pr-btn">
               {t('canvas.extractToSprites')}
             </button>
@@ -3817,7 +3817,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
             <button
               type="button"
               onClick={onRecropFullOriginal}
-              title={
+              data-studio-tip={
                 masterSourceWidth && masterSourceHeight
                   ? t('canvas.recropFullTitle', {
                       w: masterSourceWidth,
@@ -3833,7 +3833,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
             <button
               type="button"
               onClick={onCancelCrop}
-              title={t('canvas.cancelCropTitle')}
+              data-studio-tip={t('canvas.cancelCropTitle')}
               className="pr-btn">
               {t('context.cancel')}
             </button>
@@ -3861,7 +3861,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
               if (onExitInspection) onExitInspection();
               else onViewModeChange?.('restored');
             }}
-            title={t('canvas.backToRestoredTitle')}
+            data-studio-tip={t('canvas.backToRestoredTitle')}
             className="pr-btn-primary !h-[20px] !px-2 !text-[11px] text-[#131518] font-semibold shrink-0">
             <UiIconClose size={12} />
             <span>{t('canvas.backToRestored')}</span>
@@ -4002,7 +4002,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
             <button
               type="button"
               onClick={() => setSplitPos(0.5)}
-              title={t('canvas.resetSplitTitle')}
+              data-studio-tip={t('canvas.resetSplitTitle')}
               className="pr-btn-ghost !h-[20px] !px-1 font-mono tabular-nums !text-[10px] !text-[var(--text-primary)] min-w-[34px]">
               {splitPercent}%
             </button>
@@ -4010,7 +4010,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
               <button
                 type="button"
                 onClick={() => onViewModeChange('restored')}
-                title={t('canvas.editModeTitle')}
+                data-studio-tip={t('canvas.editModeTitle')}
                 className="pr-btn-ghost !h-[20px] !px-1.5 !text-[10px] !text-[var(--accent)] font-medium">
                 {t('canvas.edit')}
               </button>
@@ -4030,7 +4030,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
               ),
             )
           }
-          title={t('canvas.zoomOutTitle')}
+          data-studio-tip={t('canvas.zoomOutTitle')}
           aria-label={t('canvas.zoomOutAria')}
           className="pr-btn-ghost !h-[22px] !w-[22px] !p-0">
           <IconZoomOut size={14} />
@@ -4045,7 +4045,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
             onClick={() =>
               setActiveHudPopover((p) => (p === 'zoom' ? null : 'zoom'))
             }
-            title={t('canvas.zoomMenuTitle')}
+            data-studio-tip={t('canvas.zoomMenuTitle')}
             className={`pr-btn-ghost !h-[22px] !px-1.5 font-mono tabular-nums !text-[11px] min-w-[50px] ${
               activeHudPopover === 'zoom'
                 ? 'pr-btn-active'
@@ -4151,7 +4151,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
                     else computeAndApplyFit();
                     setActiveHudPopover(null);
                   }}
-                  title={t('context.fitTooltip')}
+                  data-studio-tip={t('context.fitTooltip')}
                   className="pr-btn !h-[24px] !px-1.5 !text-[11px]">
                   {t('context.fit')}
                 </button>
@@ -4163,7 +4163,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
                     else onZoomPanChange(zoom, 0, 0);
                     setActiveHudPopover(null);
                   }}
-                  title={t('context.centerTooltip')}
+                  data-studio-tip={t('context.centerTooltip')}
                   className="pr-btn !h-[24px] !px-1.5 !text-[11px]">
                   {t('context.center')}
                 </button>
@@ -4175,7 +4175,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
                     onZoomPanChange(1, 0, 0);
                     setActiveHudPopover(null);
                   }}
-                  title={t('context.native1xTooltip')}
+                  data-studio-tip={t('context.native1xTooltip')}
                   className={`pr-btn !h-[24px] !px-1.5 font-mono !text-[11px] ${
                     viewMode === 'native1x' ? 'pr-btn-active' : ''
                   }`}>
@@ -4197,7 +4197,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
               ),
             )
           }
-          title={t('canvas.zoomInTitle')}
+          data-studio-tip={t('canvas.zoomInTitle')}
           aria-label={t('canvas.zoomInAria')}
           className="pr-btn-ghost !h-[22px] !w-[22px] !p-0">
           <IconZoomIn size={14} />
@@ -4213,7 +4213,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
             if (onFitView) onFitView();
             else computeAndApplyFit();
           }}
-          title={t('context.fitTooltip')}
+          data-studio-tip={t('context.fitTooltip')}
           className="pr-btn-ghost !h-[22px] !px-1.5 !text-[11px] !text-[var(--text-primary)] max-[560px]:hidden">
           {t('context.fit')}
         </button>
@@ -4224,7 +4224,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
             if (onCenterView) onCenterView();
             else onZoomPanChange(zoom, 0, 0);
           }}
-          title={t('canvas.centerImgTitle')}
+          data-studio-tip={t('canvas.centerImgTitle')}
           aria-label={t('canvas.centerImgAria')}
           className="pr-btn-ghost !h-[22px] !w-[22px] !p-0 !text-[var(--text-primary)]">
           <IconCenterFocus size={14} />
@@ -4236,7 +4236,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
           <button
             type="button"
             onClick={() => updateGridConfig({enabled: !gridConfig.enabled})}
-            title={t('canvas.gridToggleTitle', {step: gridConfig.step})}
+            data-studio-tip={t('canvas.gridToggleTitle', {step: gridConfig.step})}
             aria-label={t('canvas.gridToggleAria')}
             aria-pressed={isGridVisuallyOn}
             className={`pr-btn-ghost !h-[22px] !w-[22px] !p-0 !rounded-r-none ${
@@ -4253,7 +4253,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
             onClick={() =>
               setActiveHudPopover((p) => (p === 'grid' ? null : 'grid'))
             }
-            title={t('canvas.gridConfigTitle')}
+            data-studio-tip={t('canvas.gridConfigTitle')}
             aria-label={t('canvas.gridConfigAria')}
             className={`pr-btn-ghost !h-[22px] !w-[14px] !p-0 !rounded-l-none ${
               activeHudPopover === 'grid'
@@ -4381,7 +4381,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
                           key={preset.hex}
                           type="button"
                           onClick={() => updateGridConfig({color: preset.hex})}
-                          title={`${presetLabel} (${preset.hex})`}
+                          data-studio-tip={`${presetLabel} (${preset.hex})`}
                           className={`h-[22px] px-1.5 rounded-[3px] border inline-flex items-center gap-1 text-[10px] transition-colors cursor-pointer ${
                             active
                               ? 'bg-[var(--bg-control)] border-[var(--accent)] text-[var(--text-primary)] font-medium'
@@ -4397,7 +4397,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
                     })}
                   </div>
                   <label
-                    title={t('canvas.gridCustomColor')}
+                    data-studio-tip={t('canvas.gridCustomColor')}
                     className="relative w-[22px] h-[22px] rounded-[3px] border border-[var(--border-strong)] hover:border-[var(--text-primary)] cursor-pointer overflow-hidden shrink-0"
                     style={{
                       backgroundColor: normalizeHexColor(
@@ -4428,7 +4428,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
           <button
             type="button"
             onClick={onToggleRulers}
-            title={t('canvas.rulersTitle')}
+            data-studio-tip={t('canvas.rulersTitle')}
             aria-label={t('canvas.rulersAria')}
             aria-pressed={showRulers}
             className={`pr-btn-ghost !h-[22px] !px-1 !text-[11px] ${
@@ -4453,7 +4453,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
                     p === 'backdrop' ? null : 'backdrop',
                   )
                 }
-                title={t('canvas.backdropTitle', {
+                data-studio-tip={t('canvas.backdropTitle', {
                   label: getBackdropButtonLabel(
                     backdrop,
                     customBackdropColor,
@@ -4526,7 +4526,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
           <button
             type="button"
             onClick={onToggleTileMode}
-            title={t('canvas.tileTitle')}
+            data-studio-tip={t('canvas.tileTitle')}
             aria-label={t('canvas.tileAria')}
             aria-pressed={tileMode}
             className={`pr-btn-ghost !h-[22px] !px-1 font-mono !text-[10px] ${
@@ -4544,7 +4544,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
             <button
               type="button"
               onClick={onToggleCleanCanvas}
-              title={
+              data-studio-tip={
                 cleanCanvasMode
                   ? t('canvas.cleanCanvasExitShort')
                   : t('canvas.cleanCanvasEnter')

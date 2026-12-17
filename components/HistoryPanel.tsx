@@ -107,7 +107,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
               style={{
                 backgroundColor: isDirty ? TOKENS.semanticWarn : TOKENS.semanticOk,
               }}
-              title={isDirty ? t('tabs.unsaved') : t('tabs.saved')}
+              data-studio-tip={isDirty ? t('tabs.unsaved') : t('tabs.saved')}
             />
             <span className="text-[11px] font-semibold text-[var(--text-primary)] truncate">
               {documentName}
@@ -124,7 +124,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
               type="button"
               disabled={!canUndo}
               onClick={onUndo}
-              title={t('history.undoTip')}
+              data-studio-tip={t('history.undoTip')}
               className="pr-btn !h-[22px] !px-2 !text-[11px]">
               <UiIconUndo size={13} />
               <span>{t('history.undo')}</span>
@@ -133,7 +133,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
               type="button"
               disabled={!canRedo}
               onClick={onRedo}
-              title={t('history.redoTip')}
+              data-studio-tip={t('history.redoTip')}
               className="pr-btn !h-[22px] !px-2 !text-[11px]">
               <UiIconRedo size={13} />
               <span>{t('history.redo')}</span>
@@ -169,7 +169,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
                 ref={isCurrent ? activeRowRef : null}
                 type="button"
                 onClick={() => onJumpTo(idx)}
-                title={`${displayLabel} · ${detailText} · ${formatHistoryTimestamp(entry.timestamp)}`}
+                data-studio-tip={`${displayLabel} · ${detailText} · ${formatHistoryTimestamp(entry.timestamp)}`}
                 className={`w-full text-left px-2 py-1 min-h-[26px] rounded-[3px] flex items-center justify-between gap-2 text-[11px] border-l-2 transition-colors cursor-pointer ${
                   isCurrent
                     ? 'bg-[var(--bg-control)] border-l-[var(--accent)] text-[var(--text-primary)] font-semibold'

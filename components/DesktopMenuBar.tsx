@@ -253,7 +253,7 @@ export const DesktopMenuBar: React.FC<DesktopMenuBarProps> = ({
         {/* Left: Compact 16x16 Brand Mark + True Desktop Drop-down Menus */}
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-0.5 min-w-0">
           <div
-            title="PixelRestore — AI Pixel Art Repair"
+            data-studio-tip="PixelRestore — AI Pixel Art Repair"
             className="w-[16px] h-[16px] mr-1.5 rounded-[3px] bg-[var(--bg-control)] border border-[var(--border-subtle)] text-[var(--accent)] font-mono font-bold text-[9px] leading-none inline-flex items-center justify-center shrink-0">
             Px
           </div>
@@ -292,7 +292,7 @@ export const DesktopMenuBar: React.FC<DesktopMenuBarProps> = ({
           <button
             type="button"
             onClick={onAutoRestore}
-            title="Ejecutar Auto Restore"
+            data-studio-tip="Ejecutar Auto Restore"
             className="pr-btn-primary !h-[22px] !px-2 !text-[11px] shrink-0">
             <UiIconRestore size={13} />
             <span className="max-[400px]:hidden">Auto Restore</span>
@@ -303,7 +303,7 @@ export const DesktopMenuBar: React.FC<DesktopMenuBarProps> = ({
               type="button"
               onClick={onUndo}
               disabled={!canUndo}
-              title="Deshacer (Ctrl+Z)"
+              data-studio-tip="Deshacer (Ctrl+Z)"
               aria-label="Deshacer"
               className="pr-btn-ghost !h-[22px] !w-[22px] !p-0">
               <UiIconUndo size={14} />
@@ -312,7 +312,7 @@ export const DesktopMenuBar: React.FC<DesktopMenuBarProps> = ({
               type="button"
               onClick={onRedo}
               disabled={!canRedo}
-              title="Rehacer (Ctrl+Y)"
+              data-studio-tip="Rehacer (Ctrl+Y)"
               aria-label="Rehacer"
               className="pr-btn-ghost !h-[22px] !w-[22px] !p-0">
               <UiIconRedo size={14} />
@@ -324,7 +324,7 @@ export const DesktopMenuBar: React.FC<DesktopMenuBarProps> = ({
           <button
             type="button"
             onClick={onExportPng1x}
-            title="Exportar PNG 1:1 (Ctrl+S)"
+            data-studio-tip="Exportar PNG 1:1 (Ctrl+S)"
             className="pr-btn !h-[22px] !px-2 !text-[11px] max-[480px]:hidden shrink-0">
             <UiIconDownload size={13} className="text-[var(--text-secondary)]" />
             <span className="font-mono">Exportar 1:1</span>
@@ -333,7 +333,7 @@ export const DesktopMenuBar: React.FC<DesktopMenuBarProps> = ({
           <button
             type="button"
             onClick={onCopyPng1x}
-            title="Copiar PNG 1:1 al portapapeles"
+            data-studio-tip="Copiar PNG 1:1 al portapapeles"
             aria-label="Copiar PNG 1:1"
             className="pr-btn-ghost !h-[22px] !w-[22px] !p-0 max-[480px]:hidden shrink-0">
             <UiIconCopy size={14} />
@@ -345,7 +345,7 @@ export const DesktopMenuBar: React.FC<DesktopMenuBarProps> = ({
             type="button"
             onClick={onOpenGameMenu}
             aria-label="Abrir Menú de estudio"
-            title="Menú de estudio (Audio, Assist, Atajos)"
+            data-studio-tip="Menú de estudio (Audio, Assist, Atajos)"
             className="pr-btn-ghost !h-[22px] !px-1.5 !text-[11px] shrink-0">
             <UiIconMenu size={14} />
             <span className="max-[400px]:hidden">Menú</span>

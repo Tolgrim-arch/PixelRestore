@@ -422,7 +422,7 @@ export const NavigatorPanel: React.FC<NavigatorPanelProps> = React.memo(({
             isPanningNavRef.current = false;
             panPointerIdRef.current = null;
           }}
-          title={
+          data-studio-tip={
             navMode === 'nav' && !effectiveAnimMode
               ? t('navigator.panHint')
               : t('navigator.scaleHint', {mode: navMode})
@@ -480,7 +480,7 @@ export const NavigatorPanel: React.FC<NavigatorPanelProps> = React.memo(({
           <button
             type="button"
             onClick={() => onZoomChange(Math.max(MIN_ZOOM, effZoom * 0.75))}
-            title={t('canvas.zoomOutTitle')}
+            data-studio-tip={t('canvas.zoomOutTitle')}
             aria-label={t('canvas.zoomOutAria')}
             className="pr-btn !h-[22px] !w-[22px] !p-0 shrink-0">
             <UiIconZoomOut size={14} />
@@ -503,7 +503,7 @@ export const NavigatorPanel: React.FC<NavigatorPanelProps> = React.memo(({
           <button
             type="button"
             onClick={() => onZoomChange(Math.min(MAX_ZOOM, effZoom * 1.33))}
-            title={t('canvas.zoomInTitle')}
+            data-studio-tip={t('canvas.zoomInTitle')}
             aria-label={t('canvas.zoomInAria')}
             className="pr-btn !h-[22px] !w-[22px] !p-0 shrink-0">
             <ToolIconZoom size={14} />
@@ -535,7 +535,7 @@ export const NavigatorPanel: React.FC<NavigatorPanelProps> = React.memo(({
                 setZoomText(String(zoomPercent));
                 setEditingZoom(true);
               }}
-              title={t('navigator.zoomEditTitle')}
+              data-studio-tip={t('navigator.zoomEditTitle')}
               className="pr-btn !h-[22px] min-w-[50px] !px-1.5 font-mono tabular-nums !text-[11px] shrink-0">
               {zoomPercent}%
             </button>
@@ -547,14 +547,14 @@ export const NavigatorPanel: React.FC<NavigatorPanelProps> = React.memo(({
           <button
             type="button"
             onClick={onFitView}
-            title={t('context.fitTooltip')}
+            data-studio-tip={t('context.fitTooltip')}
             className="pr-btn !h-[22px] flex-1 !text-[11px]">
             {t('navigator.fit')}
           </button>
           <button
             type="button"
             onClick={onToggleNative1x}
-            title={t('context.native1xTooltip')}
+            data-studio-tip={t('context.native1xTooltip')}
             className={`pr-btn !h-[22px] flex-1 font-mono !text-[11px] ${
               viewMode === 'native1x' ? 'pr-btn-active' : ''
             }`}>
@@ -616,7 +616,7 @@ export const NavigatorPanel: React.FC<NavigatorPanelProps> = React.memo(({
                       (prev) => (prev - 1 + slices.length) % slices.length,
                     );
                   }}
-                  title={t('navigator.prevFrame')}
+                  data-studio-tip={t('navigator.prevFrame')}
                   aria-label={t('navigator.prevFrame')}
                   className="pr-btn !h-[22px] !w-[22px] !p-0">
                   <UiIconChevronLeft size={12} />
@@ -624,7 +624,7 @@ export const NavigatorPanel: React.FC<NavigatorPanelProps> = React.memo(({
                 <button
                   type="button"
                   onClick={() => setAnimPlaying((p) => !p)}
-                  title={animPlaying ? t('navigator.pause') : t('navigator.play')}
+                  data-studio-tip={animPlaying ? t('navigator.pause') : t('navigator.play')}
                   aria-label={
                     animPlaying ? t('navigator.pauseAria') : t('navigator.playAria')
                   }
@@ -641,7 +641,7 @@ export const NavigatorPanel: React.FC<NavigatorPanelProps> = React.memo(({
                     setAnimPlaying(false);
                     setAnimFrameIdx((prev) => (prev + 1) % slices.length);
                   }}
-                  title={t('navigator.nextFrame')}
+                  data-studio-tip={t('navigator.nextFrame')}
                   aria-label={t('navigator.nextFrame')}
                   className="pr-btn !h-[22px] !w-[22px] !p-0">
                   <UiIconChevronRight size={12} />
@@ -660,7 +660,7 @@ export const NavigatorPanel: React.FC<NavigatorPanelProps> = React.memo(({
                 <button
                   type="button"
                   onClick={() => setAnimPingPong((v) => !v)}
-                  title={animPingPong ? t('navigator.pingPong') : t('navigator.loop')}
+                  data-studio-tip={animPingPong ? t('navigator.pingPong') : t('navigator.loop')}
                   aria-label={
                     animPingPong
                       ? t('navigator.pingPongAria')

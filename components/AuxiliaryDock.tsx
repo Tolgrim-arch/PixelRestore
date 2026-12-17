@@ -248,14 +248,14 @@ const PreviewPanelBody: React.FC<{
                     setIsPlaying(false);
                     setFrameIdx((prev) => (prev - 1 + slices.length) % slices.length);
                   }}
-                  title="Fotograma anterior"
+                  data-studio-tip="Fotograma anterior"
                   className="pr-btn !h-[22px] !w-[22px] !p-0">
                   <UiIconChevronLeft size={12} />
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsPlaying((p) => !p)}
-                  title={isPlaying ? 'Pausar' : 'Reproducir'}
+                  data-studio-tip={isPlaying ? 'Pausar' : 'Reproducir'}
                   className={
                     isPlaying
                       ? 'pr-btn pr-btn-active !h-[22px] !w-[26px] !p-0'
@@ -269,7 +269,7 @@ const PreviewPanelBody: React.FC<{
                     setIsPlaying(false);
                     setFrameIdx((prev) => (prev + 1) % slices.length);
                   }}
-                  title="Fotograma siguiente"
+                  data-studio-tip="Fotograma siguiente"
                   className="pr-btn !h-[22px] !w-[22px] !p-0">
                   <UiIconChevronRight size={12} />
                 </button>
@@ -287,7 +287,7 @@ const PreviewPanelBody: React.FC<{
                 <button
                   type="button"
                   onClick={() => setPingPong((v) => !v)}
-                  title="Alternar bucle / ping-pong"
+                  data-studio-tip="Alternar bucle / ping-pong"
                   className={`pr-btn !h-[22px] !w-[24px] !p-0 ${
                     pingPong ? 'pr-btn-active' : ''
                   }`}>
@@ -489,7 +489,7 @@ const QuickPalettePanelBody: React.FC<{
                 e.preventDefault();
                 onUseColorAsBg(entry.rgba);
               }}
-              title={`${entry.hex} (${entry.count} px) · Clic: elegir pincel · Clic der.: fondo`}
+              data-studio-tip={`${entry.hex} (${entry.count} px) · Clic: elegir pincel · Clic der.: fondo`}
               className={`w-[22px] h-[22px] rounded-[3px] border transition-colors shrink-0 ${
                 active
                   ? 'border-[var(--accent)] outline outline-1 outline-[var(--text-primary)]'
@@ -609,7 +609,7 @@ export const BottomDockTray: React.FC<BottomDockTrayProps> = (props) => {
           <button
             type="button"
             onClick={() => onUndockPanel(resolvedTab)}
-            title={`Desacoplar ${AUX_PANEL_META[resolvedTab].label} como ventana flotante`}
+            data-studio-tip={`Desacoplar ${AUX_PANEL_META[resolvedTab].label} como ventana flotante`}
             aria-label="Desacoplar panel"
             className="pr-btn-ghost !h-[20px] !w-[20px] !p-0">
             <UiIconUndock size={12} />
@@ -617,7 +617,7 @@ export const BottomDockTray: React.FC<BottomDockTrayProps> = (props) => {
           <button
             type="button"
             onClick={onCollapse}
-            title="Colapsar panel inferior"
+            data-studio-tip="Colapsar panel inferior"
             aria-label="Colapsar panel inferior"
             className="pr-btn-ghost !h-[20px] !w-[20px] !p-0">
             <UiIconChevronDown size={12} />
@@ -760,7 +760,7 @@ const FloatingAuxWindow: React.FC<FloatingWindowProps> = (props) => {
           <button
             type="button"
             onClick={() => onDockBack(id)}
-            title="Acoplar al panel inferior"
+            data-studio-tip="Acoplar al panel inferior"
             aria-label="Acoplar al panel inferior"
             className="pr-btn-ghost !h-[18px] !w-[18px] !p-0">
             <UiIconDockBottom size={12} />
@@ -768,7 +768,7 @@ const FloatingAuxWindow: React.FC<FloatingWindowProps> = (props) => {
           <button
             type="button"
             onClick={() => onClose(id)}
-            title="Cerrar panel"
+            data-studio-tip="Cerrar panel"
             aria-label="Cerrar panel"
             className="pr-btn-ghost !h-[18px] !w-[18px] !p-0">
             <UiIconClose size={12} />

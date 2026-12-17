@@ -556,6 +556,109 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
 
   return (
     <>
+      <CollapsibleSection
+        title={t('palette.savedPresetsTitle')}
+        tooltip={t('palette.savedPresetsTooltip')}
+        defaultOpen={true}
+        badge={savedPalettePresets.length || undefined}>
+        <div className="space-y-2">
+          <p className="text-[11px] text-[var(--text-muted)]">
+            {t('palette.presetSummary', {
+              count: new Set(palette.map((entry) => entry.hex.toUpperCase())).size,
+              mode: translateDitherLabel(params.ditherMode, locale),
+            })}
+          </p>
+          <form
+            className="flex gap-1"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (!newPresetName.trim() || !palette.length) return;
+              onSavePalettePreset(newPresetName);
+              setNewPresetName('');
+            }}>
+            <input
+              type="text"
+              maxLength={60}
+              value={newPresetName}
+              onChange={(e) => setNewPresetName(e.target.value)}
+              placeholder={t('palette.savedPresetName')}
+              aria-label={t('palette.savedPresetName')}
+              className="pr-input min-w-0 flex-1 !h-[26px]"
+            />
+            <button
+              type="submit"
+              disabled={!newPresetName.trim() || palette.length === 0}
+              className="pr-btn-primary pr-btn-sm shrink-0 disabled:opacity-50">
+              {t('palette.savedPresetSave')}
+            </button>
+          </form>
+          {savedPalettePresets.map((preset) => {
+            const draftName = presetNameDrafts[preset.id] ?? preset.name;
+            return (
+              <div
+                key={preset.id}
+                className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-base)] p-1.5 space-y-1.5">
+                <input
+                  type="text"
+                  maxLength={60}
+                  value={draftName}
+                  aria-label={t('palette.savedPresetRename', {name: preset.name})}
+                  onChange={(e) =>
+                    setPresetNameDrafts((prev) => ({
+                      ...prev,
+                      [preset.id]: e.target.value,
+                    }))
+                  }
+                  onBlur={() => {
+                    if (draftName.trim() && draftName.trim() !== preset.name) {
+                      onRenamePalettePreset(preset.id, draftName);
+                    }
+                    setPresetNameDrafts((prev) => {
+                      const next = {...prev};
+                      delete next[preset.id];
+                      return next;
+                    });
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') e.currentTarget.blur();
+                  }}
+                  className="pr-input w-full !h-[25px]"
+                />
+                <div className="flex h-1.5 w-full overflow-hidden rounded-[2px]">
+                  {preset.colors.map((hex) => (
+                    <span
+                      key={hex}
+                      className="h-full flex-1"
+                      style={{backgroundColor: hex}}
+                    />
+                  ))}
+                </div>
+                <div className="flex items-center justify-between gap-1">
+                  <span className="min-w-0 truncate font-mono text-[9px] text-[var(--text-muted)]">
+                    {translateDitherLabel(preset.ditherMode, locale)}
+                  </span>
+                  <div className="flex gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onApplyPalettePreset(preset.id)}
+                      className="pr-btn-primary pr-btn-sm">
+                      {t('palette.savedPresetApply')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onDeletePalettePreset(preset.id)}
+                      aria-label={t('palette.savedPresetDelete', {name: preset.name})}
+                      className="pr-btn pr-btn-sm">
+                      {t('palette.savedPresetDeleteShort')}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </CollapsibleSection>
+
       {/* 1. COMPACT INTERACTIVE PALETTE SWATCHES + INSPECTOR + CONTEXT ACTIONS */}
       <div ref={paletteSectionRef}>
         <CollapsibleSection
@@ -646,7 +749,7 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
                     }}
                     onClick={(e) => handleSwatchClick(entry, e)}
                     onContextMenu={(e) => handleOpenSwatchContextMenu(entry, e)}
-                    title={`${entry.hex} · ${entry.count} px (${pct}%)${
+                    data-studio-tip={`${entry.hex} · ${entry.count} px (${pct}%)${
                       entry.locked ? ` · ${t('palette.protectedTag')}` : ''
                     }${entry.role === 'interpolated' ? ` · ${t('palette.possibleInterp')}` : ''}`}
                     style={{
@@ -694,7 +797,7 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
                   <button
                     type="button"
                     onClick={() => handleCopyHex(inspectedEntry.hex)}
-                    title={t('palette.copyHexTitle')}
+                    data-studio-tip={t('palette.copyHexTitle')}
                     className="font-mono tabular-nums text-[12px] font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] inline-flex items-center gap-1 cursor-pointer">
                     <span>{inspectedEntry.hex}</span>
                     <IconCopy size={11} className="text-[var(--text-secondary)]" />
@@ -748,7 +851,7 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
                     ) ?? inspectedEntry;
                   if (target) onPickPaletteColor(target.rgba);
                 }}
-                title={t('palette.paintTip')}
+                data-studio-tip={t('palette.paintTip')}
                 className="pr-btn pr-btn-sm w-full">
                 <IconPipette size={13} className="shrink-0" />
                 <span className="truncate">{t('palette.paint')}</span>
@@ -760,7 +863,7 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
                 onClick={() =>
                   onSetColorsLocked(effectiveSelected, !allSelectedLocked)
                 }
-                title={t('palette.lockTip')}
+                data-studio-tip={t('palette.lockTip')}
                 className={`pr-btn pr-btn-sm w-full ${
                   allSelectedLocked ? 'pr-btn-active' : ''
                 }`}>
@@ -785,7 +888,7 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
                   if (inspectedEntry) setReplaceTargetHex(inspectedEntry.hex);
                   gameAudio.playCrispClick();
                 }}
-                title={t('palette.replaceTip')}
+                data-studio-tip={t('palette.replaceTip')}
                 className={`pr-btn pr-btn-sm w-full ${
                   showReplaceInline ? 'pr-btn-active' : ''
                 }`}>
@@ -800,7 +903,7 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
                   onDeletePaletteColors(effectiveSelected);
                   setSelectedHexes([]);
                 }}
-                title={t('palette.deleteTip')}
+                data-studio-tip={t('palette.deleteTip')}
                 className="pr-btn pr-btn-sm w-full">
                 <span className="truncate">
                   {t('palette.delete')}
@@ -892,7 +995,7 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
                       ) ?? inspectedEntry;
                     if (target) onUseColorAsBg(target.rgba);
                   }}
-                  title={t('palette.setAsBgTip')}
+                  data-studio-tip={t('palette.setAsBgTip')}
                   className="pr-btn pr-btn-sm w-full">
                   <IconScissors size={13} className="shrink-0" />
                   <span className="truncate">{t('palette.setAsBg')}</span>
@@ -917,7 +1020,7 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
                 <button
                   type="button"
                   onClick={() => palImportRef.current?.click()}
-                  title={t('palette.importTip')}
+                  data-studio-tip={t('palette.importTip')}
                   className="pr-btn pr-btn-sm flex-1">
                   <IconUpload size={13} className="shrink-0" />
                   <span>{t('palette.import')}</span>
@@ -930,7 +1033,7 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
                     key={fmt}
                     type="button"
                     onClick={() => onExportPalette(fmt)}
-                    title={t('palette.exportFmtTip', {fmt: fmt.toUpperCase()})}
+                    data-studio-tip={t('palette.exportFmtTip', {fmt: fmt.toUpperCase()})}
                     className="pr-btn pr-btn-sm !px-1.5 font-mono uppercase !text-[10px]">
                     .{fmt}
                   </button>
@@ -1110,7 +1213,7 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
                 key={preset.id}
                 type="button"
                 onClick={() => onApplyCuratedPalette(preset.id)}
-                title={t('palette.presetRemapTip', {
+                data-studio-tip={t('palette.presetRemapTip', {
                   label: presetLabel,
                   count: preset.colors.length,
                 })}
@@ -1132,109 +1235,6 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
                   ))}
                 </div>
               </button>
-            );
-          })}
-        </div>
-      </CollapsibleSection>
-
-      <CollapsibleSection
-        title={t('palette.savedPresetsTitle')}
-        tooltip={t('palette.savedPresetsTooltip')}
-        defaultOpen={false}
-        badge={savedPalettePresets.length || undefined}>
-        <div className="space-y-2">
-          <p className="text-[11px] text-[var(--text-muted)]">
-            {t('palette.presetSummary', {
-              count: new Set(palette.map((entry) => entry.hex.toUpperCase())).size,
-              mode: translateDitherLabel(params.ditherMode, locale),
-            })}
-          </p>
-          <form
-            className="flex gap-1"
-            onSubmit={(event) => {
-              event.preventDefault();
-              if (!newPresetName.trim() || !palette.length) return;
-              onSavePalettePreset(newPresetName);
-              setNewPresetName('');
-            }}>
-            <input
-              type="text"
-              maxLength={60}
-              value={newPresetName}
-              onChange={(e) => setNewPresetName(e.target.value)}
-              placeholder={t('palette.savedPresetName')}
-              aria-label={t('palette.savedPresetName')}
-              className="pr-input min-w-0 flex-1 !h-[26px]"
-            />
-            <button
-              type="submit"
-              disabled={!newPresetName.trim() || palette.length === 0}
-              className="pr-btn-primary pr-btn-sm shrink-0 disabled:opacity-50">
-              {t('palette.savedPresetSave')}
-            </button>
-          </form>
-          {savedPalettePresets.map((preset) => {
-            const draftName = presetNameDrafts[preset.id] ?? preset.name;
-            return (
-              <div
-                key={preset.id}
-                className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-base)] p-1.5 space-y-1.5">
-                <input
-                  type="text"
-                  maxLength={60}
-                  value={draftName}
-                  aria-label={t('palette.savedPresetRename', {name: preset.name})}
-                  onChange={(e) =>
-                    setPresetNameDrafts((prev) => ({
-                      ...prev,
-                      [preset.id]: e.target.value,
-                    }))
-                  }
-                  onBlur={() => {
-                    if (draftName.trim() && draftName.trim() !== preset.name) {
-                      onRenamePalettePreset(preset.id, draftName);
-                    }
-                    setPresetNameDrafts((prev) => {
-                      const next = {...prev};
-                      delete next[preset.id];
-                      return next;
-                    });
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') e.currentTarget.blur();
-                  }}
-                  className="pr-input w-full !h-[25px]"
-                />
-                <div className="flex h-1.5 w-full overflow-hidden rounded-[2px]">
-                  {preset.colors.map((hex) => (
-                    <span
-                      key={hex}
-                      className="h-full flex-1"
-                      style={{backgroundColor: hex}}
-                    />
-                  ))}
-                </div>
-                <div className="flex items-center justify-between gap-1">
-                  <span className="min-w-0 truncate font-mono text-[9px] text-[var(--text-muted)]">
-                    {translateDitherLabel(preset.ditherMode, locale)}
-                  </span>
-                  <div className="flex gap-1">
-                    <button
-                      type="button"
-                      onClick={() => onApplyPalettePreset(preset.id)}
-                      className="pr-btn-primary pr-btn-sm">
-                      {t('palette.savedPresetApply')}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onDeletePalettePreset(preset.id)}
-                      aria-label={t('palette.savedPresetDelete', {name: preset.name})}
-                      className="pr-btn pr-btn-sm">
-                      {t('palette.savedPresetDeleteShort')}
-                    </button>
-                  </div>
-                </div>
-              </div>
             );
           })}
         </div>

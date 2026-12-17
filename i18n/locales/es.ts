@@ -738,6 +738,7 @@ export const es: Record<TranslationKey, string> = {
   'inspector.quickResolutions': 'Resoluciones rápidas',
   'inspector.presetLockedTip': 'Ajustar eje mayor a {res} px → {w}×{h} px',
   'inspector.presetFreeTip': 'Establecer cuadrado {res}×{res} px',
+  'inspector.zeroOffsets': 'Poner ambos desplazamientos a 0.0 px',
   'inspector.subpixelTitle': 'Alineación subpíxel',
   'inspector.subpixelTooltip': 'Corrige desplazamientos fraccionales de fase entre la cuadrícula original y la imagen importada.',
   'inspector.resetOffsetsTip': 'Restablecer desplazamientos X/Y a la alineación detectada',

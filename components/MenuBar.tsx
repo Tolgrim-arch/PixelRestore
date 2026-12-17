@@ -593,7 +593,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
           aria-label={t('menu.menubarAria')}
           className="flex flex-wrap sm:flex-nowrap items-center gap-0.5 min-w-0 shrink-0">
           <div
-            title={t('app.brandTooltip')}
+            data-studio-tip={t('app.brandTooltip')}
             className="w-[16px] h-[16px] mr-1.5 rounded-[3px] bg-[var(--bg-control)] border border-[var(--border-subtle)] text-[var(--accent)] font-mono font-bold text-[9px] leading-none inline-flex items-center justify-center shrink-0">
             Px
           </div>
@@ -672,7 +672,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
                       closeAll();
                       onSelectWorkspace(ws.id);
                     }}
-                    title={`${wsLabel} (${ws.shortcut}) — ${wsDesc}`}
+                    data-studio-tip={`${wsLabel} (${ws.shortcut}) — ${wsDesc}`}
                     className={`h-[28px] px-2 text-[12px] font-medium leading-none whitespace-nowrap border-0 border-b-2 transition-colors duration-100 cursor-pointer shrink-0 ${
                       isActive
                         ? 'bg-[var(--bg-panel)] text-[var(--text-primary)] border-b-[var(--accent)]'
@@ -708,7 +708,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
                   }
                   setWsDropdownOpen((v) => !v);
                 }}
-                title={`${getWorkspaceLabel(activeWsMeta.id, locale)} (${activeWsMeta.shortcut}) — ${getWorkspaceDescription(activeWsMeta.id, locale)}`}
+                data-studio-tip={`${getWorkspaceLabel(activeWsMeta.id, locale)} (${activeWsMeta.shortcut}) — ${getWorkspaceDescription(activeWsMeta.id, locale)}`}
                 className={`h-[22px] px-2 rounded-[3px] border text-[11px] font-medium leading-none inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
                   wsDropdownOpen
                     ? 'bg-[var(--bg-panel)] border-[var(--accent)] text-[var(--text-primary)]'
@@ -741,7 +741,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
                 setLocale(locale === 'en' ? 'es' : 'en');
               }
             }}
-            title={t('lang.statusTooltip')}
+            data-studio-tip={t('lang.statusTooltip')}
             aria-label={t('lang.statusTooltip')}
             data-testid="menubar-language-toggle"
             className="pr-btn !h-[22px] !px-1.5 !gap-1 font-mono !text-[11px] shrink-0">
@@ -756,7 +756,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
                 closeAll();
                 onOpenCommandPalette();
               }}
-              title={t('menu.commandPaletteTooltip', {
+              data-studio-tip={t('menu.commandPaletteTooltip', {
                 shortcut: commandPaletteShortcut,
               })}
               aria-label={t('menu.commandPaletteTooltip', {
@@ -770,7 +770,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
           <button
             type="button"
             onClick={onQuickImport}
-            title={t('menu.quickImportTooltip', {shortcut: importShortcut})}
+            data-studio-tip={t('menu.quickImportTooltip', {shortcut: importShortcut})}
             aria-label={t('menu.quickImportTooltip', {shortcut: importShortcut})}
             className="pr-btn !h-[22px] !px-2 !text-[11px] shrink-0">
             <UiIconUpload size={14} className="text-[var(--text-secondary)]" />
@@ -781,7 +781,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
             type="button"
             onClick={onQuickRestore}
             disabled={isProcessing}
-            title={t('menu.quickRestoreTooltip', {shortcut: restoreShortcut})}
+            data-studio-tip={t('menu.quickRestoreTooltip', {shortcut: restoreShortcut})}
             aria-label={t('menu.quickRestoreTooltip', {shortcut: restoreShortcut})}
             style={{color: '#131518', WebkitTextFillColor: '#131518'}}
             className="pr-btn-primary !h-[22px] !px-2.5 !text-[11px] !text-[#131518] font-semibold shrink-0">
@@ -796,7 +796,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
           <button
             type="button"
             onClick={onQuickExport}
-            title={t('menu.quickExportTooltip', {shortcut: exportShortcut})}
+            data-studio-tip={t('menu.quickExportTooltip', {shortcut: exportShortcut})}
             aria-label={t('menu.quickExportTooltip', {shortcut: exportShortcut})}
             className="pr-btn !h-[22px] !px-2 !text-[11px] shrink-0">
             <UiIconDownload size={14} className="text-[var(--text-secondary)]" />
@@ -829,7 +829,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
                 type="button"
                 role="menuitemradio"
                 aria-checked={isActive}
-                title={getWorkspaceDescription(ws.id, locale)}
+                data-studio-tip={getWorkspaceDescription(ws.id, locale)}
                 onClick={() => {
                   setWsDropdownOpen(false);
                   onSelectWorkspace(ws.id);

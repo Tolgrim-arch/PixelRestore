@@ -1041,7 +1041,7 @@ export const ImportCropModal: React.FC<ImportCropModalProps> = ({
             <button
               type="button"
               onClick={() => setDrawFreshMode((v) => !v)}
-              title={t('crop.drawBoxTip')}
+              data-studio-tip={t('crop.drawBoxTip')}
               className={`pr-btn pr-btn-sm ${drawFreshMode ? 'pr-btn-active' : ''}`}>
               <ToolIconCrop size={14} />
               <span className="max-[520px]:hidden">{t('crop.drawBox')}</span>
@@ -1057,7 +1057,7 @@ export const ImportCropModal: React.FC<ImportCropModalProps> = ({
                   setZoom(nz);
                 }}
                 aria-label={t('canvas.zoomOutAria')}
-                title={t('canvas.zoomOutTitle')}
+                data-studio-tip={t('canvas.zoomOutTitle')}
                 className="pr-btn-ghost !h-[20px] !w-[22px] !p-0">
                 <UiIconZoomOut size={14} />
               </button>
@@ -1072,7 +1072,7 @@ export const ImportCropModal: React.FC<ImportCropModalProps> = ({
                   setZoom(nz);
                 }}
                 aria-label={t('canvas.zoomInAria')}
-                title={t('canvas.zoomInTitle')}
+                data-studio-tip={t('canvas.zoomInTitle')}
                 className="pr-btn-ghost !h-[20px] !w-[22px] !p-0">
                 <ToolIconZoom size={14} />
               </button>
@@ -1080,7 +1080,7 @@ export const ImportCropModal: React.FC<ImportCropModalProps> = ({
               <button
                 type="button"
                 onClick={() => computeAndApplyFit()}
-                title={t('crop.fitTitle')}
+                data-studio-tip={t('crop.fitTitle')}
                 className="pr-btn-ghost !h-[20px] !px-1.5 !text-[11px]">
                 {t('context.fit')}
               </button>
@@ -1093,7 +1093,7 @@ export const ImportCropModal: React.FC<ImportCropModalProps> = ({
                   setPanX(0);
                   setPanY(0);
                 }}
-                title={t('crop.zoom100Title')}
+                data-studio-tip={t('crop.zoom100Title')}
                 className={`pr-btn-ghost !h-[20px] !px-1.5 font-mono !text-[11px] ${
                   Math.abs(zoom - 1) < 0.04 ? 'pr-btn-active' : ''
                 }`}>
@@ -1105,7 +1105,7 @@ export const ImportCropModal: React.FC<ImportCropModalProps> = ({
               type="button"
               onClick={onCancel}
               aria-label={t('crop.cancelAria')}
-              title={t('crop.cancelTitle')}
+              data-studio-tip={t('crop.cancelTitle')}
               className="pr-btn-ghost !w-[24px] !h-[24px] !p-0 shrink-0">
               <UiIconClose size={14} />
             </button>
@@ -1153,7 +1153,7 @@ export const ImportCropModal: React.FC<ImportCropModalProps> = ({
             <button
               type="button"
               onClick={handleAutoTrim}
-              title={t('crop.autoTrimBtnTip')}
+              data-studio-tip={t('crop.autoTrimBtnTip')}
               className="pr-btn">
               {t('crop.autoTrimBtn')}
             </button>
@@ -1162,7 +1162,7 @@ export const ImportCropModal: React.FC<ImportCropModalProps> = ({
               type="button"
               onClick={handleResetFull}
               disabled={!isModified}
-              title={t('crop.resetFullTip')}
+              data-studio-tip={t('crop.resetFullTip')}
               className="pr-btn">
               {t('crop.resetFull')}
             </button>

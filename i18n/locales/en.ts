@@ -737,6 +737,7 @@ export const en = {
   'inspector.quickResolutions': 'Quick Resolutions',
   'inspector.presetLockedTip': 'Set major axis to {res} px → {w}×{h} px',
   'inspector.presetFreeTip': 'Set square {res}×{res} px',
+  'inspector.zeroOffsets': 'Set both offsets to 0.0 px',
   'inspector.subpixelTitle': 'Subpixel Offset',
   'inspector.subpixelTooltip': 'Corrects fractional phase shifts between the original grid and imported image.',
   'inspector.resetOffsetsTip': 'Reset X/Y offsets to detected alignment',

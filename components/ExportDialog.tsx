@@ -856,7 +856,7 @@ export const ExportDialog: React.FC<ExportDialogProps> = ({
                   <button
                     type="button"
                     disabled={!hasSelectedBatch}
-                    title={
+                    data-studio-tip={
                       hasSelectedBatch
                         ? t('export.scopeBatchTip', {
                             count: selectedSlices.length,

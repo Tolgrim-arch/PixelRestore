@@ -237,7 +237,7 @@ export const ViewModeSelector: React.FC<ViewModeSelectorProps> = ({
             setOpenMenu(null);
             onExitToRestored();
           }}
-          title={t('view.restoredTooltip')}
+          data-studio-tip={t('view.restoredTooltip')}
           aria-pressed={viewMode === 'restored' && !overlaysActive}
           className={`h-[18px] px-1.5 rounded-[2px] text-[11px] leading-none transition-colors cursor-pointer whitespace-nowrap ${
             viewMode === 'restored' && !overlaysActive
@@ -253,7 +253,7 @@ export const ViewModeSelector: React.FC<ViewModeSelectorProps> = ({
             setOpenMenu(null);
             onSelectViewMode('original');
           }}
-          title={t('view.originalTooltip')}
+          data-studio-tip={t('view.originalTooltip')}
           aria-pressed={viewMode === 'original'}
           className={`h-[18px] px-1.5 rounded-[2px] text-[11px] leading-none transition-colors cursor-pointer whitespace-nowrap ${
             viewMode === 'original'
@@ -269,7 +269,7 @@ export const ViewModeSelector: React.FC<ViewModeSelectorProps> = ({
             setOpenMenu(null);
             onToggleNative1x();
           }}
-          title={t('view.native1xTooltip')}
+          data-studio-tip={t('view.native1xTooltip')}
           aria-pressed={viewMode === 'native1x'}
           className={`h-[18px] px-1.5 rounded-[2px] font-mono tabular-nums text-[11px] leading-none transition-colors cursor-pointer whitespace-nowrap ${
             viewMode === 'native1x'
@@ -287,7 +287,7 @@ export const ViewModeSelector: React.FC<ViewModeSelectorProps> = ({
         aria-haspopup="menu"
         aria-expanded={openMenu === 'compare'}
         onClick={() => toggleMenu('compare')}
-        title={t('view.compareTooltip')}
+        data-studio-tip={t('view.compareTooltip')}
         className={`h-[22px] px-2 rounded-[3px] border inline-flex items-center gap-1 text-[11px] leading-none transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
           activeCompare
             ? 'bg-[var(--bg-control)] border-[var(--border-strong)] border-b-2 border-b-[var(--accent)] text-[var(--text-primary)] font-semibold'
@@ -315,7 +315,7 @@ export const ViewModeSelector: React.FC<ViewModeSelectorProps> = ({
         aria-haspopup="menu"
         aria-expanded={openMenu === 'analysis'}
         onClick={() => toggleMenu('analysis')}
-        title={t('view.analysisTooltip')}
+        data-studio-tip={t('view.analysisTooltip')}
         className={`h-[22px] px-2 rounded-[3px] border inline-flex items-center gap-1 text-[11px] leading-none transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
           isAnalysisHighlighted
             ? 'bg-[var(--bg-control)] border-[var(--border-strong)] border-b-2 border-b-[var(--accent)] text-[var(--text-primary)] font-semibold'

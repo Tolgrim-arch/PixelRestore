@@ -346,7 +346,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     aria-selected={isHighlighted}
                     aria-disabled={!row.enabled ? 'true' : undefined}
                     disabled={!row.enabled}
-                    title={row.disabledReason}
+                    data-studio-tip={row.disabledReason}
                     onMouseEnter={() => {
                       if (row.enabled) setActiveIndex(idx);
                     }}
