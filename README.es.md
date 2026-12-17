@@ -4,13 +4,13 @@
 
 # PixelRestore
 
-### Devuelve claridad a cada píxel.
+### Devuelve coherencia a cada píxel.
 
-**Un estudio de restauración de pixel art de código abierto, directamente en tu navegador.**<br />
-Recupera la estructura de los píxeles, ajusta paletas, compara resultados y prepara sprites para exportar.
+**Repara pixel art generado por IA o reescalado, directamente en tu navegador.**<br />
+Reconstruye una cuadrícula coherente, mejora imágenes borrosas, ajusta paletas y exporta sprites nítidos.
 
 [![Abrir PixelRestore](https://img.shields.io/badge/ABRIR_EL_ESTUDIO-78BBD3?style=for-the-badge&logo=googlechrome&logoColor=101418)](https://tolgrim-arch.github.io/PixelRestore/)
-[![Licencia MIT](https://img.shields.io/badge/LICENCIA-MIT-24292f?style=for-the-badge)](LICENSE)
+[![Uso personal](https://img.shields.io/badge/LICENCIA-SOLO_USO_PERSONAL-24292f?style=for-the-badge)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/HECHO_CON-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 **Restaura · Ajusta · Compara · Exporta**
@@ -31,17 +31,17 @@ Recupera la estructura de los píxeles, ajusta paletas, compara resultados y pre
 
 ---
 
-## Un estudio diseñado para pixel art
+## Repara pixel art de IA o de internet
 
-PixelRestore es una **herramienta de restauración de pixel art y edición de sprites** que funciona en el navegador. Está pensada para artistas y desarrolladores de videojuegos que trabajan con imágenes borrosas, reescaladas o dañadas por compresión. Su espacio de trabajo reúne análisis de imagen, controles de restauración, herramientas de paleta y opciones de exportación.
+Las IA suelen crear imágenes que parecen pixel art, pero no respetan una cuadrícula de píxeles coherente. Además, las imágenes descargadas de Pinterest y otros sitios pueden estar ampliadas, interpoladas o borrosas. PixelRestore es un **estudio de reparación de pixel art** que te ayuda a encontrar una resolución lógica más limpia, reconstruir píxeles nítidos, ajustar colores y exportar el resultado.
 
 | Recupera la estructura | Ajusta los detalles | Prepara tus recursos |
 | :--- | :--- | :--- |
-| Elige perfiles de restauración conservadores, equilibrados o agresivos. | Inspecciona el original y el resultado con la comparación A/B y la vista 1:1. | Organiza spritesheets y exporta sprites junto con metadatos de atlas. |
-| Usa controles especializados de recuperación bilineal y limpieza de artefactos JPEG. | Ajusta paletas, reducción de colores y tramado, incluidos los patrones Bayer. | Exporta imágenes, paletas y datos de proyecto para tu flujo de trabajo. |
-| Analiza la estructura de los píxeles y los artefactos de compresión antes de ajustar el resultado. | Navega con zoom, vista en miniatura e historial de edición. | Cambia entre los espacios de restauración, edición, spritesheet y exportación. |
+| Reconstruye una cuadrícula coherente en imágenes generadas por IA o reescaladas. | Compara el original y la reparación con vistas A/B y 1:1. | Exporta PNG/WebP nítidos con escalado de vecino más cercano. |
+| Reduce desenfoque, interpolación y artefactos JPEG mientras ajustas la resolución lógica. | Ajusta paletas y aplica dithering, incluidos Bayer 2×2, 4×4 y 8×8. | Guarda ajustes con paleta y tipo de dithering para volver a aplicarlos con un clic. |
+| Inspecciona la estructura probable de píxeles y ajusta el resultado, en vez de confiar en una ampliación automática. | Edita píxeles, gestiona paletas y revisa cambios en el historial. | Prepara spritesheets y exporta metadatos de atlas. |
 
-> **Restauración con control.** El resultado depende de la imagen original y de los ajustes. Usa la comparación del original con el resultado para revisar los bordes, los grupos de color y los detalles antes de exportar.
+> **Limpieza práctica, no ampliación mágica.** El resultado depende de la imagen original y de los ajustes. Compara a escala 1:1, afina la cuadrícula lógica y la paleta, y exporta con vecino más cercano para evitar añadir desenfoque.
 
 ## De la importación a la exportación
 
@@ -83,7 +83,8 @@ PixelRestore es una **herramienta de restauración de pixel art y edición de sp
 | **Color** | Análisis y reducción de paletas, controles de tramado e importación y exportación de paletas. |
 | **Exportación de recursos** | Imágenes PNG/WebP, empaquetado de spritesheets y metadatos de atlas JSON. |
 | **Exportación de paletas** | Formatos GPL, HEX, JSON y PNG. |
-| **Espacio de trabajo** | Paneles acoplables, varios diseños, historial de documentos y serialización de proyectos. |
+| **Ajustes predeterminados** | Guarda, renombra, borra y reaplica localmente combinaciones con nombre de paleta y tipo de dithering. No se guarda el tamaño del patrón. |
+| **Espacio de trabajo** | Paneles acoplables, varios diseños, historial, proyectos y proporción configurable (diseño libre predeterminado). |
 | **Idiomas de la interfaz** | Español e inglés. |
 | **Tecnologías** | React · TypeScript · Vite · Tailwind CSS. |
 
@@ -128,17 +129,17 @@ assets/       Recursos de ejemplo y capturas de pantalla
 
 </details>
 
-## Comentarios y contribuciones
+## Comentarios
 
-¿Encontraste un problema con la restauración o tienes una idea para mejorar el estudio? [Abre un issue](https://github.com/Tolgrim-arch/PixelRestore/issues) e incluye los pasos para reproducirlo, los ajustes usados y una imagen de ejemplo que tengas permiso para compartir. Para contribuir con código, describe el cambio y comprueba que `npm run build` finalice correctamente.
+¿Encontraste un problema con la reparación o tienes una idea para mejorar el estudio? [Abre un issue](https://github.com/Tolgrim-arch/PixelRestore/issues) e incluye los pasos para reproducirlo, los ajustes usados y una imagen de ejemplo que tengas permiso para compartir.
 
 ## Licencia
 
-PixelRestore se distribuye bajo la **[licencia MIT](LICENSE)**. Los componentes de terceros conservan sus respectivas licencias; consulta los [avisos de terceros](THIRD_PARTY_NOTICES.md). Las ilustraciones que aparecen en las capturas pertenecen a sus respectivos titulares.
+PixelRestore se puede usar gratis para fines personales y no comerciales. **No se permite el uso comercial, la redistribución, la sublicencia ni la modificación** sin permiso previo por escrito. Esta es una licencia restrictiva personalizada, no una licencia de código abierto. Consulta los términos completos en [LICENSE](LICENSE). Los componentes de terceros conservan sus respectivas licencias; revisa los [avisos de terceros](THIRD_PARTY_NOTICES.md). Las ilustraciones de las capturas pertenecen a sus respectivos titulares.
 
 ---
 
 <p align="center">
-  <b>Dale a cada píxel el lugar que merece.</b><br />
+  <b>Repara la cuadrícula. Recupera el píxel.</b><br />
   <a href="https://tolgrim-arch.github.io/PixelRestore/">Abrir PixelRestore →</a>
 </p>

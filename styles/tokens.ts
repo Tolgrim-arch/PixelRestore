@@ -324,16 +324,21 @@ html, body, #root {
   background-color: #0C0E11;
 }
 
-.pr-app-16x9 {
+.pr-app-frame {
   position: relative;
-  width: min(100vw, calc(100vh * 16 / 9));
-  height: min(100vh, calc(100vw * 9 / 16));
-  aspect-ratio: 16 / 9;
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   background-color: var(--bg-base);
   box-shadow: 0 0 0 1px var(--border-subtle);
+}
+
+.pr-app-frame-locked {
+  width: min(100vw, calc(100vh * var(--studio-ratio-w) / var(--studio-ratio-h)));
+  height: min(100vh, calc(100vw * var(--studio-ratio-h) / var(--studio-ratio-w)));
+  aspect-ratio: var(--studio-ratio-w) / var(--studio-ratio-h);
 }
 
 /* Global Keyboard Accessibility Focus Ring (Mouse clicks stay clean) */
@@ -889,9 +894,9 @@ export function ensureStudioTokensInjected(): void {
 }
 
 /**
- * Returns the live bounding rectangle of the locked 16:9 studio frame,
+ * Returns the live bounding rectangle of the studio frame,
  * falling back to the window viewport if not yet mounted.
- * Used to clamp popovers, dropdowns, tooltips, and context menus strictly inside 16:9.
+ * Used to clamp popovers, dropdowns, tooltips, and context menus to the visible workspace.
  */
 export function getStudioFrameRect(): {
   left: number;
@@ -903,7 +908,7 @@ export function getStudioFrameRect(): {
 } {
   if (typeof document !== 'undefined') {
     const frame = document.querySelector<HTMLElement>(
-      '[data-studio-frame="16x9"]',
+      '[data-studio-frame]',
     );
     if (frame) {
       const r = frame.getBoundingClientRect();
@@ -924,7 +929,7 @@ export function getStudioFrameRect(): {
   return {left: 0, top: 0, right: w, bottom: h, width: w, height: h};
 }
 
-// Inject tokens synchronously at module evaluation so first paint has full contrast & 16:9 layout
+// Inject tokens synchronously at module evaluation so first paint has the studio layout.
 if (typeof document !== 'undefined') {
   ensureStudioTokensInjected();
 }

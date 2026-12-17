@@ -7,11 +7,11 @@ import type {TranslationKey} from './en';
 export const es: Record<TranslationKey, string> = {
   // Brand & App Shell
   'app.name': 'PixelRestore',
-  'app.tagline': 'Estudio 1:1',
-  'app.brandTooltip': 'PixelRestore — Estudio de Restauración Pixel Art',
+  'app.tagline': 'Reparación de pixel art',
+  'app.brandTooltip': 'PixelRestore — Reparación de pixel art de IA y reescalado',
   'app.initializing': 'Inicializando motor PixelRestore...',
   'app.startDescription':
-    'Reconstrucción de cuadrícula lógica, anti-interpolación OKLab, gestión de paletas y exportación PNG 1:1 local.',
+    'Repara cuadrículas irregulares de IA, mejora imágenes reescaladas, ajusta paletas y exporta pixel art nítido.',
   'app.openStudio': 'Abrir estudio',
   'app.shortcutsAndGuide': 'Atajos y guía',
   'app.openSample': 'Abrir muestra de prueba',
@@ -943,6 +943,14 @@ export const es: Record<TranslationKey, string> = {
 
   'palette.presetsTitle': 'Paletas predefinidas',
   'palette.presetsTooltip': 'Remapea todos los píxeles del sprite a una paleta clásica curada usando distancia perceptual OKLab.',
+  'palette.savedPresetsTitle': 'Mis ajustes predeterminados',
+  'palette.savedPresetsTooltip': 'Guarda localmente esta paleta y el tipo de dithering para volver a aplicarlos con un clic. No se guarda el tamaño del patrón.',
+  'palette.savedPresetName': 'Nombre del ajuste',
+  'palette.savedPresetSave': 'Guardar',
+  'palette.savedPresetApply': 'Aplicar',
+  'palette.savedPresetRename': 'Renombrar ajuste {name}',
+  'palette.savedPresetDelete': 'Borrar ajuste {name}',
+  'palette.savedPresetDeleteShort': 'Borrar',
   'palette.activeBadge': 'Activa',
   'palette.originalBadge': 'Original',
   'palette.resetPresetTip': 'Volver a la paleta original del sprite',
@@ -1459,6 +1467,8 @@ export const es: Record<TranslationKey, string> = {
   'prefs.canvasCompare': 'Lienzo y comparación',
   'prefs.autoPixelGrid': 'Mostrar cuadrícula de píxeles automáticamente desde 400% zoom',
   'prefs.syncSideBySide': 'Sincronizar zoom y desplazamiento en Lado a lado',
+  'prefs.lockStudioAspectRatio': 'Bloquear el espacio de trabajo a una proporción',
+  'prefs.studioAspectRatio': 'Proporción del espacio de trabajo',
 
   'prefs.surfaceTheme': 'Tema de superficie neutra',
   'appearance.surface.standard': 'Grafito estándar',
@@ -1571,7 +1581,7 @@ export const es: Record<TranslationKey, string> = {
   'about.title': 'Acerca de PixelRestore',
   'about.envDesktop': 'Entorno Escritorio',
   'about.envWeb': 'Entorno Web local',
-  'about.tagline': 'Estudio local de restauración y edición de pixel art 1:1',
+  'about.tagline': 'Reparación local de pixel art generado por IA o reescalado',
   'about.archHeading': 'Arquitectura de procesamiento',
   'about.archBefore': 'Ejecución local mediante ',
   'about.archAfter': '. Algoritmos deterministas de cuadrícula, espacio perceptual OKLab y empaquetado ZIP estándar sin servicios externos.',

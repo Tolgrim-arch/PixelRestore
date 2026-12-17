@@ -310,7 +310,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
     }
   }, [openSubIndex, activeSubParent, subPos.left, subPos.top, subPos.flipLeft]);
 
-  // Clamp main dropdown strictly inside the 16:9 studio frame bounds
+  // Clamp the main dropdown inside the visible studio frame.
   useLayoutEffect(() => {
     if (openMenuIdx === null || !dropdownRef.current) return;
     const rect = dropdownRef.current.getBoundingClientRect();
@@ -652,7 +652,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
             className="hidden sm:block h-4 w-[1px] bg-[var(--border-subtle)] mr-1.5 shrink-0"
           />
 
-          {/* Full 6-Tab Workspace Strip on >= 1220px 16:9 Studio Frame */}
+          {/* Full 6-Tab Workspace Strip on wider studio frames */}
           {showFullWorkspaceStrip ? (
             <div
               role="tablist"
@@ -684,7 +684,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
               })}
             </div>
           ) : (
-            /* Compact Responsive Dropdown Selector on < 1220px 16:9 Studio Frame (zero clipping/overflow) */
+            /* Compact selector on narrower studio frames to prevent clipping. */
             <div className="flex items-center min-w-0">
               <button
                 ref={wsTriggerRef}

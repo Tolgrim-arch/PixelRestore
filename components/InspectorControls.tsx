@@ -180,7 +180,7 @@ export const InspectorInteractionProvider: React.FC<{
     [showTooltip, hideTooltip, openContextMenu, closeContextMenu],
   );
 
-  // Position floating tooltip cleanly inside the 16:9 studio frame bounds
+  // Position floating tooltips inside the visible studio frame.
   const tooltipStyle = useMemo<React.CSSProperties | null>(() => {
     if (!tooltip || typeof window === 'undefined') return null;
     const maxW = 230;

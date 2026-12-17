@@ -4,13 +4,13 @@
 
 # PixelRestore
 
-### Bring clarity back to every pixel.
+### Give every pixel a consistent grid.
 
-**An open-source pixel-art restoration studio for your browser.**<br />
-Recover pixel structure, refine palettes, compare results and prepare sprites for export.
+**Repair AI-generated and rescaled pixel art in your browser.**<br />
+Rebuild inconsistent pixel grids, sharpen blurry artwork, refine palettes and export clean sprites.
 
 [![Open PixelRestore](https://img.shields.io/badge/OPEN_THE_STUDIO-78BBD3?style=for-the-badge&logo=googlechrome&logoColor=101418)](https://tolgrim-arch.github.io/PixelRestore/)
-[![MIT License](https://img.shields.io/badge/LICENSE-MIT-24292f?style=for-the-badge)](LICENSE)
+[![Personal use](https://img.shields.io/badge/LICENSE-PERSONAL_USE_ONLY-24292f?style=for-the-badge)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/BUILT_WITH-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 **Restore · Refine · Compare · Export**
@@ -29,17 +29,17 @@ Recover pixel structure, refine palettes, compare results and prepare sprites fo
 
 ---
 
-## A focused studio for pixel art
+## Repair pixel art from AI or the web
 
-PixelRestore is a browser-based **pixel-art restoration tool and sprite editor** for artists and game developers working with blurred, rescaled or compression-damaged images. Its desktop-style workspace brings image analysis, restoration controls, palette tools and export options into one place.
+Image generators often produce artwork that looks like pixel art but does not follow a consistent pixel grid. Images downloaded from Pinterest and other sites may also be enlarged, resampled or blurred. PixelRestore is a browser-based **pixel-art repair studio** that helps you find a cleaner logical resolution, reconstruct crisp pixel structure, refine colors and export a pixel-perfect result.
 
 | Restore structure | Refine the details | Prepare your assets |
 | :--- | :--- | :--- |
-| Choose conservative, balanced or aggressive restoration profiles. | Inspect original and restored images with A/B comparison and 1:1 viewing. | Work with spritesheets and export packed sprites with atlas metadata. |
-| Use dedicated bilinear recovery and JPEG artifact cleanup controls. | Adjust palettes, color reduction and dithering, including Bayer patterns. | Export images, palettes and project data for your workflow. |
-| Analyze pixel structure and compression artifacts before tuning the result. | Navigate with zoom, a miniature preview and editing history. | Switch between restoration, editing, spritesheet and export workspaces. |
+| Reconstruct a consistent pixel grid from AI-generated or rescaled images. | Compare the source and repair using A/B and 1:1 views. | Export sharp PNG/WebP images with nearest-neighbor scaling. |
+| Reduce blur, interpolation and JPEG artifacts while tuning logical dimensions. | Refine color palettes and apply dithering, including Bayer 2×2, 4×4 and 8×8. | Save named palette-and-dithering presets for one-click reuse. |
+| Inspect likely pixel structure and adjust the result instead of trusting a blind upscale. | Edit pixels, manage palettes and review each change in history. | Prepare spritesheets and export atlas metadata. |
 
-> **Made for deliberate restoration.** Results depend on the source image and settings. Use the original/restored comparison to judge edges, color clusters and detail before exporting.
+> **Designed for practical cleanup, not magic upscaling.** Results depend on the source image and settings. Compare at 1:1, tune the logical grid and palette, then export with nearest-neighbor scaling to avoid adding blur.
 
 ## From import to export
 
@@ -81,7 +81,8 @@ PixelRestore is a browser-based **pixel-art restoration tool and sprite editor**
 | **Color** | Palette analysis and reduction, dithering controls and palette import/export. |
 | **Asset output** | PNG/WebP image output, spritesheet packing and JSON atlas metadata. |
 | **Palette output** | GPL, HEX, JSON and PNG palettes. |
-| **Workspace** | Dockable panels, multiple workspace layouts, document history and project serialization. |
+| **Presets** | Save, rename, delete and reapply named palette + dithering-mode combinations locally. Dither pattern size is intentionally not stored. |
+| **Workspace** | Dockable panels, multiple workspace layouts, document history, project serialization and configurable aspect ratio (free layout by default). |
 | **Languages** | English and Spanish interface. |
 | **Stack** | React · TypeScript · Vite · Tailwind CSS. |
 
@@ -126,17 +127,17 @@ assets/       Sample assets and interface screenshots
 
 </details>
 
-## Feedback and contributions
+## Feedback
 
-Found a restoration issue or have an idea for the studio? [Open an issue](https://github.com/Tolgrim-arch/PixelRestore/issues) with the steps to reproduce it, your settings and a sample image you have permission to share. For code contributions, describe the change and check that `npm run build` passes.
+Found a repair issue or have an idea for the studio? [Open an issue](https://github.com/Tolgrim-arch/PixelRestore/issues) with the steps to reproduce it, your settings and a sample image you have permission to share.
 
 ## License
 
-PixelRestore is released under the **[MIT License](LICENSE)**. Third-party software retains its respective licenses; see [Third-Party Notices](THIRD_PARTY_NOTICES.md). Artwork shown in screenshots belongs to its respective rights holders.
+PixelRestore is free to use for personal, non-commercial purposes. **Commercial use, redistribution, sublicensing and modification are not permitted** without prior written permission. This is a custom restrictive license, not an open-source license. See [LICENSE](LICENSE) for the full terms. Third-party software retains its respective licenses; see [Third-Party Notices](THIRD_PARTY_NOTICES.md). Artwork shown in screenshots belongs to its respective rights holders.
 
 ---
 
 <p align="center">
-  <b>Give every pixel its place.</b><br />
+  <b>Repair the grid. Restore the pixel.</b><br />
   <a href="https://tolgrim-arch.github.io/PixelRestore/">Open PixelRestore →</a>
 </p>

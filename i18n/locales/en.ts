@@ -6,11 +6,11 @@
 export const en = {
   // Brand & App Shell
   'app.name': 'PixelRestore',
-  'app.tagline': '1:1 Studio',
-  'app.brandTooltip': 'PixelRestore — Pixel Art Restoration Studio',
+  'app.tagline': 'Pixel Art Repair',
+  'app.brandTooltip': 'PixelRestore — AI & Rescaled Pixel Art Repair Studio',
   'app.initializing': 'Initializing PixelRestore engine...',
   'app.startDescription':
-    'Logical grid reconstruction, OKLab anti-interpolation, palette management, and local 1:1 PNG export.',
+    'Repair inconsistent AI pixel grids, sharpen rescaled artwork, refine palettes, and export crisp pixel art.',
   'app.openStudio': 'Open Studio',
   'app.shortcutsAndGuide': 'Shortcuts & Guide',
   'app.openSample': 'Open sample sprite',
@@ -942,6 +942,14 @@ export const en = {
 
   'palette.presetsTitle': 'Preset Palettes',
   'palette.presetsTooltip': 'Remaps all sprite pixels to a curated classic palette using perceptual OKLab distance.',
+  'palette.savedPresetsTitle': 'My presets',
+  'palette.savedPresetsTooltip': 'Save this palette and dithering mode locally for one-click reuse. Dither pattern size is not saved.',
+  'palette.savedPresetName': 'Preset name',
+  'palette.savedPresetSave': 'Save',
+  'palette.savedPresetApply': 'Apply',
+  'palette.savedPresetRename': 'Rename preset {name}',
+  'palette.savedPresetDelete': 'Delete preset {name}',
+  'palette.savedPresetDeleteShort': 'Delete',
   'palette.activeBadge': 'Active',
   'palette.originalBadge': 'Original',
   'palette.resetPresetTip': 'Restore sprite original palette',
@@ -1458,6 +1466,8 @@ export const en = {
   'prefs.canvasCompare': 'Canvas & Comparison',
   'prefs.autoPixelGrid': 'Show pixel grid automatically at 400% zoom and above',
   'prefs.syncSideBySide': 'Synchronize zoom and pan in Side by Side view',
+  'prefs.lockStudioAspectRatio': 'Lock the studio canvas to an aspect ratio',
+  'prefs.studioAspectRatio': 'Studio aspect ratio',
 
   'prefs.surfaceTheme': 'Neutral Surface Theme',
   'appearance.surface.standard': 'Standard Graphite',
@@ -1570,7 +1580,7 @@ export const en = {
   'about.title': 'About PixelRestore',
   'about.envDesktop': 'Desktop Environment',
   'about.envWeb': 'Local Web Environment',
-  'about.tagline': 'Local 1:1 pixel art restoration and editing studio',
+  'about.tagline': 'Repair AI-generated and rescaled pixel art, locally',
   'about.archHeading': 'Processing Architecture',
   'about.archBefore': '100% local execution powered by ',
   'about.archAfter': '. Deterministic grid analysis, perceptual OKLab color space, and standard ZIP packaging with zero external services.',

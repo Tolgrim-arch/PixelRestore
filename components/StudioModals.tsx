@@ -55,6 +55,8 @@ export interface StudioPreferences {
   defaultProfile: ProfileId;
   autoPixelGrid: boolean;
   syncSideBySide: boolean;
+  lockStudioAspectRatio: boolean;
+  studioAspectRatio: StudioFrameRatio;
   // Appearance
   surfaceTheme: SurfaceThemeId;
   accentPreset: AccentPresetId;
@@ -64,12 +66,28 @@ export interface StudioPreferences {
   showTooltips: boolean;
 }
 
+export type StudioFrameRatio = '16:9' | '16:10' | '4:3' | '3:2' | '1:1' | '21:9';
+
+export const STUDIO_FRAME_RATIOS: Record<
+  StudioFrameRatio,
+  {width: number; height: number}
+> = {
+  '16:9': {width: 16, height: 9},
+  '16:10': {width: 16, height: 10},
+  '4:3': {width: 4, height: 3},
+  '3:2': {width: 3, height: 2},
+  '1:1': {width: 1, height: 1},
+  '21:9': {width: 21, height: 9},
+};
+
 export const DEFAULT_PREFERENCES: StudioPreferences = {
   showCropOnImport: true,
   confirmUnsavedClose: true,
   defaultProfile: 'balanced',
   autoPixelGrid: false,
   syncSideBySide: true,
+  lockStudioAspectRatio: false,
+  studioAspectRatio: '16:9',
   surfaceTheme: 'standard',
   accentPreset: 'technicalBlue',
   uiDensity: 'standard',
@@ -109,6 +127,18 @@ export function loadStudioPreferences(): StudioPreferences {
         typeof parsed.syncSideBySide === 'boolean'
           ? parsed.syncSideBySide
           : DEFAULT_PREFERENCES.syncSideBySide,
+      lockStudioAspectRatio:
+        typeof parsed.lockStudioAspectRatio === 'boolean'
+          ? parsed.lockStudioAspectRatio
+          : DEFAULT_PREFERENCES.lockStudioAspectRatio,
+      studioAspectRatio:
+        typeof parsed.studioAspectRatio === 'string' &&
+        Object.prototype.hasOwnProperty.call(
+          STUDIO_FRAME_RATIOS,
+          parsed.studioAspectRatio,
+        )
+          ? (parsed.studioAspectRatio as StudioFrameRatio)
+          : DEFAULT_PREFERENCES.studioAspectRatio,
       surfaceTheme:
         parsed.surfaceTheme && parsed.surfaceTheme in SURFACE_THEMES
           ? parsed.surfaceTheme
@@ -729,6 +759,37 @@ export const PreferencesModal: React.FC<PreferencesModalProps> = ({
                 label={t('prefs.syncSideBySide')}
                 className="w-full"
               />
+              <StudioSwitch
+                checked={preferences.lockStudioAspectRatio}
+                onChange={(v) => update({lockStudioAspectRatio: v})}
+                label={t('prefs.lockStudioAspectRatio')}
+                className="w-full"
+              />
+              <div className="flex items-center justify-between gap-3">
+                <label
+                  htmlFor="pref-studio-aspect-ratio"
+                  className="text-[12px] text-[var(--text-primary)]">
+                  {t('prefs.studioAspectRatio')}
+                </label>
+                <select
+                  id="pref-studio-aspect-ratio"
+                  value={preferences.studioAspectRatio}
+                  disabled={!preferences.lockStudioAspectRatio}
+                  onChange={(e) =>
+                    update({
+                      studioAspectRatio: e.target.value as StudioFrameRatio,
+                    })
+                  }
+                  className="pr-select !h-[26px] w-[132px] disabled:opacity-50">
+                  {(Object.keys(STUDIO_FRAME_RATIOS) as StudioFrameRatio[]).map(
+                    (ratio) => (
+                      <option key={ratio} value={ratio}>
+                        {ratio}
+                      </option>
+                    ),
+                  )}
+                </select>
+              </div>
             </div>
           </div>
         )}
