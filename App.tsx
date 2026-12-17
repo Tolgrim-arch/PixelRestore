@@ -1,3 +1,4 @@
+import {WelcomeComparison} from './components/WelcomeComparison';
 // tslint:disable
 /* eslint-disable */
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
@@ -8391,7 +8392,10 @@ function PixelRestoreStudio() {
         dragDepthRef.current = 0;
         setDragOver(false);
         const f = e.dataTransfer.files?.[0];
-        if (f) importImageFile(f);
+        if (f) {
+          if (gameState.status === 'START') initGame();
+          importImageFile(f);
+        }
       }}>
       {/* Hidden Image File Input */}
       <input
@@ -8401,7 +8405,10 @@ function PixelRestoreStudio() {
         className="hidden"
         onChange={(e) => {
           const f = e.target.files?.[0];
-          if (f) importImageFile(f);
+          if (f) {
+            if (gameState.status === 'START') initGame();
+            importImageFile(f);
+          }
           e.target.value = '';
         }}
       />
@@ -9547,9 +9554,8 @@ function PixelRestoreStudio() {
       {/* ================= START SCREEN (Sober Desktop Entry · Short-Landscape Safe) ================= */}
       {gameState.status === 'START' && !autoStartPending && assetsReady && (
         <MenuOverlay tone="neutral" zIndex={40}>
-          <div className="pr-popover w-full max-w-md max-h-[calc(100%-16px)] overflow-y-auto flex flex-col overflow-hidden">
-            {/* Unified 36px Flat Header with Prominent Language Switcher */}
-            <div className="h-[36px] min-h-[36px] px-3.5 bg-[var(--bg-base)] border-b border-[var(--border-subtle)] flex items-center justify-between gap-2 shrink-0">
+          <div className="pr-popover welcome">
+            <div className="welcome-bar">
               <div className="flex items-center gap-2 min-w-0">
                 <div className="w-[18px] h-[18px] rounded-[3px] bg-[var(--bg-control)] border border-[var(--border-subtle)] text-[var(--accent)] font-mono font-bold text-[10px] flex items-center justify-center shrink-0">
                   Px
@@ -9597,79 +9603,44 @@ function PixelRestoreStudio() {
               </div>
             </div>
 
-            <div className="p-5 [@media(max-height:450px)]:p-3 flex flex-col gap-3 [@media(max-height:450px)]:gap-1.5">
-              <p className="text-[12px] text-[var(--text-secondary)] text-left leading-snug line-clamp-2">
-                {t('app.startDescription')}
-              </p>
-
-              <div className="w-full grid grid-cols-1 [@media(max-height:450px)]:grid-cols-2 gap-2">
-                <button
-                  onClick={initGame}
-                  autoFocus
-                  data-testid="start-button"
-                  style={{color: '#131518', WebkitTextFillColor: '#131518'}}
-                  className="pr-btn-primary w-full !h-auto min-h-[48px] px-4 py-2.5 [@media(max-height:450px)]:py-2 !text-[13px] !text-[#131518] font-semibold">
-                  <UiIconPlay size={16} className="!text-[#131518] shrink-0" />
-                  <span
-                    style={{color: '#131518', WebkitTextFillColor: '#131518'}}
-                    className="!text-[#131518] font-semibold">
-                    {t('app.openStudio')}
-                  </span>
+            <div className="welcome-main">
+              <WelcomeComparison source={sourceBuffer} result={logicalBuffer} />
+              <div className="welcome-actions">
+                <h2>{t('app.welcomeTitle')}</h2>
+                <p>{t('app.startDescription')}</p>
+                <button className="pr-btn-primary" autoFocus
+                  onClick={() => fileInputRef.current?.click()}>
+                  <UiIconUpload size={17} />
+                  {t('app.importImage')}
                 </button>
-                <button
-                  onClick={() => setIsHowToPlayOpen(true)}
-                  className="pr-btn w-full !h-auto min-h-[48px] px-4 py-2 !text-[13px] font-medium">
-                  <UiIconHelp size={16} />
-                  <span>{t('app.shortcutsAndGuide')}</span>
+                <button className="pr-btn" onClick={initGame} data-testid="start-button">
+                  <UiIconPlay size={16} />
+                  {t('app.openStudio')}
                 </button>
               </div>
-
-              <div className="w-full pt-2 border-t border-[var(--border-subtle)] space-y-1.5 [@media(max-height:450px)]:hidden">
-                <div className="text-[11px] font-medium text-[var(--text-secondary)] text-left">
-                  {t('app.openSample')}
-                </div>
-                <div className="grid grid-cols-3 gap-1.5">
-                  {SAMPLE_SPRITES.map((sp) => {
-                    const sLabel = translateSampleLabel(sp.id, locale);
-                    const aspect =
-                      sp.id === 'sample_crystal_slime'
-                        ? getConfig('assetSampleCrystalSlimeAspectRatio')
-                        : sp.id === 'sample_amber_potion'
-                          ? getConfig('assetSampleAmberPotionAspectRatio')
-                          : getConfig('assetSampleRelicBladeAspectRatio');
-                    const thumbH = 40;
-                    const thumbW = Math.min(68, Math.round(thumbH * aspect));
-                    return (
-                      <button
-                        key={sp.id}
-                        onClick={() => {
-                          loadSampleSprite(sp.id);
-                          initGame();
-                        }}
-                        className="flex flex-col items-center p-2 rounded-[3px] bg-[var(--bg-base)] hover:bg-[var(--bg-control)] border border-[var(--border-subtle)] transition-colors gap-1.5 cursor-pointer">
-                        <div className="h-10 flex items-center justify-center">
-                          {assets[sp.id] ? (
-                            <img
-                              src={ASSETS_MANIFEST[sp.id]}
-                              alt={sLabel}
-                              style={{
-                                width: `${thumbW}px`,
-                                height: `${thumbH}px`,
-                                imageRendering: 'pixelated',
-                              }}
-                              className="object-contain"
-                            />
-                          ) : (
-                            <div className="w-8 h-8 rounded-[3px] bg-[var(--bg-control)]" />
-                          )}
-                        </div>
-                        <span className="text-[11px] font-medium text-[var(--text-primary)] text-center leading-tight">
-                          {sLabel}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+            </div>
+            <div className="welcome-footer">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span>{t('app.openSample')}</span>
+                <button onClick={() => setIsHowToPlayOpen(true)}
+                  className="flex items-center gap-1 text-[var(--accent)] hover:underline">
+                  <UiIconHelp size={14} />
+                  {t('app.shortcutsAndGuide')}
+                </button>
+              </div>
+              <div className="welcome-samples">
+                {SAMPLE_SPRITES.map((sp) => {
+                  const sLabel = translateSampleLabel(sp.id, locale);
+                  return (
+                    <button key={sp.id} onClick={() => {
+                      loadSampleSprite(sp.id);
+                      initGame();
+                    }}>
+                      <img src={ASSETS_MANIFEST[sp.id]} alt="" />
+                      {sLabel}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
