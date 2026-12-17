@@ -66,18 +66,20 @@ export interface StudioPreferences {
   showTooltips: boolean;
 }
 
-export type StudioFrameRatio = '16:9' | '16:10' | '4:3' | '3:2' | '1:1' | '21:9';
+export type StudioFrameRatio = keyof typeof STUDIO_FRAME_RATIOS;
 
-export const STUDIO_FRAME_RATIOS: Record<
-  StudioFrameRatio,
-  {width: number; height: number}
-> = {
+export const STUDIO_FRAME_RATIOS = {
   '16:9': {width: 16, height: 9},
   '16:10': {width: 16, height: 10},
   '4:3': {width: 4, height: 3},
   '3:2': {width: 3, height: 2},
   '1:1': {width: 1, height: 1},
   '21:9': {width: 21, height: 9},
+  '1280 × 720': {width: 1280, height: 720, fixed: true},
+  '1280 × 960': {width: 1280, height: 960, fixed: true},
+  '1600 × 900': {width: 1600, height: 900, fixed: true},
+  '1920 × 1080': {width: 1920, height: 1080, fixed: true},
+  '2560 × 1440': {width: 2560, height: 1440, fixed: true},
 };
 
 export const DEFAULT_PREFERENCES: StudioPreferences = {

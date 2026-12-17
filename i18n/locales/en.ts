@@ -1466,8 +1466,8 @@ export const en = {
   'prefs.canvasCompare': 'Canvas & Comparison',
   'prefs.autoPixelGrid': 'Show pixel grid automatically at 400% zoom and above',
   'prefs.syncSideBySide': 'Synchronize zoom and pan in Side by Side view',
-  'prefs.lockStudioAspectRatio': 'Lock the studio canvas to an aspect ratio',
-  'prefs.studioAspectRatio': 'Studio aspect ratio',
+  'prefs.lockStudioAspectRatio': 'Limit editor size',
+  'prefs.studioAspectRatio': 'Aspect ratio or resolution',
 
   'prefs.surfaceTheme': 'Neutral Surface Theme',
   'appearance.surface.standard': 'Standard Graphite',

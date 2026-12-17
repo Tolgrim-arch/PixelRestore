@@ -712,7 +712,9 @@ function PixelRestoreStudio() {
     const prefs = loadStudioPreferences();
     if (!prefs.lockStudioAspectRatio) return {w: vw, h: vh};
     const ratio = STUDIO_FRAME_RATIOS[prefs.studioAspectRatio];
-    const scale = Math.min(vw / ratio.width, vh / ratio.height);
+    const scale = Math.min(
+      vw / ratio.width, vh / ratio.height, 'fixed' in ratio ? 1 : Infinity,
+    );
     return {
       w: Math.round(ratio.width * scale),
       h: Math.round(ratio.height * scale),
@@ -720,24 +722,7 @@ function PixelRestoreStudio() {
   });
   useEffect(() => {
     const el = studioFrameRef.current;
-    const updateFromWindow = () => {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const prefs = preferencesRef.current;
-      const ratio = STUDIO_FRAME_RATIOS[prefs.studioAspectRatio];
-      const scale = prefs.lockStudioAspectRatio
-        ? Math.min(vw / ratio.width, vh / ratio.height)
-        : 1;
-      const nw = Math.round(ratio.width * scale);
-      const nh = Math.round(ratio.height * scale);
-      setFrameSize((prev) =>
-        prev.w === nw && prev.h === nh ? prev : {w: nw, h: nh},
-      );
-    };
-    if (!el) {
-      window.addEventListener('resize', updateFromWindow);
-      return () => window.removeEventListener('resize', updateFromWindow);
-    }
+    if (!el) return;
     const measure = () => {
       const r = el.getBoundingClientRect();
       if (r.width < 16 || r.height < 16) return;
@@ -8371,6 +8356,9 @@ function PixelRestoreStudio() {
     '--studio-ratio-h': number;
   } = {
     fontFamily: TOKENS.fontSans,
+    ...(preferences.lockStudioAspectRatio && 'fixed' in ratio
+      ? {maxWidth: ratio.width, maxHeight: ratio.height}
+      : {}),
     '--studio-ratio-w': ratio.width,
     '--studio-ratio-h': ratio.height,
   };
