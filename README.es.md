@@ -143,6 +143,10 @@ assets/       Recursos de ejemplo y capturas de pantalla
 
 ## Comentarios
 
+## Colaboradores
+
+Esta versión se preparó en colaboración con Codex y Claude.
+
 ¿Encontraste un problema con la reparación o tienes una idea para mejorar el estudio? [Abre un issue](https://github.com/Tolgrim-arch/PixelRestore/issues) e incluye los pasos para reproducirlo, los ajustes usados y una imagen de ejemplo que tengas permiso para compartir.
 
 ## Licencia
