@@ -701,7 +701,7 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
               type="button"
               disabled={selectedCount === 0 || batchProgress.running}
               onClick={onExportBatchZip}
-              title={t('batch.exportZipTip')}
+              data-studio-tip={t('batch.exportZipTip')}
               className="pr-btn !h-[22px] !px-2 !text-[11px]">
               <UiIconPackage size={13} />
               <span>{t('batch.zipAtlas')}</span>
@@ -818,7 +818,7 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
                       setDragIdx(idx);
                       setHoverIdx(idx);
                     }}
-                    title={t('batch.reorderTip')}
+                    data-studio-tip={t('batch.reorderTip')}
                     aria-label={t('batch.reorderAria', {name: sl.name})}
                     className="w-[14px] h-[28px] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-grab active:cursor-grabbing shrink-0">
                     <UiIconGripVertical size={12} />
@@ -837,7 +837,7 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenSliceInTab(sl)}
-                    title={t('batch.openInTabTip')}
+                    data-studio-tip={t('batch.openInTabTip')}
                     className="shrink-0 cursor-pointer">
                     <SpriteThumbCanvas
                       buffer={sl.restored ?? sl.source}
@@ -876,7 +876,7 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
                               setEditingId(sl.id);
                               setEditDraft(sl.name);
                             }}
-                            title={t('batch.dblClickRename')}
+                            data-studio-tip={t('batch.dblClickRename')}
                             className="font-mono text-[11px] font-medium text-[var(--text-primary)] truncate cursor-text">
                             {sl.name}
                           </span>
@@ -886,7 +886,7 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
                               setEditingId(sl.id);
                               setEditDraft(sl.name);
                             }}
-                            title={t('batch.renameTitle')}
+                            data-studio-tip={t('batch.renameTitle')}
                             aria-label={`${t('batch.renameTitle')}: ${sl.name}`}
                             className="w-[16px] h-[16px] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] shrink-0 cursor-pointer">
                             <IconPencil size={10} />
@@ -938,7 +938,7 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
                         disabled={idx === 0 || batchProgress.running}
                         onClick={() => onReorderSlices(idx, idx - 1)}
                         aria-label={`${t('batch.moveUp')}: ${sl.name}`}
-                        title={t('batch.moveUp')}
+                        data-studio-tip={t('batch.moveUp')}
                         className="pr-btn-ghost !w-[16px] !h-[14px] !p-0">
                         <UiIconChevronUp size={10} />
                       </button>
@@ -949,7 +949,7 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
                         }
                         onClick={() => onReorderSlices(idx, idx + 1)}
                         aria-label={`${t('batch.moveDown')}: ${sl.name}`}
-                        title={t('batch.moveDown')}
+                        data-studio-tip={t('batch.moveDown')}
                         className="pr-btn-ghost !w-[16px] !h-[14px] !p-0">
                         <UiIconChevronDown size={10} />
                       </button>
@@ -960,14 +960,14 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
                         normStatus === 'processing' || batchProgress.running
                       }
                       onClick={() => onRestoreSingleSlice(sl.id)}
-                      title={t('batch.restoreSingleTip')}
+                      data-studio-tip={t('batch.restoreSingleTip')}
                       className="pr-btn !h-[22px] !px-1.5 !text-[10px]">
                       {t('batch.restoreShort')}
                     </button>
                     <button
                       type="button"
                       onClick={() => onOpenSliceInTab(sl)}
-                      title={t('batch.openTabTitle')}
+                      data-studio-tip={t('batch.openTabTitle')}
                       className="pr-btn !h-[22px] !px-1.5 !text-[10px]">
                       {t('batch.openTabShort')}
                     </button>
@@ -975,7 +975,7 @@ export const BatchQueuePanel: React.FC<BatchQueuePanelProps> = ({
                       type="button"
                       disabled={batchProgress.running}
                       onClick={() => onRemoveSlice(sl.id)}
-                      title={t('batch.removeTip')}
+                      data-studio-tip={t('batch.removeTip')}
                       aria-label={t('batch.removeAria', {name: sl.name})}
                       className="pr-btn-ghost !h-[22px] !w-[20px] !p-0 text-[var(--text-secondary)] hover:text-[var(--semantic-error)]">
                       <UiIconClose size={12} />

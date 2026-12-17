@@ -1102,7 +1102,7 @@ export const PreferencesModal: React.FC<PreferencesModalProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => onResetSingleShortcut(cmd.id)}
-                                  title={t('prefs.resetShortcutTip')}
+                                  data-studio-tip={t('prefs.resetShortcutTip')}
                                   aria-label={t('prefs.resetShortcutAria', {
                                     label: cmd.label,
                                   })}
@@ -1229,7 +1229,7 @@ export const ResizeImageModal: React.FC<ResizeImageModalProps> = ({
                 ? t('controls.aspectLockedShort')
                 : t('controls.aspectFreeShort')
             }
-            title={
+            data-studio-tip={
               lockRatio
                 ? t('controls.aspectLockedShort')
                 : t('controls.aspectFreeShort')
@@ -1504,7 +1504,7 @@ export const CanvasSizeModal: React.FC<CanvasSizeModalProps> = ({
                   role="radio"
                   aria-checked={active}
                   aria-label={cellLabel}
-                  title={cellLabel}
+                  data-studio-tip={cellLabel}
                   onClick={() => setAnchor(cell.id)}
                   className={`w-[26px] h-[26px] rounded-[3px] border font-mono text-[11px] inline-flex items-center justify-center transition-colors ${
                     active

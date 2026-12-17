@@ -371,7 +371,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
                 key={m.id}
                 type="button"
                 aria-pressed={active}
-                title={m.tooltip}
+                data-studio-tip={m.tooltip}
                 onClick={() =>
                   onSelectViewMode(m.id, {toggleOffIfSame: Boolean(m.toggleOff)})
                 }
@@ -713,7 +713,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
                         e.stopPropagation();
                         toggleCategoryVisibility(cat.kind);
                       }}
-                      title={
+                      data-studio-tip={
                         isHidden
                           ? t('diagnostics.showCatOnCanvas', {label: cat.label})
                           : t('diagnostics.hideCatOnCanvas', {label: cat.label})
@@ -740,7 +740,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
                         e.stopPropagation();
                         onRepairCategory(cat.kind);
                       }}
-                      title={
+                      data-studio-tip={
                         pendingInCat.length > 0
                           ? t('diagnostics.repairCatTip', {
                               count: pendingInCat.length,
@@ -770,7 +770,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
                           <div
                             key={def.id}
                             onClick={() => onLocateDefect(def)}
-                            title={t('diagnostics.locateDefectTip')}
+                            data-studio-tip={t('diagnostics.locateDefectTip')}
                             className={`flex items-center justify-between gap-2 px-2.5 py-2 leading-snug cursor-pointer text-[11px] transition-colors ${
                               isSelected
                                 ? 'bg-[var(--bg-control)] border-l-2 border-l-[var(--accent)]'
@@ -800,7 +800,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
                               <div className="flex items-center gap-1 shrink-0">
                                 <button
                                   type="button"
-                                  title={t('diagnostics.repairDefectTip')}
+                                  data-studio-tip={t('diagnostics.repairDefectTip')}
                                   aria-label={t('diagnostics.repairDefectAria', {
                                     x: def.x,
                                     y: def.y,
@@ -814,7 +814,7 @@ export const DiagnosticsPanel: React.FC<DiagnosticsPanelProps> = ({
                                 </button>
                                 <button
                                   type="button"
-                                  title={t('diagnostics.ignoreDefectTip')}
+                                  data-studio-tip={t('diagnostics.ignoreDefectTip')}
                                   aria-label={t('diagnostics.ignoreDefectAria', {
                                     x: def.x,
                                     y: def.y,

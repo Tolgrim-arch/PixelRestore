@@ -124,7 +124,7 @@ const InlineColorSwatch: React.FC<{
       )}
       {editable && onChange ? (
         <label
-          title={t('context.editColorTitle', {hex})}
+          data-studio-tip={t('context.editColorTitle', {hex})}
           className="relative w-[16px] h-[16px] rounded-[3px] border border-[var(--border-strong)] hover:border-[var(--text-primary)] cursor-pointer overflow-hidden shrink-0 transition-colors duration-100"
           style={{
             backgroundColor: hex,
@@ -890,7 +890,7 @@ export const ContextualToolBar: React.FC<ContextualToolBarProps> = ({
             <button
               type="button"
               onClick={onFitView}
-              title={t('context.fitTooltip')}
+              data-studio-tip={t('context.fitTooltip')}
               className="pr-btn !h-[22px] !px-2 !text-[11px] shrink-0">
               {t('context.fit')}
             </button>
@@ -898,7 +898,7 @@ export const ContextualToolBar: React.FC<ContextualToolBarProps> = ({
               <button
                 type="button"
                 onClick={onCenterView}
-                title={t('context.centerTooltip')}
+                data-studio-tip={t('context.centerTooltip')}
                 className="pr-btn !h-[22px] !px-2 !text-[11px] shrink-0">
                 {t('context.center')}
               </button>
@@ -906,7 +906,7 @@ export const ContextualToolBar: React.FC<ContextualToolBarProps> = ({
             <button
               type="button"
               onClick={onZoom1to1}
-              title={t('context.native1xTooltip')}
+              data-studio-tip={t('context.native1xTooltip')}
               className={`pr-btn !h-[22px] !px-2 font-mono !text-[11px] shrink-0 ${
                 viewMode === 'native1x' ? 'pr-btn-active' : ''
               }`}>

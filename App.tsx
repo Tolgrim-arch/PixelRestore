@@ -7945,7 +7945,7 @@ function PixelRestoreStudio() {
       diagnostics:
         pendingDefectsCount > 0 ? (
           <span
-            title={t('dock.pendingDefectsBadge', {count: pendingDefectsCount})}
+            data-studio-tip={t('dock.pendingDefectsBadge', {count: pendingDefectsCount})}
             className="w-1.5 h-1.5 rounded-full bg-[var(--semantic-warn)] shrink-0"
           />
         ) : undefined,
@@ -8535,7 +8535,7 @@ function PixelRestoreStudio() {
                     }
                     gameAudio.playCrispClick();
                   }}
-                  title={t('dock.showDockablePanels')}
+                  data-studio-tip={t('dock.showDockablePanels')}
                   aria-label={t('dock.showPanelsAria')}
                   className="pr-btn-ghost !h-[26px] !px-2 !text-[11px] border-l border-[var(--border-subtle)] !rounded-none shrink-0">
                   <UiIconSettings size={14} />
@@ -9115,7 +9115,7 @@ function PixelRestoreStudio() {
                       });
                       gameAudio.playCrispClick();
                     }}
-                    title={t('dock.expandRightPanels')}
+                    data-studio-tip={t('dock.expandRightPanels')}
                     aria-label={t('dock.expandRightPanelsAria')}
                     className="w-full h-[24px] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-control)] border-b border-[var(--border-subtle)] cursor-pointer shrink-0">
                     <UiIconChevronLeft size={13} />
@@ -9136,7 +9136,7 @@ function PixelRestoreStudio() {
                             data-dock-tab={pid}
                             data-dock-zone={zid}
                             onClick={() => handleActivatePanelInZone(zid, pid)}
-                            title={t('dock.expandPanel', {label: pLabel})}
+                            data-studio-tip={t('dock.expandPanel', {label: pLabel})}
                             style={{writingMode: 'vertical-rl'}}
                             className="px-0.5 py-2 rounded-[3px] text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-control)] cursor-pointer transition-colors whitespace-nowrap">
                             {pLabel}
@@ -9267,7 +9267,7 @@ function PixelRestoreStudio() {
                 setPanelRecoveryOpen((v) => !v);
                 gameAudio.playCrispClick();
               }}
-              title={t('status.panelsTip')}
+              data-studio-tip={t('status.panelsTip')}
               className={`h-[18px] px-2 rounded-[3px] border text-[11px] font-sans font-medium inline-flex items-center gap-1 cursor-pointer transition-colors ${
                 panelRecoveryOpen
                   ? 'bg-[var(--accent-muted)] border-[var(--accent)] text-[var(--text-primary)]'
@@ -9408,7 +9408,7 @@ function PixelRestoreStudio() {
             <button
               type="button"
               onClick={() => handleSwitchLocale(locale === 'en' ? 'es' : 'en')}
-              title={t('lang.statusTooltip')}
+              data-studio-tip={t('lang.statusTooltip')}
               aria-label={t('lang.statusTooltip')}
               className="w-[28px] h-[18px] rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-control)] hover:bg-[var(--bg-control-hover)] hover:border-[var(--border-strong)] font-mono text-[11px] font-medium text-[var(--text-primary)] inline-flex items-center justify-center leading-none cursor-pointer transition-colors shrink-0">
               {locale.toUpperCase()}

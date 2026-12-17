@@ -210,7 +210,7 @@ export const StudioContextMenu: React.FC<StudioContextMenuProps> = ({
             tabIndex={-1}
             disabled={isDisabled}
             aria-disabled={isDisabled ? 'true' : undefined}
-            title={isDisabled ? item.disabledReason : undefined}
+            data-studio-tip={isDisabled ? item.disabledReason : undefined}
             onMouseEnter={() => {
               if (!isDisabled) setActiveIndex(idx);
             }}

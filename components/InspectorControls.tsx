@@ -109,6 +109,38 @@ export const InspectorInteractionProvider: React.FC<{
     [showTooltips, clearTimer],
   );
 
+  // Capture events from all workspaces, including menus rendered through portals.
+  useEffect(() => {
+    if (!showTooltips) return;
+    const anchor = (target: EventTarget | null) =>
+      target instanceof Element ? target.closest<HTMLElement>('[data-studio-tip]') : null;
+    const enter = (event: PointerEvent | FocusEvent) => {
+      if ('pointerType' in event && event.pointerType === 'touch') return;
+      const el = anchor(event.target);
+      if (!el || el === anchor(event.relatedTarget)) return;
+      const title = el.dataset.studioTip;
+      if (title) showTooltip(el, {title});
+    };
+    const leave = (event: PointerEvent | FocusEvent) => {
+      const el = anchor(event.target);
+      if (el && el !== anchor(event.relatedTarget)) hideTooltip();
+    };
+    const key = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') hideTooltip();
+    };
+    const controller = new AbortController();
+    const options = {capture: true, signal: controller.signal};
+    window.addEventListener('pointerover', enter, options);
+    window.addEventListener('pointerout', leave, options);
+    window.addEventListener('focusin', enter, options);
+    window.addEventListener('focusout', leave, options);
+    window.addEventListener('keydown', key, options);
+    window.addEventListener('pointerdown', hideTooltip, options);
+    window.addEventListener('scroll', hideTooltip, options);
+    window.addEventListener('blur', hideTooltip, {signal: controller.signal});
+    return () => controller.abort();
+  }, [showTooltips, showTooltip, hideTooltip]);
+
   const closeContextMenu = useCallback(() => {
     setMenu(null);
   }, []);
@@ -209,7 +241,8 @@ export const InspectorInteractionProvider: React.FC<{
       left: `${Math.round(left)}px`,
       top: `${Math.round(top)}px`,
       maxWidth: `${maxW}px`,
-      zIndex: 90,
+      zIndex: 100000,
+      overflowWrap: 'anywhere',
       boxShadow: TOKENS.shadowFloating,
     };
   }, [tooltip]);
@@ -819,7 +852,9 @@ export const NumericField: React.FC<NumericFieldProps> = ({
           }}
           className="w-full h-full px-1.5 flex items-center justify-end gap-1 font-mono tabular-nums text-[12px] text-[var(--text-primary)] select-none overflow-hidden">
           <span className="truncate font-medium">
-            {formatNumericDisplay(value, step)}
+            {value === 0 && unit === 'px' && step === 0.1
+              ? '0.0'
+              : formatNumericDisplay(value, step)}
           </span>
           {unit && (
             <span className="text-[10px] text-[var(--text-muted)] shrink-0 select-none">
@@ -904,6 +939,7 @@ export const NumericField: React.FC<NumericFieldProps> = ({
  * ============================================================================ */
 
 export interface StudioSliderProps {
+  snapToZero?: boolean;
   value: number;
   min: number;
   max: number;
@@ -924,6 +960,7 @@ export interface StudioSliderProps {
 }
 
 export const StudioSlider: React.FC<StudioSliderProps> = ({
+  snapToZero = false,
   value,
   min,
   max,
@@ -966,10 +1003,12 @@ export const StudioSlider: React.FC<StudioSliderProps> = ({
       const rect = el.getBoundingClientRect();
       if (rect.width <= 0) return;
       const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-      const next = snapNumericValue(min + ratio * (max - min), min, max, step);
+      const nearZero = snapToZero && min === -max &&
+        Math.abs(ratio - 0.5) * rect.width <= 3;
+      const next = nearZero ? 0 : snapNumericValue(min + ratio * (max - min), min, max, step);
       if (!numbersEqual(next, value, step)) onChange(next);
     },
-    [disabled, min, max, step, value, onChange],
+    [disabled, min, max, step, value, onChange, snapToZero],
   );
 
   const resetToDefault = useCallback(() => {
@@ -2042,7 +2081,7 @@ export const ColorControl: React.FC<ColorControlProps> = ({
       <div className="flex items-center gap-1.5">
         <div className="h-[26px] flex-1 min-w-0 flex items-center gap-1.5 pl-[3px] pr-1.5 rounded-[3px] bg-[var(--bg-input)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] focus-within:border-[var(--accent)] transition-colors">
           <label
-            title={
+            data-studio-tip={
               normalized
                 ? t('controls.colorSwatchTitle', {hex: normalized})
                 : t('controls.pickColor')

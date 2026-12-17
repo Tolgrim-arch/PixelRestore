@@ -243,7 +243,7 @@ export const DockZone: React.FC<DockZoneProps> = ({
             <button
               type="button"
               onClick={() => onToggleCollapse(zoneId)}
-              title={t('dock.expandZoneTitle', {zone: zoneLabel})}
+              data-studio-tip={t('dock.expandZoneTitle', {zone: zoneLabel})}
               aria-label={t('dock.expandZoneTitle', {zone: zoneLabel})}
               className="w-full h-[24px] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-control)] border-b border-[var(--border-subtle)] cursor-pointer shrink-0">
               <UiIconChevronRight size={13} />
@@ -262,7 +262,7 @@ export const DockZone: React.FC<DockZoneProps> = ({
                     e.preventDefault();
                     openPanelMenu(pid, e.clientX, e.clientY);
                   }}
-                  title={t('dock.expandPanel', {label: pLabel})}
+                  data-studio-tip={t('dock.expandPanel', {label: pLabel})}
                   style={{writingMode: 'vertical-rl'}}
                   className="px-0.5 py-2 rounded-[3px] text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-control)] cursor-pointer transition-colors whitespace-nowrap rotate-180">
                   {pLabel}
@@ -274,7 +274,7 @@ export const DockZone: React.FC<DockZoneProps> = ({
               <button
                 type="button"
                 onClick={() => onCloseZone(zoneId)}
-                title={t('dock.closeThisPanel')}
+                data-studio-tip={t('dock.closeThisPanel')}
                 aria-label={t('dock.closeThisPanel')}
                 className="w-full h-[24px] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-control)] border-t border-[var(--border-subtle)] cursor-pointer shrink-0">
                 <UiIconClose size={13} />
@@ -300,7 +300,7 @@ export const DockZone: React.FC<DockZoneProps> = ({
             <button
               type="button"
               onClick={() => onToggleCollapse(zoneId)}
-              title={t('dock.expandZoneTitle', {zone: zoneLabel})}
+              data-studio-tip={t('dock.expandZoneTitle', {zone: zoneLabel})}
               aria-label={t('dock.expandZoneTitle', {zone: zoneLabel})}
               className="pr-btn-ghost !h-[18px] !w-[18px] !p-0 shrink-0">
               <UiIconChevronRight size={13} />
@@ -318,7 +318,7 @@ export const DockZone: React.FC<DockZoneProps> = ({
                   e.preventDefault();
                   openPanelMenu(pid, e.clientX, e.clientY);
                 }}
-                title={t('dock.expandPanel', {label: pLabel})}
+                data-studio-tip={t('dock.expandPanel', {label: pLabel})}
                 className="h-[20px] px-2 rounded-[3px] text-[11px] font-medium text-[var(--text-primary)] bg-[var(--bg-panel)] hover:bg-[var(--bg-control)] border border-[var(--border-subtle)] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer transition-colors shrink-0">
                 <span>{pLabel}</span>
                 {panelBadges?.[pid]}
@@ -334,7 +334,7 @@ export const DockZone: React.FC<DockZoneProps> = ({
                   const r = e.currentTarget.getBoundingClientRect();
                   openPanelMenu(activePanel, r.right - 232, r.bottom + 4);
                 }}
-                title={t('dock.zoneOptions')}
+                data-studio-tip={t('dock.zoneOptions')}
                 aria-label={t('dock.zoneOptionsAria')}
                 className="pr-btn-ghost !h-[20px] !w-[20px] !p-0 shrink-0">
                 <UiIconMoreHorizontal size={14} />
@@ -344,7 +344,7 @@ export const DockZone: React.FC<DockZoneProps> = ({
               <button
                 type="button"
                 onClick={() => onCloseZone(zoneId)}
-                title={t('dock.closeThisPanel')}
+                data-studio-tip={t('dock.closeThisPanel')}
                 aria-label={t('dock.closeThisPanel')}
                 className="h-[20px] px-1.5 rounded-[3px] inline-flex items-center gap-1 bg-[var(--bg-control)] hover:bg-[var(--bg-control-hover)] border border-[var(--border-subtle)] text-[11px] font-medium text-[var(--text-primary)] cursor-pointer transition-colors shrink-0">
                 <UiIconClose size={12} />
@@ -421,7 +421,7 @@ export const DockZone: React.FC<DockZoneProps> = ({
                       role="button"
                       tabIndex={-1}
                       aria-label={t('dock.dragHandleAria', {label: pLabel})}
-                      title={t('dock.dragHandleTitle', {label: pLabel})}
+                      data-studio-tip={t('dock.dragHandleTitle', {label: pLabel})}
                       onPointerDown={(e) => {
                         if (e.button === 0) {
                           e.stopPropagation();
@@ -442,7 +442,7 @@ export const DockZone: React.FC<DockZoneProps> = ({
                       e.preventDefault();
                       openPanelMenu(pid, e.clientX, e.clientY);
                     }}
-                    title={t('dock.tabTitle', {label: pLabel})}
+                    data-studio-tip={t('dock.tabTitle', {label: pLabel})}
                     className={`relative h-full min-w-0 flex-1 inline-flex items-center gap-1 rounded-none text-[11px] font-medium leading-none whitespace-nowrap cursor-pointer bg-transparent border-0 text-inherit ${
                       useFixedTabGrid
                         ? 'justify-center px-1.5'
@@ -480,7 +480,7 @@ export const DockZone: React.FC<DockZoneProps> = ({
                   const r = e.currentTarget.getBoundingClientRect();
                   openPanelMenu(activePanel, r.right - 232, r.bottom + 4);
                 }}
-                title={t('dock.zoneOptions')}
+                data-studio-tip={t('dock.zoneOptions')}
                 aria-label={t('dock.zoneOptionsAria')}
                 className="pr-btn-ghost !h-[20px] !w-[20px] !p-0">
                 <UiIconMoreHorizontal size={14} />
@@ -489,7 +489,7 @@ export const DockZone: React.FC<DockZoneProps> = ({
             <button
               type="button"
               onClick={() => onToggleCollapse(zoneId)}
-              title={t('dock.collapseZoneTitle', {zone: zoneLabel})}
+              data-studio-tip={t('dock.collapseZoneTitle', {zone: zoneLabel})}
               aria-label={t('dock.collapseZoneTitle', {zone: zoneLabel})}
               className="pr-btn-ghost !h-[20px] !w-[20px] !p-0">
               <UiIconChevronDown size={13} />
@@ -498,7 +498,7 @@ export const DockZone: React.FC<DockZoneProps> = ({
               <button
                 type="button"
                 onClick={() => onCloseZone(zoneId)}
-                title={t('dock.closeThisPanel')}
+                data-studio-tip={t('dock.closeThisPanel')}
                 aria-label={t('dock.closeThisPanel')}
                 className={`h-[20px] rounded-[3px] inline-flex items-center justify-center gap-1 bg-[var(--bg-control)] hover:bg-[var(--bg-control-hover)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[11px] font-medium text-[var(--text-primary)] cursor-pointer transition-colors shrink-0 ${
                   isBottomZone ? 'px-2' : 'w-[20px] p-0'
@@ -564,7 +564,7 @@ export const DockSplitter: React.FC<DockSplitterProps> = ({
       role="separator"
       aria-orientation={orientation}
       aria-label={ariaLabel}
-      title={t('dock.splitterTitle')}
+      data-studio-tip={t('dock.splitterTitle')}
       onDoubleClick={onDoubleClickReset}
       onPointerDown={(e) => {
         if (e.button !== 0) return;

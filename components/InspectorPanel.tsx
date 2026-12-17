@@ -820,7 +820,7 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
                           key={opt.id}
                           type="button"
                           aria-pressed={active}
-                          title={opt.tooltip}
+                          data-studio-tip={opt.tooltip}
                           onClick={() => onSelectViewMode(opt.id)}
                           className={`pr-segment-item !px-1 !text-[11px] truncate ${
                             active ? 'pr-segment-item-active' : ''
@@ -900,7 +900,7 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
                         disabled={idx === 0}
                         className="pr-btn-ghost !w-[20px] !h-[20px] !p-0"
                         aria-label={`${t('inspector.moveStepUp')}: ${stepLabel}`}
-                        title={t('inspector.moveStepUp')}>
+                        data-studio-tip={t('inspector.moveStepUp')}>
                         <UiIconChevronUp size={12} />
                       </button>
                       <button
@@ -909,7 +909,7 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
                         disabled={idx === params.steps.length - 1}
                         className="pr-btn-ghost !w-[20px] !h-[20px] !p-0"
                         aria-label={`${t('inspector.moveStepDown')}: ${stepLabel}`}
-                        title={t('inspector.moveStepDown')}>
+                        data-studio-tip={t('inspector.moveStepDown')}>
                         <UiIconChevronDown size={12} />
                       </button>
                     </div>
@@ -1077,7 +1077,7 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
                         <button
                           key={res}
                           type="button"
-                          title={
+                          data-studio-tip={
                             lockAspectRatio
                               ? t('inspector.presetLockedTip', {
                                   res,
@@ -1112,6 +1112,21 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
                 title={t('inspector.subpixelTitle')}
                 tooltip={t('inspector.subpixelTooltip')}
                 badge={`${params.offsetX.toFixed(1)}, ${params.offsetY.toFixed(1)}`}
+                right={
+                  <button
+                    type="button"
+                    className="pr-btn pr-btn-sm font-mono"
+                    aria-label={t('inspector.zeroOffsets')}
+                    data-studio-tip={t('inspector.zeroOffsets')}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      patch({offsetX: 0, offsetY: 0}, {
+                        label: t('inspector.zeroOffsets'), debounce: false,
+                      });
+                    }}>
+                    X/Y 0.0
+                  </button>
+                }
                 canReset={offsetsModified}
                 resetTooltip={t('inspector.resetOffsetsTip')}
                 onReset={() =>
@@ -1122,6 +1137,7 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
                 }>
                 <StudioSlider
                   label={t('inspector.offsetX')}
+                  snapToZero
                   value={Number(params.offsetX.toFixed(2))}
                   min={-16}
                   max={16}
@@ -1133,6 +1149,7 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
                 />
                 <StudioSlider
                   label={t('inspector.offsetY')}
+                  snapToZero
                   value={Number(params.offsetY.toFixed(2))}
                   min={-16}
                   max={16}
@@ -1552,7 +1569,7 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
                       <button
                         type="button"
                         onClick={() => onNudge1px(-1, 0, nudgeWrap)}
-                        title={t('inspector.nudgeLeft')}
+                        data-studio-tip={t('inspector.nudgeLeft')}
                         aria-label={t('inspector.nudgeLeft')}
                         className="pr-btn !w-[24px] !h-[24px] !p-0">
                         <UiIconArrowLeft size={13} />
@@ -1561,7 +1578,7 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
                         <button
                           type="button"
                           onClick={() => onNudge1px(0, -1, nudgeWrap)}
-                          title={t('inspector.nudgeUp')}
+                          data-studio-tip={t('inspector.nudgeUp')}
                           aria-label={t('inspector.nudgeUp')}
                           className="pr-btn !w-[24px] !h-[22px] !p-0">
                           <UiIconArrowUp size={13} />
@@ -1569,7 +1586,7 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
                         <button
                           type="button"
                           onClick={() => onNudge1px(0, 1, nudgeWrap)}
-                          title={t('inspector.nudgeDown')}
+                          data-studio-tip={t('inspector.nudgeDown')}
                           aria-label={t('inspector.nudgeDown')}
                           className="pr-btn !w-[24px] !h-[22px] !p-0">
                           <UiIconArrowDown size={13} />
@@ -1578,7 +1595,7 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
                       <button
                         type="button"
                         onClick={() => onNudge1px(1, 0, nudgeWrap)}
-                        title={t('inspector.nudgeRight')}
+                        data-studio-tip={t('inspector.nudgeRight')}
                         aria-label={t('inspector.nudgeRight')}
                         className="pr-btn !w-[24px] !h-[24px] !p-0">
                         <UiIconArrowRight size={13} />
@@ -1863,7 +1880,7 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
                       key={fmt}
                       type="button"
                       onClick={() => onExportPalette(fmt)}
-                      title={t('inspector.exportPaletteFmt', {
+                      data-studio-tip={t('inspector.exportPaletteFmt', {
                         fmt: fmt.toUpperCase(),
                       })}
                       className="pr-btn !h-[26px] font-mono uppercase !text-[11px]">
