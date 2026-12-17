@@ -1467,8 +1467,8 @@ export const es: Record<TranslationKey, string> = {
   'prefs.canvasCompare': 'Lienzo y comparación',
   'prefs.autoPixelGrid': 'Mostrar cuadrícula de píxeles automáticamente desde 400% zoom',
   'prefs.syncSideBySide': 'Sincronizar zoom y desplazamiento en Lado a lado',
-  'prefs.lockStudioAspectRatio': 'Bloquear el espacio de trabajo a una proporción',
-  'prefs.studioAspectRatio': 'Proporción del espacio de trabajo',
+  'prefs.lockStudioAspectRatio': 'Limitar el tamaño del editor',
+  'prefs.studioAspectRatio': 'Proporción o resolución',
 
   'prefs.surfaceTheme': 'Tema de superficie neutra',
   'appearance.surface.standard': 'Grafito estándar',
