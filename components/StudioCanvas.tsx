@@ -304,6 +304,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
   );
   const [isDraggingSplit, setIsDraggingSplit] = useState(false);
   const [isHoveringSplit, setIsHoveringSplit] = useState(false);
+  const [overMargin, setOverMargin] = useState(false);
   const [isPanning, setIsPanning] = useState(false);
   const [hoverSideBySideLeft, setHoverSideBySideLeft] = useState(false);
   const [hoveredCropZone, setHoveredCropZone] = useState<CropHoverZone>('create');
@@ -3011,8 +3012,13 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
       return;
     }
 
-    // Spacebar + Drag OR Middle-Mouse Drag ALWAYS pans smoothly without triggering any tool/crop/slider
-    if (spaceHeld || e.button === 1) {
+    // Decide the gesture at pointer-down. Both comparison panes and tiled
+    // copies count as image content, even when their pixels are transparent.
+    if (
+      spaceHeld ||
+      e.button === 1 ||
+      (e.button === 0 && !samplePixelAtClient(e.clientX, e.clientY))
+    ) {
       startPanDrag(e.clientX, e.clientY);
       return;
     }
@@ -3078,14 +3084,6 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
     }
 
     if (e.pointerType === 'mouse' && e.button !== 0) {
-      return;
-    }
-
-    if (viewMode === 'slider') {
-      draggingSplitRef.current = true;
-      splitPointerIdRef.current = e.pointerId;
-      setIsDraggingSplit(true);
-      updateSplitFromClientX(e.clientX);
       return;
     }
 
@@ -3246,6 +3244,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
         const cd = cropDragRef.current;
 
         const sampledCrop = samplePixelAtClient(e.clientX, e.clientY);
+        setOverMargin(!sampledCrop);
         if (sampledCrop) {
           const reportX = Math.max(
             0,
@@ -3300,6 +3299,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
     const prevHov = hoverLogicalRef.current;
     const pos = clientToLogical(e.clientX, e.clientY);
     const sampled = samplePixelAtClient(e.clientX, e.clientY);
+    setOverMargin(!sampled);
     let nextHov: {x: number; y: number} | null = null;
     if (sampled) {
       nextHov =
@@ -3414,19 +3414,19 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
     const ox = viewLeft + viewW / 2 - drawW / 2 + panX;
     const oy = viewTop + viewH / 2 - drawH / 2 + panY;
     const splitX = ox + drawW * splitPos;
-    const lineTop = Math.max(viewTop, oy - 18);
-    const lineBottom = Math.min(viewportSize.height, oy + drawH + 18);
-    const handleY = Math.max(
-      viewTop + 44,
-      Math.min(Math.max(viewTop + 44, viewportSize.height - 56), oy + drawH / 2),
-    );
-    const visible = splitX >= viewLeft - 24 && splitX <= viewportSize.width + 24;
+    const lineTop = Math.max(viewTop, oy);
+    const lineBottom = Math.min(viewportSize.height, oy + drawH);
+    const lineHeight = lineBottom - lineTop;
+    const inset = Math.min(20, lineHeight / 2);
+    const handleY = Math.max(inset, Math.min(lineHeight - inset, oy + drawH / 2 - lineTop));
     return {
       splitX,
       lineTop,
-      lineHeight: Math.max(44, lineBottom - lineTop),
+      lineHeight,
       handleY,
-      visible,
+      // Clip both the line and the wider handle to the image bounds.
+      clipPath: `inset(0 ${5 - (ox + drawW - splitX)}px 0 ${5 - (splitX - ox)}px)`,
+      visible: lineHeight > 0 && splitX >= viewLeft && splitX <= viewportSize.width,
     };
   }, [
     viewMode,
@@ -3513,7 +3513,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
   const splitPercent = Math.round(splitPos * 100);
   const canvasCursor = isPanning
     ? 'grabbing'
-    : spaceHeld || activeTool === 'pan'
+    : overMargin || spaceHeld || activeTool === 'pan'
       ? 'grab'
       : pickingBgColor || isAltEyedropperActive
         ? 'copy'
@@ -3522,7 +3522,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
             ? 'zoom-out'
             : 'zoom-in'
           : viewMode === 'slider'
-            ? 'ew-resize'
+            ? 'grab'
             : isCropInteractive
               ? CROP_CURSORS[
                   cropDragRef.current.active
@@ -3554,6 +3554,7 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
         onPointerCancel={handlePointerUp}
         onLostPointerCapture={handlePointerUp}
         onPointerLeave={() => {
+          setOverMargin(false);
           const hadHover = hoverLogicalRef.current !== null;
           hoverLogicalRef.current = null;
           setHoverSideBySideLeft(false);
@@ -3694,8 +3695,9 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
               }}
               style={{
                 left: `${sliderOverlayGeometry.splitX}px`,
-                top: showRulers ? `${RULER_TOP_H}px` : '0px',
-                bottom: '0px',
+                top: sliderOverlayGeometry.lineTop,
+                height: sliderOverlayGeometry.lineHeight,
+                clipPath: sliderOverlayGeometry.clipPath,
                 cursor: isPanning
                   ? 'grabbing'
                   : spaceHeld
@@ -3703,15 +3705,12 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
                     : 'ew-resize',
                 WebkitTouchCallout: 'none',
               }}
-              className={`absolute -translate-x-1/2 w-11 z-10 touch-none select-none ${
+              className={`absolute -translate-x-1/2 w-[10px] z-10 touch-none select-none ${
                 pickingBgColor ? 'pointer-events-none' : ''
               }`}>
               {/* Crisp flat divider line in --accent */}
               <div
-                style={{
-                  top: `${Math.max(0, sliderOverlayGeometry.lineTop - (showRulers ? RULER_TOP_H : 0))}px`,
-                  height: `${sliderOverlayGeometry.lineHeight}px`,
-                }}
+                style={{top: 0, height: '100%'}}
                 className={`pointer-events-none absolute left-1/2 -translate-x-1/2 w-[2px] transition-colors ${
                   isDraggingSplit || isHoveringSplit
                     ? 'bg-[var(--accent-hover)]'
@@ -3721,10 +3720,8 @@ export const StudioCanvas: React.FC<StudioCanvasProps> = React.memo(({
 
               {/* Crisp desktop rectangular <> handle */}
               <div
-                style={{
-                  top: `${Math.max(24, sliderOverlayGeometry.handleY - (showRulers ? RULER_TOP_H : 0))}px`,
-                }}
-                className={`pr-popover pointer-events-none absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30px] h-[30px] rounded-[4px] border flex items-center justify-center transition-colors ${
+                style={{top: sliderOverlayGeometry.handleY}}
+                className={`pr-popover ${pickingBgColor ? 'pointer-events-none' : 'pointer-events-auto'} absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30px] h-[30px] rounded-[4px] border flex items-center justify-center transition-colors ${
                   isDraggingSplit || isHoveringSplit
                     ? 'border-[var(--accent-hover)] bg-[var(--bg-control)] text-[var(--text-primary)]'
                     : 'border-[var(--accent)] bg-[var(--bg-panel)] text-[var(--text-primary)]'
