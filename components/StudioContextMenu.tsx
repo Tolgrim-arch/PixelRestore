@@ -66,7 +66,7 @@ export const StudioContextMenu: React.FC<StudioContextMenuProps> = ({
     items.findIndex(isSelectable),
   );
 
-  // Measure and clamp strictly inside the 16:9 studio frame bounds
+  // Measure and clamp inside the visible studio frame.
   useLayoutEffect(() => {
     const el = menuRef.current;
     if (!el || typeof window === 'undefined') return;

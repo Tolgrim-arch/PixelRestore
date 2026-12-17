@@ -82,6 +82,7 @@ import {
   ResizeMethod,
   SaveAsModal,
   saveStudioPreferences,
+  STUDIO_FRAME_RATIOS,
   StudioPreferences,
   UnsavedChangesModal,
 } from './components/StudioModals';
@@ -283,6 +284,11 @@ import {
   formatDocumentDisplayName,
   sanitizeExportBaseName,
 } from './services/documentNaming';
+import {
+  loadSavedPalettePresets,
+  saveSavedPalettePresets,
+  SavedPalettePreset,
+} from './services/savedPalettePresets';
 import {
   clearWorkspacePersistence,
   loadWorkspacePersistence,
@@ -703,9 +709,13 @@ function PixelRestoreStudio() {
     if (typeof window === 'undefined') return {w: 1280, h: 720};
     const vw = window.innerWidth;
     const vh = window.innerHeight;
+    const prefs = loadStudioPreferences();
+    if (!prefs.lockStudioAspectRatio) return {w: vw, h: vh};
+    const ratio = STUDIO_FRAME_RATIOS[prefs.studioAspectRatio];
+    const scale = Math.min(vw / ratio.width, vh / ratio.height);
     return {
-      w: Math.round(Math.min(vw, (vh * 16) / 9)),
-      h: Math.round(Math.min(vh, (vw * 9) / 16)),
+      w: Math.round(ratio.width * scale),
+      h: Math.round(ratio.height * scale),
     };
   });
   useEffect(() => {
@@ -713,8 +723,13 @@ function PixelRestoreStudio() {
     const updateFromWindow = () => {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const nw = Math.round(Math.min(vw, (vh * 16) / 9));
-      const nh = Math.round(Math.min(vh, (vw * 9) / 16));
+      const prefs = preferencesRef.current;
+      const ratio = STUDIO_FRAME_RATIOS[prefs.studioAspectRatio];
+      const scale = prefs.lockStudioAspectRatio
+        ? Math.min(vw / ratio.width, vh / ratio.height)
+        : 1;
+      const nw = Math.round(ratio.width * scale);
+      const nh = Math.round(ratio.height * scale);
       setFrameSize((prev) =>
         prev.w === nw && prev.h === nh ? prev : {w: nw, h: nh},
       );
@@ -921,6 +936,9 @@ function PixelRestoreStudio() {
   );
   const preferencesRef = useRef(preferences);
   preferencesRef.current = preferences;
+  const [savedPalettePresets, setSavedPalettePresets] = useState<
+    SavedPalettePreset[]
+  >(() => loadSavedPalettePresets());
 
   // Apply live appearance tokens (surface theme, restrained accent, density) on mount & update
   useEffect(() => {
@@ -4025,18 +4043,28 @@ function PixelRestoreStudio() {
       dimsChanged = false,
       curatedPaletteOverride?: string | null,
       historyMeta?: {category?: HistoryCategory; detail?: string},
+      paramsOverride?: PipelineParams,
     ) => {
       const nextMask = dimsChanged
         ? new Uint8Array(nextBuf.width * nextBuf.height)
         : protectMask;
-      const nextParams = dimsChanged
-        ? {...paramsRef.current, logicalW: nextBuf.width, logicalH: nextBuf.height}
-        : paramsRef.current;
+      const nextParams =
+        paramsOverride ??
+        (dimsChanged
+          ? {
+              ...paramsRef.current,
+              logicalW: nextBuf.width,
+              logicalH: nextBuf.height,
+            }
+          : paramsRef.current);
       setLogicalBuffer(nextBuf);
       setProtectMask(nextMask);
+      if (dimsChanged || paramsOverride) {
+        setParams(nextParams);
+        paramsRef.current = nextParams;
+      }
       if (dimsChanged) {
         setSelectionMask(null);
-        setParams(nextParams);
         setFitToken((t) => t + 1);
       }
       setHslAdj(DEFAULT_HSL_ADJUSTMENTS);
@@ -4114,6 +4142,83 @@ function PixelRestoreStudio() {
       locale,
       t,
     ],
+  );
+
+  const handleSavePalettePreset = useCallback(
+    (name: string) => {
+      const colors = [...new Set(palette.map((entry) => entry.hex.toUpperCase()))];
+      const trimmedName = name.trim().slice(0, 60);
+      if (!trimmedName || colors.length === 0) return;
+      const id =
+        typeof crypto !== 'undefined' && 'randomUUID' in crypto
+          ? crypto.randomUUID()
+          : `palette-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      setSavedPalettePresets((prev) => {
+        const next = [
+          ...prev,
+          {id, name: trimmedName, colors, ditherMode: paramsRef.current.ditherMode},
+        ];
+        saveSavedPalettePresets(next);
+        return next;
+      });
+    },
+    [palette],
+  );
+
+  const handleRenamePalettePreset = useCallback((id: string, name: string) => {
+    const trimmedName = name.trim().slice(0, 60);
+    if (!trimmedName) return;
+    setSavedPalettePresets((prev) => {
+      const next = prev.map((preset) =>
+        preset.id === id ? {...preset, name: trimmedName} : preset,
+      );
+      saveSavedPalettePresets(next);
+      return next;
+    });
+  }, []);
+
+  const handleDeletePalettePreset = useCallback((id: string) => {
+    setSavedPalettePresets((prev) => {
+      const next = prev.filter((preset) => preset.id !== id);
+      saveSavedPalettePresets(next);
+      return next;
+    });
+  }, []);
+
+  const handleApplyPalettePreset = useCallback(
+    (id: string) => {
+      const preset = savedPalettePresets.find((candidate) => candidate.id === id);
+      if (!preset) return;
+      const current = paramsRef.current;
+      const nextParams: PipelineParams = {
+        ...current,
+        lockedColors: preset.colors,
+        targetColors: preset.colors.length,
+        ditherMode: preset.ditherMode,
+      };
+      const remapped = remapBufferToPalettePreset(
+        logicalBuffer,
+        preset.colors,
+        [],
+        preset.ditherMode,
+        current.ditherStrength,
+        current.ditherDensity,
+        protectMask,
+      );
+      commitLogicalEdit(
+        remapped,
+        t('history.palettePreset', {label: preset.name}),
+        t('toast.remappedPalette', {
+          label: preset.name,
+          count: preset.colors.length,
+        }),
+        false,
+        null,
+        {category: 'color', detail: `${preset.colors.length} col.`},
+        nextParams,
+      );
+    },
+    [savedPalettePresets, logicalBuffer, protectMask, commitLogicalEdit, t],
   );
 
   const handleApplyHslAdj = useCallback(() => {
@@ -7940,6 +8045,11 @@ function PixelRestoreStudio() {
           onUseColorAsBg={handleUseColorAsBg}
           activeCuratedPaletteId={activeCuratedPaletteId}
           onApplyCuratedPalette={handleApplyCuratedPalette}
+          savedPalettePresets={savedPalettePresets}
+          onSavePalettePreset={handleSavePalettePreset}
+          onRenamePalettePreset={handleRenamePalettePreset}
+          onDeletePalettePreset={handleDeletePalettePreset}
+          onApplyPalettePreset={handleApplyPalettePreset}
           hslAdj={hslAdj}
           onHslAdjChange={setHslAdj}
           onApplyHslAdj={handleApplyHslAdj}
@@ -8175,6 +8285,11 @@ function PixelRestoreStudio() {
       handleUseColorAsBg,
       activeCuratedPaletteId,
       handleApplyCuratedPalette,
+      savedPalettePresets,
+      handleSavePalettePreset,
+      handleRenamePalettePreset,
+      handleDeletePalettePreset,
+      handleApplyPalettePreset,
       hslAdj,
       handleApplyHslAdj,
       handleResetHslAdj,
@@ -8250,13 +8365,25 @@ function PixelRestoreStudio() {
     ],
   );
 
+  const ratio = STUDIO_FRAME_RATIOS[preferences.studioAspectRatio];
+  const studioFrameStyle: React.CSSProperties & {
+    '--studio-ratio-w': number;
+    '--studio-ratio-h': number;
+  } = {
+    fontFamily: TOKENS.fontSans,
+    '--studio-ratio-w': ratio.width,
+    '--studio-ratio-h': ratio.height,
+  };
+
   return (
     <div className="pr-stage-outer">
       <div
         ref={studioFrameRef}
-        data-studio-frame="16x9"
-        className="pr-app-16x9 select-none text-[var(--text-primary)]"
-        style={{fontFamily: TOKENS.fontSans}}
+        data-studio-frame="app"
+        className={`pr-app-frame ${
+          preferences.lockStudioAspectRatio ? 'pr-app-frame-locked' : ''
+        } select-none text-[var(--text-primary)]`}
+        style={studioFrameStyle}
         onDragEnter={(e) => {
         e.preventDefault();
         dragDepthRef.current += 1;

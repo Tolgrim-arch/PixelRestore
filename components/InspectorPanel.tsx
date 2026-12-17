@@ -48,6 +48,7 @@ import {
 import {DiagnosticsPanel} from './DiagnosticsPanel';
 import {HistoryPanel} from './HistoryPanel';
 import {PalettePanel} from './PalettePanel';
+import {SavedPalettePreset} from '../services/savedPalettePresets';
 import {
   BatchProgressState,
   BatchQueuePanel,
@@ -150,6 +151,11 @@ export interface DockPanelBodyProps {
   onExportPalette: (fmt: 'gpl' | 'json' | 'hex' | 'png') => void;
   activeCuratedPaletteId: string | null;
   onApplyCuratedPalette: (presetId: string | null) => void;
+  savedPalettePresets: SavedPalettePreset[];
+  onSavePalettePreset: (name: string) => void;
+  onRenamePalettePreset: (id: string, name: string) => void;
+  onDeletePalettePreset: (id: string) => void;
+  onApplyPalettePreset: (id: string) => void;
   hslAdj: HslAdjustments;
   onHslAdjChange: (next: HslAdjustments) => void;
   onApplyHslAdj: () => void;
@@ -348,6 +354,11 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
   onExportPalette,
   activeCuratedPaletteId,
   onApplyCuratedPalette,
+  savedPalettePresets,
+  onSavePalettePreset,
+  onRenamePalettePreset,
+  onDeletePalettePreset,
+  onApplyPalettePreset,
   hslAdj,
   onHslAdjChange,
   onApplyHslAdj,
@@ -1605,6 +1616,11 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
           onExportPalette={onExportPalette}
           activeCuratedPaletteId={activeCuratedPaletteId}
           onApplyCuratedPalette={onApplyCuratedPalette}
+          savedPalettePresets={savedPalettePresets}
+          onSavePalettePreset={onSavePalettePreset}
+          onRenamePalettePreset={onRenamePalettePreset}
+          onDeletePalettePreset={onDeletePalettePreset}
+          onApplyPalettePreset={onApplyPalettePreset}
           hslAdj={hslAdj}
           onHslAdjChange={onHslAdjChange}
           onApplyHslAdj={onApplyHslAdj}

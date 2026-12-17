@@ -17,6 +17,7 @@ import {
   QuantMethod,
   RGBA,
 } from '../engine/types';
+import {SavedPalettePreset} from '../services/savedPalettePresets';
 import {
   translateCuratedPaletteLabel,
   translateDitherLabel,
@@ -124,6 +125,11 @@ export interface PalettePanelProps {
   onExportPalette: (fmt: 'gpl' | 'json' | 'hex' | 'png') => void;
   activeCuratedPaletteId: string | null;
   onApplyCuratedPalette: (presetId: string | null) => void;
+  savedPalettePresets: SavedPalettePreset[];
+  onSavePalettePreset: (name: string) => void;
+  onRenamePalettePreset: (id: string, name: string) => void;
+  onDeletePalettePreset: (id: string) => void;
+  onApplyPalettePreset: (id: string) => void;
   hslAdj: HslAdjustments;
   onHslAdjChange: (next: HslAdjustments) => void;
   onApplyHslAdj: () => void;
@@ -168,6 +174,11 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
   onExportPalette,
   activeCuratedPaletteId,
   onApplyCuratedPalette,
+  savedPalettePresets,
+  onSavePalettePreset,
+  onRenamePalettePreset,
+  onDeletePalettePreset,
+  onApplyPalettePreset,
   hslAdj,
   onHslAdjChange,
   onApplyHslAdj,
@@ -252,6 +263,8 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
   const [hoveredHex, setHoveredHex] = useState<string | null>(null);
   const [showReplaceInline, setShowReplaceInline] = useState(false);
   const [replaceTargetHex, setReplaceTargetHex] = useState('#78B7D5');
+  const [newPresetName, setNewPresetName] = useState('');
+  const [presetNameDrafts, setPresetNameDrafts] = useState<Record<string, string>>({});
   const [contextMenu, setContextMenu] = useState<SwatchContextMenuState | null>(null);
   const contextMenuRef = useRef<HTMLDivElement>(null);
   const palImportRef = useRef<HTMLInputElement>(null);
@@ -1119,6 +1132,100 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
                   ))}
                 </div>
               </button>
+            );
+          })}
+        </div>
+      </CollapsibleSection>
+
+      <CollapsibleSection
+        title={t('palette.savedPresetsTitle')}
+        tooltip={t('palette.savedPresetsTooltip')}
+        defaultOpen={false}
+        badge={savedPalettePresets.length || undefined}>
+        <div className="space-y-2">
+          <div className="flex gap-1">
+            <input
+              type="text"
+              maxLength={60}
+              value={newPresetName}
+              onChange={(e) => setNewPresetName(e.target.value)}
+              placeholder={t('palette.savedPresetName')}
+              aria-label={t('palette.savedPresetName')}
+              className="pr-input min-w-0 flex-1 !h-[26px]"
+            />
+            <button
+              type="button"
+              disabled={!newPresetName.trim() || palette.length === 0}
+              onClick={() => {
+                onSavePalettePreset(newPresetName);
+                setNewPresetName('');
+              }}
+              className="pr-btn-primary pr-btn-sm shrink-0 disabled:opacity-50">
+              {t('palette.savedPresetSave')}
+            </button>
+          </div>
+          {savedPalettePresets.map((preset) => {
+            const draftName = presetNameDrafts[preset.id] ?? preset.name;
+            return (
+              <div
+                key={preset.id}
+                className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-base)] p-1.5 space-y-1.5">
+                <input
+                  type="text"
+                  maxLength={60}
+                  value={draftName}
+                  aria-label={t('palette.savedPresetRename', {name: preset.name})}
+                  onChange={(e) =>
+                    setPresetNameDrafts((prev) => ({
+                      ...prev,
+                      [preset.id]: e.target.value,
+                    }))
+                  }
+                  onBlur={() => {
+                    if (draftName.trim() && draftName.trim() !== preset.name) {
+                      onRenamePalettePreset(preset.id, draftName);
+                    }
+                    setPresetNameDrafts((prev) => {
+                      const next = {...prev};
+                      delete next[preset.id];
+                      return next;
+                    });
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') e.currentTarget.blur();
+                  }}
+                  className="pr-input w-full !h-[25px]"
+                />
+                <div className="flex h-1.5 w-full overflow-hidden rounded-[2px]">
+                  {preset.colors.map((hex) => (
+                    <span
+                      key={hex}
+                      className="h-full flex-1"
+                      style={{backgroundColor: hex}}
+                    />
+                  ))}
+                </div>
+                <div className="flex items-center justify-between gap-1">
+                  <span className="min-w-0 truncate font-mono text-[9px] text-[var(--text-muted)]">
+                    {translateDitherLabel(preset.ditherMode, locale)}
+                  </span>
+                  <div className="flex gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onApplyPalettePreset(preset.id)}
+                      className="pr-btn-primary pr-btn-sm">
+                      {t('palette.savedPresetApply')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onDeletePalettePreset(preset.id)}
+                      aria-label={t('palette.savedPresetDelete', {name: preset.name})}
+                      className="pr-btn pr-btn-sm">
+                      {t('palette.savedPresetDeleteShort')}
+                    </button>
+                  </div>
+                </div>
+              </div>
             );
           })}
         </div>

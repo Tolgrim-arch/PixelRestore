@@ -253,7 +253,7 @@ export const DesktopMenuBar: React.FC<DesktopMenuBarProps> = ({
         {/* Left: Compact 16x16 Brand Mark + True Desktop Drop-down Menus */}
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-0.5 min-w-0">
           <div
-            title="PixelRestore — Estudio de Restauración Pixel Art"
+            title="PixelRestore — AI Pixel Art Repair"
             className="w-[16px] h-[16px] mr-1.5 rounded-[3px] bg-[var(--bg-control)] border border-[var(--border-subtle)] text-[var(--accent)] font-mono font-bold text-[9px] leading-none inline-flex items-center justify-center shrink-0">
             Px
           </div>
