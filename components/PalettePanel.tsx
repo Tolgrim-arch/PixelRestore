@@ -1143,7 +1143,20 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
         defaultOpen={false}
         badge={savedPalettePresets.length || undefined}>
         <div className="space-y-2">
-          <div className="flex gap-1">
+          <p className="text-[11px] text-[var(--text-muted)]">
+            {t('palette.presetSummary', {
+              count: new Set(palette.map((entry) => entry.hex.toUpperCase())).size,
+              mode: translateDitherLabel(params.ditherMode, locale),
+            })}
+          </p>
+          <form
+            className="flex gap-1"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (!newPresetName.trim() || !palette.length) return;
+              onSavePalettePreset(newPresetName);
+              setNewPresetName('');
+            }}>
             <input
               type="text"
               maxLength={60}
@@ -1154,16 +1167,12 @@ export const PalettePanel: React.FC<PalettePanelProps> = ({
               className="pr-input min-w-0 flex-1 !h-[26px]"
             />
             <button
-              type="button"
+              type="submit"
               disabled={!newPresetName.trim() || palette.length === 0}
-              onClick={() => {
-                onSavePalettePreset(newPresetName);
-                setNewPresetName('');
-              }}
               className="pr-btn-primary pr-btn-sm shrink-0 disabled:opacity-50">
               {t('palette.savedPresetSave')}
             </button>
-          </div>
+          </form>
           {savedPalettePresets.map((preset) => {
             const draftName = presetNameDrafts[preset.id] ?? preset.name;
             return (

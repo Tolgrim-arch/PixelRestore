@@ -6,11 +6,11 @@
 export const en = {
   // Brand & App Shell
   'app.name': 'PixelRestore',
-  'app.tagline': 'Pixel Art Repair',
+  'app.tagline': 'AI Pixel Art Repair',
   'app.brandTooltip': 'PixelRestore — AI & Rescaled Pixel Art Repair Studio',
   'app.initializing': 'Initializing PixelRestore engine...',
   'app.startDescription':
-    'Repair inconsistent AI pixel grids, sharpen rescaled artwork, refine palettes, and export crisp pixel art.',
+    'Uneven pixels or blurry edges? Rebuild the grid of AI-generated or upscaled art, tune the palette and export a crisp sprite.',
   'app.openStudio': 'Open Studio',
   'app.shortcutsAndGuide': 'Shortcuts & Guide',
   'app.openSample': 'Open sample sprite',
@@ -944,6 +944,7 @@ export const en = {
   'palette.presetsTooltip': 'Remaps all sprite pixels to a curated classic palette using perceptual OKLab distance.',
   'palette.savedPresetsTitle': 'My presets',
   'palette.savedPresetsTooltip': 'Save this palette and dithering mode locally for one-click reuse. Dither pattern size is not saved.',
+  'palette.presetSummary': 'Save {count} colors and the {mode} mode in this browser. Applying keeps the current pattern size.',
   'palette.savedPresetName': 'Preset name',
   'palette.savedPresetSave': 'Save',
   'palette.savedPresetApply': 'Apply',
