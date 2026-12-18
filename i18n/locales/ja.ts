@@ -41,13 +41,15 @@ export const ja: Record<TranslationKey, string> = {
   'lang.chinese': '简体中文',
   'lang.japanese': '日本語',
   'lang.russian': 'Русский',
+  'lang.korean': '한국어',
   'lang.menu': '言語',
-  'lang.statusTooltip': '言語を切り替え (EN / ES / 简体中文 / 日本語 / Русский)',
+  'lang.statusTooltip': '言語を切り替え (EN / ES / 简体中文 / 日本語 / Русский / 한국어)',
   'lang.cmdEnglish': '言語：English',
   'lang.cmdSpanish': '言語：Español',
   'lang.cmdChinese': '言語：简体中文',
   'lang.cmdJapanese': '言語：日本語',
   'lang.cmdRussian': '言語：Русский',
+  'lang.cmdKorean': '言語：한국어',
   'lang.switchedTo': '言語を {lang} に切り替えました',
 
   // Top-level Menus (7 desktop categories)
