@@ -7369,6 +7369,14 @@ function PixelRestoreStudio() {
         execute: () => handleSwitchLocale('ru'),
       },
       {
+        id: 'app.locale.ko',
+        label: t('lang.cmdKorean'),
+        category: 'help',
+        keywords: ['language', 'idioma', 'korean', 'coreano', 'ko', 'locale', '한국어'],
+        isChecked: () => locale === 'ko',
+        execute: () => handleSwitchLocale('ko'),
+      },
+      {
         id: 'help.commandPalette',
         label: t('cmd.help.commandPalette'),
         category: 'help',
@@ -8476,7 +8484,9 @@ function PixelRestoreStudio() {
                     ? 'ja'
                     : locale === 'ja'
                       ? 'ru'
-                      : 'en',
+                      : locale === 'ru'
+                        ? 'ko'
+                        : 'en',
             )
           }
           containerWidth={frameSize.w}
@@ -9443,7 +9453,9 @@ function PixelRestoreStudio() {
                         ? 'ja'
                         : locale === 'ja'
                           ? 'ru'
-                          : 'en',
+                          : locale === 'ru'
+                            ? 'ko'
+                            : 'en',
                 )
               }
               data-studio-tip={t('lang.statusTooltip')}
@@ -9647,6 +9659,16 @@ function PixelRestoreStudio() {
                       locale === 'ru' ? 'pr-segment-item-active' : ''
                     }`}>
                     {t('lang.russian')}
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={locale === 'ko'}
+                    onClick={() => handleSwitchLocale('ko')}
+                    className={`pr-segment-item !h-[20px] !px-2 !text-[11px] ${
+                      locale === 'ko' ? 'pr-segment-item-active' : ''
+                    }`}>
+                    {t('lang.korean')}
                   </button>
                 </div>
               </div>

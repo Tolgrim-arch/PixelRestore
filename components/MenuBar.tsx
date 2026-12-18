@@ -747,7 +747,9 @@ export const MenuBar: React.FC<MenuBarProps> = ({
                         ? 'ja'
                         : locale === 'ja'
                           ? 'ru'
-                          : 'en',
+                          : locale === 'ru'
+                            ? 'ko'
+                            : 'en',
                 );
               }
             }}
