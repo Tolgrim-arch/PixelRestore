@@ -738,7 +738,9 @@ export const MenuBar: React.FC<MenuBarProps> = ({
               if (onToggleLocale) {
                 onToggleLocale();
               } else {
-                setLocale(locale === 'en' ? 'es' : 'en');
+                setLocale(
+                  locale === 'en' ? 'es' : locale === 'es' ? 'zh-CN' : 'en',
+                );
               }
             }}
             data-studio-tip={t('lang.statusTooltip')}

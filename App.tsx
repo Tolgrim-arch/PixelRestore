@@ -7345,6 +7345,14 @@ function PixelRestoreStudio() {
         execute: () => handleSwitchLocale('es'),
       },
       {
+        id: 'app.locale.zh-CN',
+        label: t('lang.cmdChinese'),
+        category: 'help',
+        keywords: ['language', 'idioma', 'chinese', 'chino', 'zh', 'zh-CN', 'locale', '中文', '简体中文'],
+        isChecked: () => locale === 'zh-CN',
+        execute: () => handleSwitchLocale('zh-CN'),
+      },
+      {
         id: 'help.commandPalette',
         label: t('cmd.help.commandPalette'),
         category: 'help',
@@ -8442,7 +8450,11 @@ function PixelRestoreStudio() {
           activeWorkspace={activeWorkspace}
           onSelectWorkspace={handleSelectWorkspace}
           onOpenCommandPalette={() => executeCommandById('help.commandPalette')}
-          onToggleLocale={() => handleSwitchLocale(locale === 'en' ? 'es' : 'en')}
+          onToggleLocale={() =>
+            handleSwitchLocale(
+              locale === 'en' ? 'es' : locale === 'es' ? 'zh-CN' : 'en',
+            )
+          }
           containerWidth={frameSize.w}
           onQuickImport={() => executeCommandById('file.openImage')}
           onQuickRestore={() => executeCommandById('restore.auto')}
@@ -9397,7 +9409,11 @@ function PixelRestoreStudio() {
           <div className="pl-2 border-l border-[var(--border-subtle)] inline-flex items-center shrink-0">
             <button
               type="button"
-              onClick={() => handleSwitchLocale(locale === 'en' ? 'es' : 'en')}
+              onClick={() =>
+                handleSwitchLocale(
+                  locale === 'en' ? 'es' : locale === 'es' ? 'zh-CN' : 'en',
+                )
+              }
               data-studio-tip={t('lang.statusTooltip')}
               aria-label={t('lang.statusTooltip')}
               className="w-[28px] h-[18px] rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-control)] hover:bg-[var(--bg-control-hover)] hover:border-[var(--border-strong)] font-mono text-[11px] font-medium text-[var(--text-primary)] inline-flex items-center justify-center leading-none cursor-pointer transition-colors shrink-0">
@@ -9569,6 +9585,16 @@ function PixelRestoreStudio() {
                       locale === 'es' ? 'pr-segment-item-active' : ''
                     }`}>
                     {t('lang.spanish')}
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={locale === 'zh-CN'}
+                    onClick={() => handleSwitchLocale('zh-CN')}
+                    className={`pr-segment-item !h-[20px] !px-2 !text-[11px] ${
+                      locale === 'zh-CN' ? 'pr-segment-item-active' : ''
+                    }`}>
+                    {t('lang.chinese')}
                   </button>
                 </div>
               </div>
