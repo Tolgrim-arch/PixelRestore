@@ -2,6 +2,10 @@
 
 <a href="https://tolgrim-arch.github.io/PixelRestore/"><img src="assets/pixelrestore-banner.gif" alt="PixelRestore animated banner showing a moving original versus restored pixel-art comparison" width="100%" /></a>
 
+<br />
+
+<img src="assets/PixelRestore-logo-128x128.png" alt="PixelRestore logo" width="128" height="128" />
+
 # PixelRestore
 
 ### Turn AI pixel art into clean, grid-aligned sprites.
