@@ -7361,6 +7361,14 @@ function PixelRestoreStudio() {
         execute: () => handleSwitchLocale('ja'),
       },
       {
+        id: 'app.locale.ru',
+        label: t('lang.cmdRussian'),
+        category: 'help',
+        keywords: ['language', 'idioma', 'russian', 'ruso', 'ru', 'locale', 'русский'],
+        isChecked: () => locale === 'ru',
+        execute: () => handleSwitchLocale('ru'),
+      },
+      {
         id: 'help.commandPalette',
         label: t('cmd.help.commandPalette'),
         category: 'help',
@@ -8466,7 +8474,9 @@ function PixelRestoreStudio() {
                   ? 'zh-CN'
                   : locale === 'zh-CN'
                     ? 'ja'
-                    : 'en',
+                    : locale === 'ja'
+                      ? 'ru'
+                      : 'en',
             )
           }
           containerWidth={frameSize.w}
@@ -9431,7 +9441,9 @@ function PixelRestoreStudio() {
                       ? 'zh-CN'
                       : locale === 'zh-CN'
                         ? 'ja'
-                        : 'en',
+                        : locale === 'ja'
+                          ? 'ru'
+                          : 'en',
                 )
               }
               data-studio-tip={t('lang.statusTooltip')}
@@ -9625,6 +9637,16 @@ function PixelRestoreStudio() {
                       locale === 'ja' ? 'pr-segment-item-active' : ''
                     }`}>
                     {t('lang.japanese')}
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={locale === 'ru'}
+                    onClick={() => handleSwitchLocale('ru')}
+                    className={`pr-segment-item !h-[20px] !px-2 !text-[11px] ${
+                      locale === 'ru' ? 'pr-segment-item-active' : ''
+                    }`}>
+                    {t('lang.russian')}
                   </button>
                 </div>
               </div>
