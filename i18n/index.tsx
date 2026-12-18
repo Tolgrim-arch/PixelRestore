@@ -18,8 +18,9 @@ import {en, type TranslationKey} from './locales/en';
 import {es} from './locales/es';
 import {zhCN} from './locales/zh-CN';
 import {ja} from './locales/ja';
+import {ru} from './locales/ru';
 
-export type Locale = 'en' | 'es' | 'zh-CN' | 'ja';
+export type Locale = 'en' | 'es' | 'zh-CN' | 'ja' | 'ru';
 export const DEFAULT_LOCALE: Locale = 'en';
 export const LOCALE_STORAGE_KEY = 'pixelrestore_locale_v1';
 
@@ -31,16 +32,24 @@ const DICTIONARIES: Record<Locale, Record<TranslationKey, string>> = {
   es,
   'zh-CN': zhCN,
   ja,
+  ru,
 };
 
 function isLocale(value: unknown): value is Locale {
-  return value === 'en' || value === 'es' || value === 'zh-CN' || value === 'ja';
+  return (
+    value === 'en' ||
+    value === 'es' ||
+    value === 'zh-CN' ||
+    value === 'ja' ||
+    value === 'ru'
+  );
 }
 
 export function getNextLocale(current: Locale): Locale {
   if (current === 'en') return 'es';
   if (current === 'es') return 'zh-CN';
   if (current === 'zh-CN') return 'ja';
+  if (current === 'ja') return 'ru';
   return 'en';
 }
 
@@ -133,7 +142,9 @@ export function formatNumber(
         ? 'zh-CN'
         : locale === 'ja'
           ? 'ja-JP'
-          : 'en-US';
+          : locale === 'ru'
+            ? 'ru-RU'
+            : 'en-US';
   return value.toLocaleString(tag);
 }
 
