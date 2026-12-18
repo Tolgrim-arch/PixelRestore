@@ -7353,6 +7353,14 @@ function PixelRestoreStudio() {
         execute: () => handleSwitchLocale('zh-CN'),
       },
       {
+        id: 'app.locale.ja',
+        label: t('lang.cmdJapanese'),
+        category: 'help',
+        keywords: ['language', 'idioma', 'japanese', 'japones', 'ja', 'locale', '日本語'],
+        isChecked: () => locale === 'ja',
+        execute: () => handleSwitchLocale('ja'),
+      },
+      {
         id: 'help.commandPalette',
         label: t('cmd.help.commandPalette'),
         category: 'help',
@@ -8452,7 +8460,13 @@ function PixelRestoreStudio() {
           onOpenCommandPalette={() => executeCommandById('help.commandPalette')}
           onToggleLocale={() =>
             handleSwitchLocale(
-              locale === 'en' ? 'es' : locale === 'es' ? 'zh-CN' : 'en',
+              locale === 'en'
+                ? 'es'
+                : locale === 'es'
+                  ? 'zh-CN'
+                  : locale === 'zh-CN'
+                    ? 'ja'
+                    : 'en',
             )
           }
           containerWidth={frameSize.w}
@@ -9411,7 +9425,13 @@ function PixelRestoreStudio() {
               type="button"
               onClick={() =>
                 handleSwitchLocale(
-                  locale === 'en' ? 'es' : locale === 'es' ? 'zh-CN' : 'en',
+                  locale === 'en'
+                    ? 'es'
+                    : locale === 'es'
+                      ? 'zh-CN'
+                      : locale === 'zh-CN'
+                        ? 'ja'
+                        : 'en',
                 )
               }
               data-studio-tip={t('lang.statusTooltip')}
@@ -9595,6 +9615,16 @@ function PixelRestoreStudio() {
                       locale === 'zh-CN' ? 'pr-segment-item-active' : ''
                     }`}>
                     {t('lang.chinese')}
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={locale === 'ja'}
+                    onClick={() => handleSwitchLocale('ja')}
+                    className={`pr-segment-item !h-[20px] !px-2 !text-[11px] ${
+                      locale === 'ja' ? 'pr-segment-item-active' : ''
+                    }`}>
+                    {t('lang.japanese')}
                   </button>
                 </div>
               </div>

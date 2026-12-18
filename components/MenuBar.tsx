@@ -739,7 +739,13 @@ export const MenuBar: React.FC<MenuBarProps> = ({
                 onToggleLocale();
               } else {
                 setLocale(
-                  locale === 'en' ? 'es' : locale === 'es' ? 'zh-CN' : 'en',
+                  locale === 'en'
+                    ? 'es'
+                    : locale === 'es'
+                      ? 'zh-CN'
+                      : locale === 'zh-CN'
+                        ? 'ja'
+                        : 'en',
                 );
               }
             }}
