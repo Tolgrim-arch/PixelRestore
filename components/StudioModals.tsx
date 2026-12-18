@@ -702,6 +702,7 @@ export const PreferencesModal: React.FC<PreferencesModalProps> = ({
                   {value: 'zh-CN', label: t('lang.chinese')},
                   {value: 'ja', label: t('lang.japanese')},
                   {value: 'ru', label: t('lang.russian')},
+                  {value: 'ko', label: t('lang.korean')},
                 ]}
                 onChange={(nextLocale) => setLocale(nextLocale)}
               />
