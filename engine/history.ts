@@ -167,6 +167,7 @@ export function cloneSnapshot(snap: HistorySnapshot): HistorySnapshot {
     category: snap.category ?? inferHistoryCategory(snap.label),
     detail: snap.detail,
     buffer: cloneBuffer(snap.buffer),
+    finishes: snap.finishes,
     protectMask: new Uint8Array(snap.protectMask),
     selectionMask: snap.selectionMask ? new Uint8Array(snap.selectionMask) : null,
     params: cloneParams(snap.params),
@@ -524,6 +525,10 @@ export class HistoryManager {
     if (targetIdx < 0 || targetIdx >= this.entries.length) return null;
     this.cursor = targetIdx;
     return this.withResolvedSource(this.cursor);
+  }
+
+  getCurrentFinishes() {
+    return this.entries[this.cursor]?.finishes ?? [];
   }
 
   getCurrent(): HistorySnapshot | null {

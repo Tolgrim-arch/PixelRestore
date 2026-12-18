@@ -325,7 +325,13 @@ export type HistoryCategory =
   | 'crop'
   | 'repair';
 
+export type FinishOperation =
+  | {kind: 'palette'; input: PixelBuffer; colors: string[]}
+  | {kind: 'hsl'; adjustment: import('./finishing').HslAdjustments}
+  | {kind: 'outline'; options: import('./finishing').AutoOutlineOptions};
+
 export interface HistorySnapshot {
+  finishes?: readonly FinishOperation[];
   id?: string;
   label: string;
   category?: HistoryCategory;
