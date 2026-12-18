@@ -42,14 +42,16 @@ export const zhCN: Record<TranslationKey, string> = {
   'lang.japanese': '日本語',
   'lang.russian': 'Русский',
   'lang.korean': '한국어',
+  'lang.german': 'Deutsch',
   'lang.menu': '语言',
-  'lang.statusTooltip': '切换语言 (EN / ES / 简体中文 / 日本語 / Русский / 한국어)',
+  'lang.statusTooltip': '切换语言 (EN / ES / 简体中文 / 日本語 / Русский / 한국어 / Deutsch)',
   'lang.cmdEnglish': '语言：English',
   'lang.cmdSpanish': '语言：Español',
   'lang.cmdChinese': '语言：简体中文',
   'lang.cmdJapanese': '语言：日本語',
   'lang.cmdRussian': '语言：Русский',
   'lang.cmdKorean': '语言：한국어',
+  'lang.cmdGerman': '语言：Deutsch',
   'lang.switchedTo': '语言已切换为 {lang}',
 
   // Top-level Menus (7 desktop categories)
