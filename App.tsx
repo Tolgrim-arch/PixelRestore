@@ -9643,6 +9643,14 @@ function PixelRestoreStudio() {
                 <button onClick={initGame} data-testid="start-button">
                   <UiIconArrowRight size={17} />{t('app.openStudio')}
                 </button>
+                <button
+                  onClick={() => {
+                    setPreferencesInitialTab('appearance');
+                    setActiveModal('preferences');
+                  }}
+                  data-testid="welcome-preferences-button">
+                  <UiIconSettings size={17} />{t('prefs.title')}
+                </button>
                 <h2>{t('app.examples')}</h2>
                 <div className="welcome-examples">
                   {SAMPLE_SPRITES.map(({id}) => (
