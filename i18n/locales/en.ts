@@ -38,10 +38,12 @@ export const en = {
   'lang.label': 'Language / Idioma',
   'lang.english': 'English',
   'lang.spanish': 'Español',
+  'lang.chinese': '简体中文',
   'lang.menu': 'Language',
-  'lang.statusTooltip': 'Switch language (EN / ES)',
+  'lang.statusTooltip': 'Switch language (EN / ES / 简体中文)',
   'lang.cmdEnglish': 'Language: English',
   'lang.cmdSpanish': 'Language: Español',
+  'lang.cmdChinese': 'Language: 简体中文',
   'lang.switchedTo': 'Language switched to {lang}',
 
   // Top-level Menus (7 desktop categories)
