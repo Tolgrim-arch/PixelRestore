@@ -40,11 +40,13 @@ export const es: Record<TranslationKey, string> = {
   'lang.english': 'English',
   'lang.spanish': 'Español',
   'lang.chinese': '简体中文',
+  'lang.japanese': '日本語',
   'lang.menu': 'Idioma',
-  'lang.statusTooltip': 'Cambiar idioma (EN / ES / 简体中文)',
+  'lang.statusTooltip': 'Cambiar idioma (EN / ES / 简体中文 / 日本語)',
   'lang.cmdEnglish': 'Idioma: English',
   'lang.cmdSpanish': 'Idioma: Español',
   'lang.cmdChinese': 'Idioma: 简体中文',
+  'lang.cmdJapanese': 'Idioma: 日本語',
   'lang.switchedTo': 'Idioma cambiado a {lang}',
 
   // Top-level Menus (7 desktop categories)
