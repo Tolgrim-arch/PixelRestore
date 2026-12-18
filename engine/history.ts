@@ -425,6 +425,27 @@ export class HistoryManager {
   /** Añade una entrada atómica truncando cualquier rama futura de Rehacer */
   push(entry: HistorySnapshot): void {
     const cloned = cloneSnapshot(entry);
+    const previous = this.entries[this.cursor];
+    // A direct edit only owns the pixels it changed. Pipeline snapshots already
+    // carry their complete effect list, including an explicit empty list.
+    if (previous && !entry.finishes && !entry.sourceBuffer) {
+      const before = previous.buffer;
+      const after = entry.buffer;
+      const finishes = previous.finishes ?? [];
+      cloned.finishes = finishes;
+      if (before.width === after.width && before.height === after.height) {
+        const a = new Uint32Array(before.data.buffer, before.data.byteOffset, before.width * before.height);
+        const b = new Uint32Array(after.data.buffer, after.data.byteOffset, after.width * after.height);
+        const changes: number[] = [];
+        for (let i = 0; i < b.length; i++) {
+          if (a[i] !== b[i]) changes.push(i, b[i]);
+        }
+        if (changes.length) cloned.finishes = [...finishes, {
+          kind: 'pixels', width: after.width, height: after.height,
+          changes: Uint32Array.from(changes),
+        }];
+      }
+    }
     if (this.cursor < this.entries.length - 1) {
       this.entries = this.entries.slice(0, this.cursor + 1);
       if (this.savedIndex > this.cursor) {

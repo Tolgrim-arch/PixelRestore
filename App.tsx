@@ -1,4 +1,5 @@
 import './components/welcome.css';
+import {composeSprite, readFinishes} from './engine/compose';
 import {WelcomeLandscape} from './components/WelcomeLandscape';
 // tslint:disable
 /* eslint-disable */
@@ -224,7 +225,6 @@ import {
   nudgeBuffer1px,
   padBufferToCanvas,
   PaletteSortMode,
-  remapBufferToPalettePreset,
   rotateBuffer90CCW,
   rotateBuffer90CW,
   trimBufferWithMargin,
@@ -2376,7 +2376,8 @@ function PixelRestoreStudio() {
           } = 'push',
       historyLabel = t('history.autoRestore'),
       historyMeta?: {category?: HistoryCategory; detail?: string},
-      preserveFinishes = false,
+      finishes = currentFinishes(),
+      paletteId = activeCuratedPaletteIdRef.current,
     ) => {
       setIsProcessing(true);
       const effectiveParams: PipelineParams = assistOnRef.current
@@ -2389,28 +2390,12 @@ function PixelRestoreStudio() {
           }
         : pipeParams;
 
-      const res = runRestorationPipeline(src, effectiveParams, report, pMask);
+      const res = composeSprite(src, effectiveParams, report, pMask, finishes);
       const nextMask =
         pMask && pMask.length === res.buffer.width * res.buffer.height
           ? new Uint8Array(pMask)
           : new Uint8Array(res.buffer.width * res.buffer.height);
 
-      const finishes = preserveFinishes ? currentFinishes() : undefined;
-      const paletteId = preserveFinishes ? activeCuratedPaletteIdRef.current : null;
-      for (const edit of finishes ?? []) {
-        if (edit.kind === 'palette') {
-          res.buffer = remapBufferToPalettePreset(edit.input, edit.colors, [],
-            pipeParams.ditherMode, pipeParams.ditherStrength, pipeParams.ditherDensity, nextMask);
-        } else if (edit.kind === 'hsl') {
-          res.buffer = applyHslContrast(res.buffer, edit.adjustment, nextMask);
-        } else {
-          res.buffer = applyAutoOutline(res.buffer, edit.options, nextMask).buffer;
-        }
-      }
-      if (finishes?.length) {
-        res.palette = extractPalette(res.buffer, 64, pipeParams.lockedColors);
-        res.metrics.colorsAfter = res.palette.length;
-      }
       setLogicalBuffer(res.buffer);
       setPalette(res.palette);
       setDefects(res.defects);
@@ -2419,7 +2404,6 @@ function PixelRestoreStudio() {
       setProtectMask(nextMask);
       setSelectionMask(null);
       setActiveCuratedPaletteId(paletteId);
-      if (!preserveFinishes) setHslAdj(DEFAULT_HSL_ADJUSTMENTS);
       setIsProcessing(false);
 
       const defaultDetail = `${res.buffer.width}×${res.buffer.height} · ${res.metrics.colorsAfter} col.`;
@@ -2506,7 +2490,11 @@ function PixelRestoreStudio() {
               ? 'bilinearRecovery'
               : 'balanced');
 
-      const nextParams = createParamsForProfile(
+      const updating = historyMode.type === 'push';
+      const nextParams = updating ? {
+        ...paramsRef.current, logicalW: targetW, logicalH: targetH,
+        offsetX: best.offsetX, offsetY: best.offsetY,
+      } : createParamsForProfile(
         chosenProfile,
         targetW,
         targetH,
@@ -2522,7 +2510,7 @@ function PixelRestoreStudio() {
       );
 
       const autoBg = detectBorderBackgroundColor(buf);
-      if (autoBg) nextParams.bgColor = autoBg;
+      if (!updating && autoBg) nextParams.bgColor = autoBg;
 
       const existingNames = openDocumentsRef.current.map((d) => d.name);
       const sourceKind: DocumentSourceKind = tabMeta?.sourceKind ?? 'file';
@@ -2543,7 +2531,8 @@ function PixelRestoreStudio() {
       };
 
       const emptyMask = new Uint8Array(targetW * targetH);
-      const res = runRestorationPipeline(buf, nextParams, report, emptyMask);
+      const finishes = updating ? currentFinishes().filter(edit => edit.kind !== 'pixels') : [];
+      const res = composeSprite(buf, nextParams, report, emptyMask, finishes);
 
       const snapshot: HistorySnapshot = {
         label:
@@ -2564,7 +2553,8 @@ function PixelRestoreStudio() {
         params: nextParams,
         defects: res.defects,
         modifiedMask: res.modifiedMask,
-        activeCuratedPaletteId: null,
+        activeCuratedPaletteId: updating ? activeCuratedPaletteIdRef.current : null,
+        finishes,
         sourceBuffer: buf,
         metadata: nextMeta,
         analysis: report,
@@ -2588,9 +2578,6 @@ function PixelRestoreStudio() {
         setProtectMask(emptyMask);
         setSelectionMask(null);
         setSelectedDefectId(null);
-        setActiveCuratedPaletteId(null);
-        setHslAdj(DEFAULT_HSL_ADJUSTMENTS);
-
         flushPendingParamHistory();
         historyManagerRef.current.push(snapshot);
       } else {
@@ -2736,6 +2723,7 @@ function PixelRestoreStudio() {
     },
     [
       clearPendingParamTimer,
+      currentFinishes,
       flushPendingParamHistory,
       snapshotActiveDocIntoList,
       syncHistoryUi,
@@ -2905,6 +2893,8 @@ function PixelRestoreStudio() {
           }
           try {
             const proj = JSON.parse(readRes.data) as ProjectFile;
+            const finishes = readFinishes(proj.finishes);
+            const paletteId = CURATED_PALETTES.find(p => p.id === proj.activeCuratedPaletteId)?.id ?? null;
             if (!proj?.sourceBase64 || !proj?.logicalBase64 || !proj?.params) {
               throw new Error('Missing required project data.');
             }
@@ -2935,12 +2925,13 @@ function PixelRestoreStudio() {
               category: 'init',
               detail: `${log.width}×${log.height}`,
               buffer: log,
+              finishes,
               protectMask: emptyMask,
               selectionMask: null,
               params: proj.params,
               defects: [],
               modifiedMask: null,
-              activeCuratedPaletteId: null,
+              activeCuratedPaletteId: paletteId,
               sourceBuffer: src,
               metadata: nextMeta,
               analysis: report,
@@ -2991,7 +2982,7 @@ function PixelRestoreStudio() {
               savedCropRegions: [],
               lockAspectRatio: true,
               lockedAspectRatio: src.width / Math.max(1, src.height),
-              activeCuratedPaletteId: null,
+              activeCuratedPaletteId: paletteId,
               paletteSortMode: 'frequency',
               customPaletteOrder: [],
               diagnosticOverlays: {
@@ -4085,7 +4076,6 @@ function PixelRestoreStudio() {
         setSelectionMask(null);
         setFitToken((t) => t + 1);
       }
-      setHslAdj(DEFAULT_HSL_ADJUSTMENTS);
       setPalette(extractPalette(nextBuf, 64, nextParams.lockedColors));
       pushHistory(historyLabel, nextBuf, nextMask, {
         finishes,
@@ -4104,66 +4094,30 @@ function PixelRestoreStudio() {
     [protectMask, pushHistory, showToast],
   );
 
-  const handleApplyCuratedPalette = useCallback(
-    (presetId: string | null) => {
-      if (presetId === null) {
-        setActiveCuratedPaletteId(null);
-        executePipeline(
-          sourceBuffer,
-          paramsRef.current,
-          analysis,
-          protectMask,
-          'push',
-          t('history.originalPalette'),
-        );
-        gameAudio.playConfirmSelect();
-        showToast(t('toast.originalPaletteRestored'));
-        return;
-      }
-      const preset = CURATED_PALETTES.find((p) => p.id === presetId);
-      if (!preset) return;
-      const presetLabel = translateCuratedPaletteLabel(
-        preset.id,
-        preset.label,
-        locale,
-      );
-      const p = paramsRef.current;
-      const remapped = remapBufferToPalettePreset(
-        logicalBuffer,
-        preset.colors,
-        p.lockedColors,
-        p.ditherMode,
-        p.ditherStrength,
-        p.ditherDensity,
-        protectMask,
-      );
-      setActiveCuratedPaletteId(preset.id);
-      commitLogicalEdit(
-        remapped,
-        t('history.palettePreset', {label: presetLabel}),
-        t('toast.remappedPalette', {
-          label: presetLabel,
-          count: preset.colors.length,
-        }),
-        false,
-        preset.id,
-        {category: 'color', detail: `${preset.colors.length} col.`},
-        undefined,
-        [{kind: 'palette', input: cloneBuffer(logicalBuffer), colors: [...p.lockedColors, ...preset.colors]}],
-      );
-    },
-    [
-      logicalBuffer,
-      sourceBuffer,
-      analysis,
-      protectMask,
-      executePipeline,
-      commitLogicalEdit,
-      showToast,
-      locale,
-      t,
-    ],
-  );
+  const applyPalette = useCallback((
+    colors: string[] | null, id: string | null, label: string, next: PipelineParams,
+  ) => {
+    const finishes = currentFinishes().filter(edit => edit.kind !== 'palette');
+    setParams(next);
+    paramsRef.current = next;
+    executePipeline(sourceBuffer, next, analysis, protectMask, 'push',
+      colors ? t('history.palettePreset', {label}) : t('history.originalPalette'),
+      {category: 'color'},
+      colors ? [{kind: 'palette', colors}, ...finishes] : finishes, id);
+    gameAudio.playConfirmSelect();
+    showToast(colors ? t('toast.remappedPalette', {label, count: colors.length})
+      : t('toast.originalPaletteRestored'));
+  }, [analysis, currentFinishes, executePipeline, protectMask, showToast, sourceBuffer, t]);
+
+  const handleApplyCuratedPalette = useCallback((presetId: string | null) => {
+    const preset = CURATED_PALETTES.find(p => p.id === presetId);
+    if (preset) {
+      applyPalette(preset.colors, preset.id,
+        translateCuratedPaletteLabel(preset.id, preset.label, locale), paramsRef.current);
+    } else if (presetId === null) {
+      applyPalette(null, null, '', paramsRef.current);
+    }
+  }, [applyPalette, locale]);
 
   const handleSavePalettePreset = useCallback(
     (name: string) => {
@@ -4210,41 +4164,16 @@ function PixelRestoreStudio() {
     (id: string) => {
       const preset = savedPalettePresets.find((candidate) => candidate.id === id);
       if (!preset) return;
-      const current = paramsRef.current;
-      const nextParams: PipelineParams = {
-        ...current,
-        lockedColors: preset.colors,
-        targetColors: preset.colors.length,
-        ditherMode: preset.ditherMode,
-      };
-      const remapped = remapBufferToPalettePreset(
-        logicalBuffer,
-        preset.colors,
-        [],
-        preset.ditherMode,
-        current.ditherStrength,
-        current.ditherDensity,
-        protectMask,
-      );
-      commitLogicalEdit(
-        remapped,
-        t('history.palettePreset', {label: preset.name}),
-        t('toast.remappedPalette', {
-          label: preset.name,
-          count: preset.colors.length,
-        }),
-        false,
-        null,
-        {category: 'color', detail: `${preset.colors.length} col.`},
-        nextParams,
-        [{kind: 'palette', input: cloneBuffer(logicalBuffer), colors: preset.colors}],
-      );
+      applyPalette(preset.colors, null, preset.name, {
+        ...paramsRef.current, ditherMode: preset.ditherMode,
+      });
     },
-    [savedPalettePresets, logicalBuffer, protectMask, commitLogicalEdit, t],
+    [savedPalettePresets, applyPalette],
   );
 
   const handleApplyHslAdj = useCallback(() => {
     if (isDefaultHsl(hslAdj)) return;
+    setHslAdj(DEFAULT_HSL_ADJUSTMENTS);
     commitLogicalEdit(
       displayLogicalBuffer,
       t('history.hslAdjust'),
@@ -4272,7 +4201,10 @@ function PixelRestoreStudio() {
       }
       const label = t(opts.remove ? 'inspector.removeOutline' : 'inspector.applyOutline');
       const finishes = [...currentFinishes()];
-      if (!isDefaultHsl(hslAdj)) finishes.push({kind: 'hsl', adjustment: hslAdj});
+      if (!isDefaultHsl(hslAdj)) {
+        finishes.push({kind: 'hsl', adjustment: hslAdj});
+        setHslAdj(DEFAULT_HSL_ADJUSTMENTS);
+      }
       finishes.push({kind: 'outline', options: opts});
       commitLogicalEdit(
         buffer, `${label} · ${opts.thickness} px`, `${label} · ${opts.thickness} px`,
@@ -4783,7 +4715,6 @@ function PixelRestoreStudio() {
     setSelectionMask(null);
     setParams(nextParams);
     setLockedAspectRatio(logCropped.width / Math.max(1, logCropped.height));
-    setHslAdj(DEFAULT_HSL_ADJUSTMENTS);
     setPalette(extractPalette(logCropped, 64, nextParams.lockedColors));
     pushHistory(
       t('history.cropLogical', {w: logCropped.width, h: logCropped.height}),
@@ -5686,7 +5617,6 @@ function PixelRestoreStudio() {
             : 'push',
           label,
           {category: diff.category, detail: diff.detail},
-          diff.key === 'ditherMode' || diff.key === 'ditherParams',
         );
       }
     },
@@ -5758,6 +5688,9 @@ function PixelRestoreStudio() {
         params.offsetY,
       );
       next.lockedColors = [...params.lockedColors];
+      next.ditherMode = params.ditherMode;
+      next.ditherStrength = params.ditherStrength;
+      next.ditherDensity = params.ditherDensity;
       setParams(next);
       const profileLabel = translateProfileLabel(profile, locale);
       const res = executePipeline(
@@ -6384,6 +6317,7 @@ function PixelRestoreStudio() {
   const saveDocumentById = useCallback(
     (docId: string, customFileName?: string) => {
       const isActive = docId === activeDocIdRef.current;
+      if (isActive) flushPendingParamHistory();
       const latestDocs = snapshotActiveDocIntoList();
       const targetDoc = latestDocs.find((d) => d.id === docId);
       if (!targetDoc) return;
@@ -6403,6 +6337,8 @@ function PixelRestoreStudio() {
         targetDoc.sourceImage,
         targetDoc.restoredImage,
         targetDoc.config,
+        targetDoc.history.getCurrentFinishes(),
+        targetDoc.activeCuratedPaletteId,
       );
       void getPlatformAdapter().files.saveBlob(
         new Blob([json], {type: 'application/json'}),
@@ -6438,7 +6374,7 @@ function PixelRestoreStudio() {
       gameAudio.playConfirmSelect();
       showToast(t('toast.projectSaved', {file: finalFile}));
     },
-    [snapshotActiveDocIntoList, syncHistoryUi, showToast, t],
+    [snapshotActiveDocIntoList, syncHistoryUi, showToast, t, flushPendingParamHistory],
   );
 
   const handleSaveProjectFile = useCallback(

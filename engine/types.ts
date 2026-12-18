@@ -326,7 +326,8 @@ export type HistoryCategory =
   | 'repair';
 
 export type FinishOperation =
-  | {kind: 'palette'; input: PixelBuffer; colors: string[]}
+  | {kind: 'palette'; colors: string[]}
+  | {kind: 'pixels'; width: number; height: number; changes: Uint32Array}
   | {kind: 'hsl'; adjustment: import('./finishing').HslAdjustments}
   | {kind: 'outline'; options: import('./finishing').AutoOutlineOptions};
 
@@ -350,6 +351,8 @@ export interface HistorySnapshot {
 }
 
 export interface ProjectFile {
+  finishes?: readonly FinishOperation[];
+  activeCuratedPaletteId?: string | null;
   version: string;
   name: string;
   sourceBase64: string;

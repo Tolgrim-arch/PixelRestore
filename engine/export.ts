@@ -348,8 +348,12 @@ export function serializeProject(
   source: PixelBuffer,
   logical: PixelBuffer,
   params: PipelineParams,
+  finishes: ProjectFile['finishes'] = [],
+  activeCuratedPaletteId: string | null = null,
 ): string {
   const proj: ProjectFile = {
+    finishes,
+    activeCuratedPaletteId,
     version: '1.0',
     name,
     sourceBase64: bufferToDataUrl(source, 1, 'image/png'),
@@ -360,7 +364,8 @@ export function serializeProject(
     lockedColors: params.lockedColors,
     savedAt: new Date().toISOString(),
   };
-  return JSON.stringify(proj, null, 2);
+  return JSON.stringify(proj, (_, value) =>
+    value instanceof Uint32Array ? Array.from(value) : value);
 }
 
 export async function dataUrlToBuffer(url: string): Promise<PixelBuffer> {
