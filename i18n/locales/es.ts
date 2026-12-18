@@ -12,6 +12,7 @@ export const es: Record<TranslationKey, string> = {
   'app.initializing': 'Inicializando motor PixelRestore...',
   'app.examples': 'Ejemplos',
   'app.files': 'Archivo',
+  'app.thumbnailView': 'Miniaturas grandes',
   'app.recentImages': 'Imágenes recientes',
   'app.dropFile': 'Arrastra una imagen o un proyecto aquí',
   'app.importImage': 'Abrir imagen',
