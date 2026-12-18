@@ -22,7 +22,8 @@ export interface AutoOutlineOptions {
   mode: OutlineNeighborMode;
   style: OutlineColorStyle;
   fixedColor: RGBA;
-  autoExpand: boolean;
+  thickness: number;
+  remove: boolean;
 }
 
 export interface HslAdjustments {
@@ -49,49 +50,26 @@ export function isDefaultHsl(adj: HslAdjustments): boolean {
 }
 
 // ============================================================================
-// 1. AUTO-OUTLINE 1PX (4-way / 8-way, Fixed Color or Smart OKLab Sel-Out)
+// 1. Fixed-size outline and silhouette erosion
 // ============================================================================
 export function applyAutoOutline(
   buf: PixelBuffer,
   options: AutoOutlineOptions,
-): {buffer: PixelBuffer; pixelsAdded: number; expanded: boolean} {
-  let work = cloneBuffer(buf);
-  let expanded = false;
-
-  // Check if any opaque pixel touches the border and expand by 1px all around if requested
-  if (options.autoExpand) {
-    let touchesBorder = false;
-    for (let x = 0; x < work.width && !touchesBorder; x++) {
-      if (work.data[x * 4 + 3] >= 32) touchesBorder = true;
-      if (work.data[((work.height - 1) * work.width + x) * 4 + 3] >= 32) {
-        touchesBorder = true;
-      }
-    }
-    for (let y = 0; y < work.height && !touchesBorder; y++) {
-      if (work.data[y * work.width * 4 + 3] >= 32) touchesBorder = true;
-      if (work.data[(y * work.width + work.width - 1) * 4 + 3] >= 32) {
-        touchesBorder = true;
-      }
-    }
-    if (touchesBorder && work.width + 2 <= 512 && work.height + 2 <= 512) {
-      const nw = work.width + 2;
-      const nh = work.height + 2;
-      const padded = createBuffer(nw, nh);
-      for (let y = 0; y < work.height; y++) {
-        for (let x = 0; x < work.width; x++) {
-          const si = (y * work.width + x) * 4;
-          const di = ((y + 1) * nw + (x + 1)) * 4;
-          padded.data[di] = work.data[si];
-          padded.data[di + 1] = work.data[si + 1];
-          padded.data[di + 2] = work.data[si + 2];
-          padded.data[di + 3] = work.data[si + 3];
-        }
-      }
-      work = padded;
-      expanded = true;
-    }
+  protectMask?: Uint8Array,
+) {
+  let buffer = buf;
+  let changed = 0;
+  const layers = Math.min(5, Math.max(1, Math.round(options.thickness)));
+  for (let i = 0; i < layers; i++) {
+    const layer = outlineLayer(buffer, options, protectMask);
+    if (!layer.changed) break;
+    buffer = layer.buffer;
+    changed += layer.changed;
   }
+  return {buffer, changed};
+}
 
+function outlineLayer(work: PixelBuffer, options: AutoOutlineOptions, protectMask?: Uint8Array) {
   const out = cloneBuffer(work);
   const {width, height, data} = work;
   const oData = out.data;
@@ -115,11 +93,25 @@ export function applyAutoOutline(
           [1, 1],
         ];
 
-  let pixelsAdded = 0;
+  let changed = 0;
 
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const ci = (y * width + x) * 4;
+      if (protectMask?.[y * width + x]) continue;
+      if (options.remove) {
+        if (data[ci + 3] < 32) continue;
+        const edge = offsets.some(([dx, dy]) => {
+          const nx = x + dx, ny = y + dy;
+          return nx < 0 || ny < 0 || nx >= width || ny >= height ||
+            data[(ny * width + nx) * 4 + 3] < 32;
+        });
+        if (edge) {
+          oData.fill(0, ci, ci + 4);
+          changed++;
+        }
+        continue;
+      }
       if (data[ci + 3] >= 32) continue;
 
       let adjCount = 0;
@@ -171,11 +163,11 @@ export function applyAutoOutline(
         oData[ci + 2] = b;
         oData[ci + 3] = 255;
       }
-      pixelsAdded++;
+      changed++;
     }
   }
 
-  return {buffer: out, pixelsAdded, expanded};
+  return {buffer: out, changed};
 }
 
 // ============================================================================

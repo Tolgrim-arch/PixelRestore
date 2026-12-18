@@ -517,7 +517,7 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
   const [outlineMode, setOutlineMode] = useState<OutlineNeighborMode>('4-way');
   const [outlineStyle, setOutlineStyle] = useState<OutlineColorStyle>('selout');
   const [outlineHex, setOutlineHex] = useState('#131518');
-  const [outlineExpand, setOutlineExpand] = useState(true);
+  const [outlineWidth, setOutlineWidth] = useState(1);
   const [islandMaxPx, setIslandMaxPx] = useState(2);
   const [trimMargin, setTrimMargin] = useState(0);
   const [nudgeWrap, setNudgeWrap] = useState(false);
@@ -701,7 +701,7 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
     outlineMode !== '4-way' ||
     outlineStyle !== 'selout' ||
     outlineHex !== '#131518' ||
-    !outlineExpand ||
+    outlineWidth !== 1 ||
     islandMaxPx !== 2 ||
     trimMargin !== 0 ||
     nudgeWrap;
@@ -1394,7 +1394,7 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
                   setOutlineMode('4-way');
                   setOutlineStyle('selout');
                   setOutlineHex('#131518');
-                  setOutlineExpand(true);
+                  setOutlineWidth(1);
                   setIslandMaxPx(2);
                   setTrimMargin(0);
                   setNudgeWrap(false);
@@ -1433,27 +1433,28 @@ export const DockPanelBody: React.FC<DockPanelBodyProps> = React.memo(({
                   />
                 )}
 
-                <StudioCheckbox
-                  checked={outlineExpand}
-                  defaultValue={true}
-                  onChange={setOutlineExpand}
-                  label={t('inspector.expandCanvasOutline')}
-                  tooltip={t('inspector.expandCanvasOutlineTip')}
+                <StudioSlider
+                  label={t('inspector.outlineWidth')}
+                  value={outlineWidth}
+                  onChange={setOutlineWidth}
+                  min={1} max={5} step={1} defaultValue={1} unit="px"
                 />
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    onApplyAutoOutline({
+                {[false, true].map((remove) => (
+                  <button
+                    key={String(remove)}
+                    type="button"
+                    data-studio-tip={remove ? t('inspector.removeOutlineTip') : t('inspector.outlineTooltip')}
+                    onClick={() => onApplyAutoOutline({
                       mode: outlineMode,
                       style: outlineStyle,
                       fixedColor: hexToRgba(outlineHex, 255),
-                      autoExpand: outlineExpand,
-                    })
-                  }
-                  className="pr-btn pr-btn-sm w-full">
-                  {t('inspector.applyOutline')}
-                </button>
+                      thickness: outlineWidth,
+                      remove,
+                    })}
+                    className="pr-btn pr-btn-sm w-full">
+                    {t(remove ? 'inspector.removeOutline' : 'inspector.applyOutline')}
+                  </button>
+                ))}
 
                 {/* Dust / Floating Islands Cleaner */}
                 <div className="pt-2 border-t border-[var(--border-subtle)] space-y-2">

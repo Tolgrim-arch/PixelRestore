@@ -66,6 +66,8 @@ import {
   UiIconReset,
   UiIconSettings,
   UiIconUpload,
+  UiIconUndo,
+  UiIconRedo,
   UiIconImage,
   UiIconArrowRight,
   UiIconVolumeOff,
@@ -2296,6 +2298,7 @@ function PixelRestoreStudio() {
       category: overrides?.category,
       detail: overrides?.detail ?? `${buf.width}×${buf.height}`,
       buffer: buf,
+      finishes: overrides?.finishes,
       protectMask: pMask,
       selectionMask:
         overrides && 'selectionMask' in overrides
@@ -2351,6 +2354,11 @@ function PixelRestoreStudio() {
     [flushPendingParamHistory, clearPendingParamTimer, syncHistoryUi],
   );
 
+  const currentFinishes = useCallback(() => {
+    const pending = pendingParamCommitRef.current;
+    return pending ? pending.snapshot.finishes ?? [] : historyManagerRef.current.getCurrentFinishes();
+  }, []);
+
   const executePipeline = useCallback(
     (
       src: PixelBuffer,
@@ -2368,6 +2376,7 @@ function PixelRestoreStudio() {
           } = 'push',
       historyLabel = t('history.autoRestore'),
       historyMeta?: {category?: HistoryCategory; detail?: string},
+      preserveFinishes = false,
     ) => {
       setIsProcessing(true);
       const effectiveParams: PipelineParams = assistOnRef.current
@@ -2386,6 +2395,22 @@ function PixelRestoreStudio() {
           ? new Uint8Array(pMask)
           : new Uint8Array(res.buffer.width * res.buffer.height);
 
+      const finishes = preserveFinishes ? currentFinishes() : undefined;
+      const paletteId = preserveFinishes ? activeCuratedPaletteIdRef.current : null;
+      for (const edit of finishes ?? []) {
+        if (edit.kind === 'palette') {
+          res.buffer = remapBufferToPalettePreset(edit.input, edit.colors, [],
+            pipeParams.ditherMode, pipeParams.ditherStrength, pipeParams.ditherDensity, nextMask);
+        } else if (edit.kind === 'hsl') {
+          res.buffer = applyHslContrast(res.buffer, edit.adjustment, nextMask);
+        } else {
+          res.buffer = applyAutoOutline(res.buffer, edit.options, nextMask).buffer;
+        }
+      }
+      if (finishes?.length) {
+        res.palette = extractPalette(res.buffer, 64, pipeParams.lockedColors);
+        res.metrics.colorsAfter = res.palette.length;
+      }
       setLogicalBuffer(res.buffer);
       setPalette(res.palette);
       setDefects(res.defects);
@@ -2393,8 +2418,8 @@ function PixelRestoreStudio() {
       setMetrics(res.metrics);
       setProtectMask(nextMask);
       setSelectionMask(null);
-      setActiveCuratedPaletteId(null);
-      setHslAdj(DEFAULT_HSL_ADJUSTMENTS);
+      setActiveCuratedPaletteId(paletteId);
+      if (!preserveFinishes) setHslAdj(DEFAULT_HSL_ADJUSTMENTS);
       setIsProcessing(false);
 
       const defaultDetail = `${res.buffer.width}×${res.buffer.height} · ${res.metrics.colorsAfter} col.`;
@@ -2407,7 +2432,8 @@ function PixelRestoreStudio() {
           defects: res.defects,
           modifiedMask: res.modifiedMask,
           selectionMask: null,
-          activeCuratedPaletteId: null,
+          activeCuratedPaletteId: paletteId,
+          finishes,
         });
       } else if (typeof historyMode === 'object') {
         const snap = buildSnapshot(historyMode.label, res.buffer, nextMask, {
@@ -2417,7 +2443,8 @@ function PixelRestoreStudio() {
           defects: res.defects,
           modifiedMask: res.modifiedMask,
           selectionMask: null,
-          activeCuratedPaletteId: null,
+          activeCuratedPaletteId: paletteId,
+          finishes,
         });
         scheduleDebouncedParamHistory(historyMode.debounceKey, snap);
       }
@@ -2428,7 +2455,7 @@ function PixelRestoreStudio() {
       }));
       return res;
     },
-    [pushHistory, buildSnapshot, scheduleDebouncedParamHistory, t],
+    [pushHistory, buildSnapshot, scheduleDebouncedParamHistory, currentFinishes, t],
   );
 
   // Load any PixelBuffer into either a brand-new Document Tab (historyMode.type === 'reset')
@@ -4034,6 +4061,7 @@ function PixelRestoreStudio() {
       curatedPaletteOverride?: string | null,
       historyMeta?: {category?: HistoryCategory; detail?: string},
       paramsOverride?: PipelineParams,
+      finishes?: HistorySnapshot['finishes'],
     ) => {
       const nextMask = dimsChanged
         ? new Uint8Array(nextBuf.width * nextBuf.height)
@@ -4060,6 +4088,7 @@ function PixelRestoreStudio() {
       setHslAdj(DEFAULT_HSL_ADJUSTMENTS);
       setPalette(extractPalette(nextBuf, 64, nextParams.lockedColors));
       pushHistory(historyLabel, nextBuf, nextMask, {
+        finishes,
         category: historyMeta?.category,
         detail: historyMeta?.detail ?? `${nextBuf.width}×${nextBuf.height}`,
         params: nextParams,
@@ -4119,6 +4148,8 @@ function PixelRestoreStudio() {
         false,
         preset.id,
         {category: 'color', detail: `${preset.colors.length} col.`},
+        undefined,
+        [{kind: 'palette', input: cloneBuffer(logicalBuffer), colors: [...p.lockedColors, ...preset.colors]}],
       );
     },
     [
@@ -4206,6 +4237,7 @@ function PixelRestoreStudio() {
         null,
         {category: 'color', detail: `${preset.colors.length} col.`},
         nextParams,
+        [{kind: 'palette', input: cloneBuffer(logicalBuffer), colors: preset.colors}],
       );
     },
     [savedPalettePresets, logicalBuffer, protectMask, commitLogicalEdit, t],
@@ -4220,8 +4252,10 @@ function PixelRestoreStudio() {
       false,
       undefined,
       {category: 'color'},
+      undefined,
+      [...currentFinishes(), {kind: 'hsl', adjustment: hslAdj}],
     );
-  }, [hslAdj, displayLogicalBuffer, commitLogicalEdit, t]);
+  }, [hslAdj, displayLogicalBuffer, commitLogicalEdit, currentFinishes, t]);
 
   const handleResetHslAdj = useCallback(() => {
     setHslAdj(DEFAULT_HSL_ADJUSTMENTS);
@@ -4231,29 +4265,23 @@ function PixelRestoreStudio() {
 
   const handleApplyAutoOutline = useCallback(
     (opts: AutoOutlineOptions) => {
-      const {buffer, pixelsAdded, expanded} = applyAutoOutline(logicalBuffer, opts);
-      if (pixelsAdded === 0) {
-        gameAudio.playCrispClick();
-        showToast(t('toast.noOutlineEdges'));
+      const {buffer, changed} = applyAutoOutline(displayLogicalBuffer, opts, protectMask);
+      if (!changed) {
+        showToast(t(opts.remove ? 'toast.noOutlinePixels' : 'toast.noOutlineEdges'));
         return;
       }
-      const modeLabel = opts.style === 'selout' ? 'Sel-Out OKLab' : '1px';
+      const label = t(opts.remove ? 'inspector.removeOutline' : 'inspector.applyOutline');
+      const finishes = [...currentFinishes()];
+      if (!isDefaultHsl(hslAdj)) finishes.push({kind: 'hsl', adjustment: hslAdj});
+      finishes.push({kind: 'outline', options: opts});
       commitLogicalEdit(
-        buffer,
-        t('history.autoOutline', {mode: modeLabel}),
-        t('toast.outlineApplied', {
-          mode: modeLabel,
-          px: pixelsAdded,
-          extra: expanded
-            ? t('toast.outlineExpanded', {w: buffer.width, h: buffer.height})
-            : '',
-        }),
-        expanded,
-        undefined,
-        {category: 'repair', detail: `+${pixelsAdded} px`},
+        buffer, `${label} · ${opts.thickness} px`, `${label} · ${opts.thickness} px`,
+        false, undefined,
+        {category: 'repair', detail: `${opts.remove ? '−' : '+'}${changed} px`},
+        undefined, finishes,
       );
     },
-    [logicalBuffer, commitLogicalEdit, showToast, t],
+    [displayLogicalBuffer, hslAdj, protectMask, commitLogicalEdit, currentFinishes, showToast, t],
   );
 
   const handleCleanFloatingIslands = useCallback(
@@ -5658,6 +5686,7 @@ function PixelRestoreStudio() {
             : 'push',
           label,
           {category: diff.category, detail: diff.detail},
+          diff.key === 'ditherMode' || diff.key === 'ditherParams',
         );
       }
     },
@@ -8516,6 +8545,16 @@ function PixelRestoreStudio() {
           disableTooltips={isMobile || !preferences.showTooltips}
           rightSlot={
             <>
+              {[
+                {id: 'edit.undo', label: t('cmd.edit.undo'), enabled: canUndo, Icon: UiIconUndo, action: handleUndo},
+                {id: 'edit.redo', label: t('cmd.edit.redo'), enabled: canRedo, Icon: UiIconRedo, action: handleRedo},
+              ].map(({id, label, enabled, Icon, action}) => (
+                <button key={id} type="button" aria-label={label} data-studio-tip={label}
+                  className="pr-btn-ghost shrink-0 !w-8 !h-7 disabled:opacity-40"
+                  disabled={!enabled} onClick={action}>
+                  <Icon size={17} />
+                </button>
+              ))}
               <ViewModeSelector
                 viewMode={viewMode}
                 diagnosticOverlays={diagnosticOverlays}
