@@ -41,6 +41,14 @@ Image generators often produce artwork that looks like pixel art but does not fo
 
 > **Designed for practical cleanup, not magic upscaling.** Results depend on the source image and settings. Compare at 1:1, tune the logical grid and palette, then export with nearest-neighbor scaling to avoid adding blur.
 
+### See the repair in motion
+
+The comparison below shows a higher-resolution source image and the restored sprite as PixelRestore rebuilds its grid, outline and dithering. The divider sweeps continuously between both versions.
+
+<p align="center">
+  <img src="assets/pixelrestore-cat-comparison.gif" alt="Animated comparison showing a higher-resolution cat image and its restored pixel-art sprite with an outline and dithering." width="512" />
+</p>
+
 ## From import to export
 
 | Step | Your workflow |

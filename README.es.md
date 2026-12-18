@@ -43,6 +43,14 @@ Las IA suelen crear imágenes que parecen pixel art, pero no respetan una cuadr�
 
 > **Limpieza práctica, no ampliación mágica.** El resultado depende de la imagen original y de los ajustes. Compara a escala 1:1, afina la cuadrícula lógica y la paleta, y exporta con vecino más cercano para evitar añadir desenfoque.
 
+### Mira la reparación en movimiento
+
+La comparación muestra una imagen original de mayor resolución y el sprite restaurado mientras PixelRestore reconstruye su cuadrícula, contorno y dithering. El divisor se desplaza continuamente entre ambas versiones.
+
+<p align="center">
+  <img src="assets/pixelrestore-cat-comparison.gif" alt="Comparación animada entre una imagen de gato de mayor resolución y su sprite restaurado con contorno y dithering." width="512" />
+</p>
+
 ## De la importación a la exportación
 
 | Paso | Tu flujo de trabajo |
