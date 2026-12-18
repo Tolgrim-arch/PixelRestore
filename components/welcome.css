@@ -71,6 +71,25 @@
 .welcome-examples button:hover { border-color: var(--accent); }
 .welcome-list button { padding: 6px 8px; gap: 14px; }
 .welcome-list img { background: var(--bg-panel); border-radius: 3px; }
+.welcome-recent-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.welcome-recent-bar h2 { margin: 0; }
+.welcome-recent-bar .welcome-toggle { width: auto; min-height: 28px; padding: 5px 8px; color: var(--text-secondary); }
+.welcome-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
+.welcome-grid button { flex-direction: column; gap: 4px; min-width: 0; }
+.welcome-grid span { max-width: 100%; }
+.welcome-grid small { margin: 0; }
+.welcome-grid img { width: 100%; height: 84px; padding: 5px; }
+.welcome-github {
+  color: var(--text-primary);
+  font-weight: 600;
+  padding: 8px 13px;
+  border-radius: 6px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+}
+.welcome-github:is(:hover,:focus-visible) { background: var(--bg-control); border-color: var(--accent); }
+.welcome-actions > button:first-of-type { background: var(--accent); color: #10171d; font-weight: 600; }
+.welcome-actions > button:first-of-type:hover { background: var(--accent-hover); }
 @container start (max-width: 610px) {
   .welcome-drop { height: 128px; }
   .welcome canvas { height: 94px; object-fit: cover; object-position: 70%; }

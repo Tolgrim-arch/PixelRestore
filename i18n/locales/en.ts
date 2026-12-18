@@ -11,6 +11,7 @@ export const en = {
   'app.initializing': 'Initializing PixelRestore engine...',
   'app.examples': 'Examples',
   'app.files': 'File',
+  'app.thumbnailView': 'Large thumbnails',
   'app.recentImages': 'Recent images',
   'app.dropFile': 'Drop an image or project here',
   'app.importImage': 'Open image',
