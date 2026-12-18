@@ -39,11 +39,13 @@ export const en = {
   'lang.english': 'English',
   'lang.spanish': 'Español',
   'lang.chinese': '简体中文',
+  'lang.japanese': '日本語',
   'lang.menu': 'Language',
-  'lang.statusTooltip': 'Switch language (EN / ES / 简体中文)',
+  'lang.statusTooltip': 'Switch language (EN / ES / 简体中文 / 日本語)',
   'lang.cmdEnglish': 'Language: English',
   'lang.cmdSpanish': 'Language: Español',
   'lang.cmdChinese': 'Language: 简体中文',
+  'lang.cmdJapanese': 'Language: 日本語',
   'lang.switchedTo': 'Language switched to {lang}',
 
   // Top-level Menus (7 desktop categories)
