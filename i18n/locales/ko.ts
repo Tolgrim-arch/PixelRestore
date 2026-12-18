@@ -42,14 +42,16 @@ export const ko: Record<TranslationKey, string> = {
   'lang.japanese': '日本語',
   'lang.russian': 'Русский',
   'lang.korean': '한국어',
+  'lang.german': 'Deutsch',
   'lang.menu': '언어',
-  'lang.statusTooltip': '언어 전환 (EN / ES / 简体中文 / 日本語 / Русский / 한국어)',
+  'lang.statusTooltip': '언어 전환 (EN / ES / 简体中文 / 日本語 / Русский / 한국어 / Deutsch)',
   'lang.cmdEnglish': '언어: English',
   'lang.cmdSpanish': '언어: Español',
   'lang.cmdChinese': '언어: 简体中文',
   'lang.cmdJapanese': '언어: 日本語',
   'lang.cmdRussian': '언어: Русский',
   'lang.cmdKorean': '언어: 한국어',
+  'lang.cmdGerman': '언어: Deutsch',
   'lang.switchedTo': '언어가 {lang}(으)로 전환되었습니다',
 
   // Top-level Menus (7 desktop categories)
