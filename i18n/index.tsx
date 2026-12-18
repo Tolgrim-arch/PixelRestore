@@ -16,8 +16,9 @@ import type {
 import {getPlatformAdapter} from '../platform/platformAdapter';
 import {en, type TranslationKey} from './locales/en';
 import {es} from './locales/es';
+import {zhCN} from './locales/zh-CN';
 
-export type Locale = 'en' | 'es';
+export type Locale = 'en' | 'es' | 'zh-CN';
 export const DEFAULT_LOCALE: Locale = 'en';
 export const LOCALE_STORAGE_KEY = 'pixelrestore_locale_v1';
 
@@ -27,10 +28,17 @@ export type TranslationParams = Record<string, string | number>;
 const DICTIONARIES: Record<Locale, Record<TranslationKey, string>> = {
   en,
   es,
+  'zh-CN': zhCN,
 };
 
 function isLocale(value: unknown): value is Locale {
-  return value === 'en' || value === 'es';
+  return value === 'en' || value === 'es' || value === 'zh-CN';
+}
+
+export function getNextLocale(current: Locale): Locale {
+  if (current === 'en') return 'es';
+  if (current === 'es') return 'zh-CN';
+  return 'en';
 }
 
 function loadSavedLocale(): Locale {
@@ -115,7 +123,9 @@ export function formatNumber(
   value: number,
   locale: Locale = activeLocale,
 ): string {
-  return value.toLocaleString(locale === 'es' ? 'es-ES' : 'en-US');
+  const tag =
+    locale === 'es' ? 'es-ES' : locale === 'zh-CN' ? 'zh-CN' : 'en-US';
+  return value.toLocaleString(tag);
 }
 
 export interface I18nContextValue {
